@@ -1,4 +1,4 @@
-# [Project Title]: [Paper A Name] and [Paper B Name]
+# [Dual Project]: [Paper A Name] and [Paper B Name]
 
 > **CSE 429: Computer Vision and Pattern Recognition**
 > Department of Computer Science and Engineering, Egypt-Japan University of Science and Technology (E-JUST)

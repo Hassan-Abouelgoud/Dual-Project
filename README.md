@@ -35,12 +35,12 @@ This project covers two papers: **[Paper A Name]** and **[Paper B Name]**. [1–
 
 | Name | ID | Paper Review |
 |------|----|--------------|
-| [Member 1] | [ID] | [Link](reviews/member1.md) |
-| [Member 2] | [ID] | [Link](reviews/member2.md) |
-| [Member 3] | [ID] | [Link](reviews/member3.md) |
-| [Member 4] | [ID] | [Link](reviews/member4.md) |
-| [Member 5] | [ID] | [Link](reviews/member5.md) |
-| [Member 6] | [ID] | [Link](reviews/member6.md) |
+| Hassan Abouelgoud | 120230083 | [Link](reviews/member1.md) |
+| Ahmed Rashed | 120230263 | [Link](reviews/member2.md) |
+| Mairoun Meachel | 120230136 | [Link](reviews/member3.md) |
+| Mohamed Ahmed | 120230118 | [Link](reviews/member4.md) |
+| Nouran Wael | 120230140 | [Link](reviews/member5.md) |
+| Mariem Farouk | 120230034 | [Link](reviews/member6.md) |
 
 Each member writes their paper review independently. Implementation and evaluation are shared.
 

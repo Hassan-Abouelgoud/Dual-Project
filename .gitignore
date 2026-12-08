@@ -1,0 +1,9 @@
+data/*
+!data/README.md
+venv/
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.ckpt
+.DS_Store

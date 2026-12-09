@@ -1,4 +1,4 @@
-# [Dual Project]: [Paper A Name] and [Paper B Name]
+# [Project Title]: YOLOv10 and [Paper B Name]
 
 > **CSE 429: Computer Vision and Pattern Recognition**
 > Department of Computer Science and Engineering, Egypt-Japan University of Science and Technology (E-JUST)
@@ -14,7 +14,7 @@
 
 - [Overview](#overview)
 - [Team](#team)
-- [Paper A](#paper-a-name)
+- [Paper A: YOLOv10](#paper-a-yolov10)
 - [Paper B](#paper-b-name)
 - [Comparison](#comparison)
 - [Getting Started](#getting-started)
@@ -26,7 +26,7 @@
 
 ## Overview
 
-This project covers two papers: **[Paper A Name]** and **[Paper B Name]**. [1–2 sentences on the topic and why it matters.]
+This project covers two papers: **YOLOv10** (Paper A) and **[Paper B Name]** (Paper B). [1–2 sentences on the topic and why it matters.]
 
 <!-- Teaser figure: save it as assets/teaser.png and uncomment the line below. -->
 <!-- ![Project teaser](assets/teaser.png) -->
@@ -44,41 +44,58 @@ This project covers two papers: **[Paper A Name]** and **[Paper B Name]**. [1–
 
 Each member writes their paper review independently. Implementation and evaluation are shared.
 
-## Paper A: [Name]
+## Paper A: YOLOv10
 
 | | |
 |---|---|
-| **Title** | [TBD] |
-| **Authors** | [TBD] |
-| **Venue / Year** | [TBD] |
-| **Paper link** | [TBD] |
-| **Official code** | [TBD] |
+| **Title** | YOLOv10: Real-Time End-to-End Object Detection |
+| **Authors** | Ao Wang, Hui Chen, Lihao Liu, Kai Chen, Zijia Lin, Jungong Han, Guiguang Ding (Tsinghua University) |
+| **Venue / Year** | NeurIPS 2024 |
+| **Paper link** | [arXiv 2405.14458](https://arxiv.org/abs/2405.14458) · [NeurIPS proceedings](https://proceedings.neurips.cc/paper_files/paper/2024/file/c34ddd05eb089991f06f3c5dc36836e0-Paper-Conference.pdf) |
+| **Official code** | [THU-MIG/yolov10](https://github.com/THU-MIG/yolov10) |
 | **Code folder** | [`paper_a/`](paper_a/) |
+| **Team** | Hassan Abouelgoud, Ahmed Rashed, Mairoun Meachel |
 
 ### Problem
-**Goal:** [TBD]  
-**Input:** [TBD]  
-**Output:** [TBD]
+**Goal:** Detect objects in real time without the NMS (non-maximum suppression) post-processing step.  
+**Input:** An image or a camera stream.  
+**Output:** Bounding boxes, class labels and confidence scores.
+
+YOLO detectors predict many overlapping boxes per object, and NMS removes the duplicates. NMS adds latency and depends on hand-tuned settings, so the detector is not truly end-to-end.
 
 ### Approach
-[Key idea, pipeline and architecture.]
+- **NMS-free training (consistent dual assignments):** the model has a one-to-many head and a one-to-one head during training. Only the one-to-one head is used at inference, so no NMS is needed. A consistent matching metric keeps the two heads aligned.
+- **Efficiency-driven design:** a lighter classification head, spatial-channel decoupled downsampling, and compact blocks in redundant stages.
+- **Accuracy-driven design:** large 7×7 depthwise kernels in deep stages and partial self-attention (PSA) at the lowest-resolution stage.
+
+| Variant | Params (M) | FLOPs (G) | AP (%) | Latency (ms) |
+|---------|-----------|-----------|--------|--------------|
+| N | 2.3 | 6.7 | 38.5 | 1.84 |
+| S | 7.2 | 21.6 | 46.3 | 2.49 |
+| M | 15.4 | 59.1 | 51.1 | 4.74 |
+| B | 19.1 | 92.0 | 52.5 | 5.74 |
+| L | 24.4 | 120.3 | 53.2 | 7.28 |
+| X | 29.5 | 160.4 | 54.4 | 10.70 |
+
+*COCO results reported in the paper. Latency was measured on a T4 GPU with TensorRT FP16.*
 
 ### Implementation
-- **Existing code used:** [TBD]
+- **Existing code used:** [THU-MIG/yolov10](https://github.com/THU-MIG/yolov10) and pretrained weights (to be confirmed).
+- **Planned:** a ROS 2 node that subscribes to a simulated camera in Gazebo, runs YOLOv10 (start with the N or S variant) and publishes the detections and an annotated image.
 - **Implemented by us:** [TBD]
 - **Challenges and solutions:** [TBD]
 
 ### Dataset
-[Name, source, size, split and preprocessing.]
+The paper trains and evaluates on COCO. For our demo we will test on images from the Gazebo simulation. Dataset details and any fine-tuning data: [TBD].
 
 ### Experiments and Results
 **Success criteria:** [TBD]
 
 | Experiment | Metric | Result |
 |------------|--------|--------|
-| Baseline | [TBD] | – |
-| Our implementation | [TBD] | – |
-| Parameter study | [TBD] | – |
+| Baseline | AP, latency | – |
+| Our implementation | AP, latency | – |
+| Parameter study (model size N / S / M) | AP, latency | – |
 
 [Sample outputs, including successes and failures, and what they show.]
 
@@ -92,6 +109,7 @@ Each member writes their paper review independently. Implementation and evaluati
 | **Paper link** | [TBD] |
 | **Official code** | [TBD] |
 | **Code folder** | [`paper_b/`](paper_b/) |
+| **Team** | Mohamed Ahmed, Nouran Wael, Mariem Farouk |
 
 ### Problem
 **Goal:** [TBD]  
@@ -164,10 +182,9 @@ Dual-Project/
 
 | Members | Responsibility | Files |
 |---------|----------------|-------|
-| 1, 2 | Paper A | `paper_a/` |
-| 3, 4 | Paper B | `paper_b/` |
-| 5 | Dataset and evaluation | `common/`, `data/`, `requirements.txt` |
-| 6 | Comparison and documents | `comparison/`, `docs/`, `assets/`, `README.md` |
+| Hassan Abouelgoud, Ahmed Rashed, Mairoun Meachel | Paper A (YOLOv10) | `paper_a/` |
+| Mohamed Ahmed, Nouran Wael, Mariem Farouk | Paper B | `paper_b/` |
+| Everyone | Shared files (agree with the team before editing) | `common/`, `comparison/`, `docs/`, `assets/`, `data/`, `README.md`, `requirements.txt` |
 | Everyone | Individual review | `reviews/member[N].md` (own file only) |
 
 ### Installation
@@ -209,7 +226,7 @@ python common/evaluate.py --method b --weights [path]
 
 ## References
 
-1. [Paper A citation]
+1. A. Wang, H. Chen, L. Liu, K. Chen, Z. Lin, J. Han, G. Ding. "YOLOv10: Real-Time End-to-End Object Detection." NeurIPS 2024. https://arxiv.org/abs/2405.14458
 2. [Paper B citation]
 3. [Datasets]
 4. [External code and libraries]

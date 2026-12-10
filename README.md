@@ -32,7 +32,7 @@ This project covers two papers: **YOLOv10** (Paper A) and **Vision-Guided Cooper
 | Name | ID | Paper Review |
 |------|----|--------------|
 | Hassan Abouelgoud | 120230083 | [Link](reviews/Hassan.md) |
-| Ahmed Rashed | 120230263 | [Link](reviews/Ahmed Rashed.md) |
+| Ahmed Rashed | 120230263 | [Link](reviews/Ahmed-Rashed.md) |
 | Mairoun Meachel | 120230136 | [Link](reviews/Mairoun.md) |
 | Mohamed Ahmed | 120230118 | [Link](reviews/Mohamed.md) |
 | Nouran Wael | 120230140 | [Link](reviews/Nouran.md) |

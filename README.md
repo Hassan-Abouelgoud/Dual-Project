@@ -31,12 +31,12 @@ This project covers two papers: **YOLOv10** (Paper A) and **Vision-Guided Cooper
 
 | Name | ID | Paper Review |
 |------|----|--------------|
-| Hassan Abouelgoud | 120230083 | [Link](reviews/member1.md) |
-| Ahmed Rashed | 120230263 | [Link](reviews/member2.md) |
-| Mairoun Meachel | 120230136 | [Link](reviews/member3.md) |
-| Mohamed Ahmed | 120230118 | [Link](reviews/member4.md) |
-| Nouran Wael | 120230140 | [Link](reviews/member5.md) |
-| Mariem Farouk | 120230034 | [Link](reviews/member6.md) |
+| Hassan Abouelgoud | 120230083 | [Link](reviews/Hassan.md) |
+| Ahmed Rashed | 120230263 | [Link](reviews/Ahmed Rashed.md) |
+| Mairoun Meachel | 120230136 | [Link](reviews/Mairoun.md) |
+| Mohamed Ahmed | 120230118 | [Link](reviews/Mohamed.md) |
+| Nouran Wael | 120230140 | [Link](reviews/Nouran.md) |
+| Mariem Farouk | 120230034 | [Link](reviews/Mariem.md) |
 
 Each member writes their paper review independently. Implementation and evaluation are shared.
 

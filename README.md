@@ -194,8 +194,8 @@ Dual-Project/
 |---------|----------------|-------|
 | Hassan Abouelgoud, Ahmed Rashed, Mairoun Meachel | Paper A (YOLOv10) | `paper_a/` |
 | Mohamed Ahmed, Nouran Wael, Mariem Farouk | Paper B | `paper_b/` |
-| Everyone | Shared files (agree with the team before editing) | `common/`, `comparison/`, `docs/`, `assets/`, `data/`, `README.md`, `requirements.txt` |
-| Everyone | Individual review | `reviews/member[N].md` (own file only) |
+| Everyone | Shared files | `common/`, `comparison/`, `docs/`, `assets/`, `data/`, `README.md`, `requirements.txt` |
+| Everyone | Individual review | `reviews/[Name].md`  |
 
 ### Installation
 

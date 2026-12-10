@@ -1,12 +1,11 @@
-# [Project Title]: YOLOv10 and [Paper B Name]
+# Dual Project
 
-> **CSE 429: Computer Vision and Pattern Recognition**
-> Department of Computer Science and Engineering, Egypt-Japan University of Science and Technology (E-JUST)
-> Instructor: Dr. Ahmed Gomaa
+> **CSE 429: Computer Vision and Pattern Recognition**  
+> Department of Computer Science and Engineering, Egypt-Japan University of Science and Technology (E-JUST)  
+> Instructor: Dr. Ahmed Gomaa  
+> Teaching assistants: Eng. Rowida Elsayed, Eng. Menna Abdelawi, Eng. Sara Basheer
 
-**Status:** 🟡 Paper selection in progress
-
-<!-- Replace everything in [brackets] and delete these comments before submission. -->
+**Status:** 🟡 In progress. Both papers are selected.
 
 ---
 
@@ -15,7 +14,7 @@
 - [Overview](#overview)
 - [Team](#team)
 - [Paper A: YOLOv10](#paper-a-yolov10)
-- [Paper B](#paper-b-name)
+- [Paper B: Vision-Guided Cooperative Manipulation](#paper-b-vision-guided-cooperative-manipulation)
 - [Comparison](#comparison)
 - [Getting Started](#getting-started)
 - [Conclusion and Future Work](#conclusion-and-future-work)
@@ -26,10 +25,7 @@
 
 ## Overview
 
-This project covers two papers: **YOLOv10** (Paper A) and **[Paper B Name]** (Paper B). [1–2 sentences on the topic and why it matters.]
-
-<!-- Teaser figure: save it as assets/teaser.png and uncomment the line below. -->
-<!-- ![Project teaser](assets/teaser.png) -->
+This project covers two papers: **YOLOv10** (Paper A) and **Vision-Guided Cooperative Manipulation** (Paper B). Both are vision-based methods: YOLOv10 is a deep-learning object detector that runs in real time, and Paper B is a pipeline in which two mobile robots use camera input to carry an object together. We summarize each paper, implement parts of both, and compare the two approaches.
 
 ## Team
 
@@ -82,14 +78,14 @@ YOLO detectors predict many overlapping boxes per object, and NMS removes the du
 ### Implementation
 - **Existing code used:** [THU-MIG/yolov10](https://github.com/THU-MIG/yolov10) and pretrained weights (to be confirmed).
 - **Planned:** a ROS 2 node that subscribes to a simulated camera in Gazebo, runs YOLOv10 (start with the N or S variant) and publishes the detections and an annotated image.
-- **Implemented by us:** [TBD]
-- **Challenges and solutions:** [TBD]
+- **Implemented by us:** _To be completed_
+- **Challenges and solutions:** _To be completed_
 
 ### Dataset
-The paper trains and evaluates on COCO. For our demo we will test on images from the Gazebo simulation. Dataset details and any fine-tuning data: [TBD].
+The paper trains and evaluates on COCO. For our demo we will test on images from the Gazebo simulation. Dataset details and any fine-tuning data: _To be completed_.
 
 ### Experiments and Results
-**Success criteria:** [TBD]
+**Success criteria:** _To be completed_
 
 | Experiment | Metric | Result |
 |------------|--------|--------|
@@ -97,46 +93,60 @@ The paper trains and evaluates on COCO. For our demo we will test on images from
 | Our implementation | AP, latency | – |
 | Parameter study (model size N / S / M) | AP, latency | – |
 
-[Sample outputs, including successes and failures, and what they show.]
+_Sample outputs will be added here._
 
-## Paper B: [Name]
+## Paper B: Vision-Guided Cooperative Manipulation
 
 | | |
 |---|---|
-| **Title** | [TBD] |
-| **Authors** | [TBD] |
-| **Venue / Year** | [TBD] |
-| **Paper link** | [TBD] |
-| **Official code** | [TBD] |
+| **Title** | Vision-Guided Cooperative Manipulation Framework for Synchronized Grasping and Transport of Cylindrical Objects Using Dual Mobile Manipulators |
+| **Authors** | Muteb Hojayj Aljohani, Mohammed Abdel-Nasser, Muhammad Faizan Mysorewala (King Fahd University of Petroleum & Minerals) |
+| **Venue / Year** | Journal of Undergraduate Research International (JURI), vol. 2(3B), pp. 74–81, 2026 |
+| **Paper link** | [DOI 10.64589/juri/231576](https://doi.org/10.64589/juri/231576) |
+| **Official code** | Not listed in the paper (the algorithms are in its Supplementary Information, S1–S3) |
 | **Code folder** | [`paper_b/`](paper_b/) |
 | **Team** | Mohamed Ahmed, Nouran Wael, Mariem Farouk |
 
 ### Problem
-**Goal:** [TBD]  
-**Input:** [TBD]  
-**Output:** [TBD]
+**Goal:** Let two low-cost mobile manipulators grasp and carry a long cylindrical object together, using only their onboard RGB cameras.  
+**Input:** The 1280×720 RGB camera stream of each robot.  
+**Output:** Robot motion, arm and gripper commands, with grasping, lifting and placing synchronized between the two robots.
+
+Existing cooperative-transport systems often depend on external tracking, depth sensors, pre-built maps or direct robot-to-robot messaging. This paper aims for a lightweight pipeline on commodity hardware.
 
 ### Approach
-[Key idea, pipeline and architecture.]
+- **Vision:** color-based HSV thresholding with OpenCV finds a blue stripe at each end of the cylinder (alignment) and a red rim (approach). A proportional controller steers each robot using the detected centroid.
+- **Event-driven synchronization:** each robot runs in its own software thread on one host computer. Three bilateral barriers (grip, lift, place) make each robot wait for its partner before continuing, so no direct robot-to-robot messaging is needed.
+- **Task phases:** blue lateral alignment, red rim approach, synchronized gripping, cooperative lifting, sideways transport (1.0 m), coordinated placement and gripper release.
+- **Hardware in the paper:** two DJI RoboMaster EP Core robots (Mecanum chassis, two-joint arm, pneumatic gripper, RGB camera) controlled through the RoboMaster Python SDK.
+
+| Study | Result reported in the paper |
+|-------|------------------------------|
+| Repeatability (5 trials, fixed positions) | 100% success, mean task time 65.26 ± 1.65 s |
+| Generalization (6 initial configurations) | 100% success, task time 50.8–86.5 s, mean 73.08 s |
+| Grip synchronization latency | 6 s or less for symmetric starts, about 22 s for asymmetric starts |
+
+The authors list these limitations: dependence on tuned HSV thresholds, fixed transport conditions and a single-host coordination architecture.
 
 ### Implementation
-- **Existing code used:** [TBD]
-- **Implemented by us:** [TBD]
-- **Challenges and solutions:** [TBD]
+- **Existing code used:** _To be confirmed_
+- **Planned:** reproduce the pipeline (HSV detection, proportional control and event-based synchronization) in a simulation, if the physical robots are not available.
+- **Implemented by us:** _To be completed_
+- **Challenges and solutions:** _To be completed_
 
 ### Dataset
-[Name, source, size, split and preprocessing.]
+The paper does not use a dataset. It evaluates the system through physical trials: 5 repeatability trials and 6 initial-position configurations on a flat floor under fluorescent lighting. Our own test setup: _to be completed_.
 
 ### Experiments and Results
-**Success criteria:** [TBD]
+**Success criteria:** _To be completed_
 
 | Experiment | Metric | Result |
 |------------|--------|--------|
-| Baseline | [TBD] | – |
-| Our implementation | [TBD] | – |
-| Parameter study | [TBD] | – |
+| Repeatability | Success rate, task time | – |
+| Initial-position generalization | Success rate, grip synchronization latency | – |
+| Our implementation | Success rate, task time | – |
 
-[Sample outputs, including successes and failures, and what they show.]
+_Sample outputs will be added here._
 
 ## Comparison
 
@@ -190,8 +200,8 @@ Dual-Project/
 ### Installation
 
 ```bash
-git clone [repository-url]
-cd [repository-name]
+git clone https://github.com/Hassan-Abouelgoud/Dual-Project.git
+cd Dual-Project
 python -m venv venv
 source venv/bin/activate      # Windows: venv\Scripts\activate
 pip install -r requirements.txt
@@ -205,13 +215,13 @@ python paper_a/train.py --data data/
 python paper_b/train.py --data data/
 
 # Evaluate
-python common/evaluate.py --method a --weights [path]
-python common/evaluate.py --method b --weights [path]
+python common/evaluate.py --method a --weights path/to/weights
+python common/evaluate.py --method b --weights path/to/weights
 ```
 
 ## Conclusion and Future Work
 
-[Main findings, limitations and ideas for improvement.]
+_To be completed after the experiments._
 
 ## Deliverables
 
@@ -227,6 +237,6 @@ python common/evaluate.py --method b --weights [path]
 ## References
 
 1. A. Wang, H. Chen, L. Liu, K. Chen, Z. Lin, J. Han, G. Ding. "YOLOv10: Real-Time End-to-End Object Detection." NeurIPS 2024. https://arxiv.org/abs/2405.14458
-2. [Paper B citation]
-3. [Datasets]
-4. [External code and libraries]
+2. M. H. Aljohani, M. Abdel-Nasser, M. F. Mysorewala. "Vision-Guided Cooperative Manipulation Framework for Synchronized Grasping and Transport of Cylindrical Objects Using Dual Mobile Manipulators." Journal of Undergraduate Research International 2(3B), 74–81 (2026). https://doi.org/10.64589/juri/231576
+3. T.-Y. Lin et al. "Microsoft COCO: Common Objects in Context." ECCV 2014 (dataset used by YOLOv10).
+4. YOLOv10 official code: https://github.com/THU-MIG/yolov10

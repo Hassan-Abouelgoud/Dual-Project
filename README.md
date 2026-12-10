@@ -154,7 +154,7 @@ A comparison between the two papers is in [`comparison/`](comparison/README.md).
 
 ## Getting Started
 
-> The structure and commands below are the planned layout. Update them once the code exists.
+> The structure and commands below are the planned layout. Will be updated once the code is done.
 
 ### Repository Structure
 

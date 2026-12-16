@@ -1,0 +1,4 @@
+# Filled in Stage 2. Development poses (tuning) and test poses (paper's fixed
+# position + T6..T11), kept apart per rule R2. Do not edit after env-v1.0.
+development: []
+test: []

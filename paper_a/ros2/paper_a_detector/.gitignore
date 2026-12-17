@@ -1,0 +1,19 @@
+# colcon output
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
+
+# model weights (downloaded by ultralytics)
+*.pt
+
+# virtual environments
+yolo_env/
+venv/
+.venv/
+
+# ultralytics prediction output
+runs/

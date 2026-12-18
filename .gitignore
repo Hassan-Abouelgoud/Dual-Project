@@ -14,3 +14,6 @@ __pycache__/
 *.pt
 yolo_env/
 run_report.txt
+
+# sample photo, copied from the ultralytics package by spawn_billboard.sh
+paper_a/ros2/sim_assets/bus_billboard/bus.jpg

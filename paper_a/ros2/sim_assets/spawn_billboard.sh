@@ -18,6 +18,16 @@ DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/bus_billboard" && pwd)"
 SDF="$(mktemp --suffix=.sdf)"
 trap 'rm -f "$SDF"' EXIT
 
+# The photo is not in the repo: copy the sample bus.jpg from the installed
+# ultralytics package (AGPL-3.0). Set YOLO_PY to use another python.
+YOLO_PY="${YOLO_PY:-$HOME/yolo_env/bin/python}"
+SRC="$("$YOLO_PY" -c 'import pathlib, ultralytics; print(pathlib.Path(ultralytics.__file__).parent / "assets" / "bus.jpg")')"
+if [ ! -f "$SRC" ]; then
+  echo "bus.jpg not found at $SRC (is ultralytics installed in $YOLO_PY?)" >&2
+  exit 1
+fi
+cp "$SRC" "$DIR/bus.jpg"
+
 # Gazebo needs an absolute texture path, so fill it in for this checkout.
 sed "s|@BILLBOARD_DIR@|$DIR|" "$DIR/model.sdf" > "$SDF"
 

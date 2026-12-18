@@ -108,6 +108,12 @@ walls), so a photo billboard (the ultralytics `bus.jpg` sample photo,
 showing a bus and people) stands in for real objects. It is in
 `paper_a/ros2/sim_assets/`.
 
+The demo photo is the sample image `bus.jpg` from the Ultralytics package
+(AGPL-3.0, https://github.com/ultralytics/ultralytics/blob/main/LICENSE) and
+is used only as a test image; `spawn_billboard.sh` copies it from the
+installed package at run time, so it is not stored in this repo. Screenshots
+in `assets/` show detections on it.
+
 ```bash
 # 1. start the simulation with `tb3` and press play
 # 2. spawn the billboard ~2 m in front of the robot's camera

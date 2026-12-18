@@ -88,6 +88,43 @@ The node logs lines like:
 
     FPS 9.8 | inference 72.4 ms | callback 80.1 ms | end-to-end 95.3 ms | detections 2
 
+## Using a different model
+
+```bash
+ros2 launch paper_a_detector detector.launch.py model:=/path/to/best.pt conf:=0.25
+```
+
+- `model` takes an absolute path (or `~/...`) to any weights file, or a bare
+  name such as `yolov10s.pt`, which is looked up in the workspace root
+  (`~/ros2_ws`). If a bare name is not there, ultralytics tries to download it.
+- The weights must load with `ultralytics.YOLO(path)` and return COCO-style
+  boxes (`xyxy`, class id, score, with class names in `model.names`).
+- Weights (`*.pt`) are never committed; share them outside git.
+
+## Demo
+
+The plain TurtleBot3 world has nothing YOLO recognizes (only pillars and
+walls), so a photo billboard (the ultralytics `bus.jpg` sample photo,
+showing a bus and people) stands in for real objects. It is in
+`paper_a/ros2/sim_assets/`.
+
+```bash
+# 1. start the simulation with `tb3` and press play
+# 2. spawn the billboard ~2 m in front of the robot's camera
+source /opt/ros/lyrical/setup.bash
+paper_a/ros2/sim_assets/spawn_billboard.sh
+# 3. run the detector (three source lines from "Run" first)
+ros2 launch paper_a_detector detector.launch.py
+# 4. view and check the output
+ros2 run rqt_image_view rqt_image_view /detections/image
+ros2 topic echo /detections --once
+```
+
+Expected: one `bus` and a few `person` detections, as in
+`assets/gazebo_detection_demo.png`. Timings are slow when another heavy job
+is running on the CPU (about 1 FPS, around 1 s per inference, was measured
+that way).
+
 ## .gitignore
 
     build/

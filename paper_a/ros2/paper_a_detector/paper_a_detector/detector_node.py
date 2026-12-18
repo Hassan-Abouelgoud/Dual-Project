@@ -36,6 +36,8 @@ from rclpy.node import Node
 from rclpy.qos import HistoryPolicy, QoSProfile, ReliabilityPolicy
 from rclpy.time import Time
 from sensor_msgs.msg import Image
+from vision_msgs.msg import (BoundingBox2D, Detection2D, Detection2DArray,
+                             ObjectHypothesisWithPose)
 
 from paper_a_detector.detector import PlaceholderDetector, YoloV10Detector
 
@@ -68,12 +70,14 @@ class DetectorNode(Node):
         super().__init__('detector_node')
         self.declare_parameter('image_topic', '/camera/image_raw')
         self.declare_parameter('output_topic', '/detections/image')
+        self.declare_parameter('detections_topic', '/detections')
         self.declare_parameter('detector', 'yolov10')
         self.declare_parameter('model', 'yolov10n.pt')
         self.declare_parameter('conf', 0.25)
 
         in_topic = self.get_parameter('image_topic').value
         out_topic = self.get_parameter('output_topic').value
+        det_topic = self.get_parameter('detections_topic').value
         kind = str(self.get_parameter('detector').value).lower()
         model = str(self.get_parameter('model').value)
         conf = float(self.get_parameter('conf').value)
@@ -108,6 +112,7 @@ class DetectorNode(Node):
                          history=HistoryPolicy.KEEP_LAST, depth=1)
         self.sub = self.create_subscription(Image, in_topic, self.on_image, qos)
         self.pub = self.create_publisher(Image, out_topic, 10)
+        self.det_pub = self.create_publisher(Detection2DArray, det_topic, 10)
 
         # Stats timer on the steady (wall) clock, so it fires every 2 real
         # seconds whatever the Gazebo real-time factor is.
@@ -163,6 +168,7 @@ class DetectorNode(Node):
         out = self.bridge.cv2_to_imgmsg(frame, encoding='bgr8')
         out.header = msg.header
         self.pub.publish(out)
+        self.det_pub.publish(self._make_detections(msg.header, detections))
 
         proc_ms = (time.perf_counter() - t_recv) * 1000.0
         delay_ms = self._stamp_delay_ms(msg)
@@ -175,6 +181,30 @@ class DetectorNode(Node):
                 self.delay_ms += delay_ms
                 self.delay_n += 1
 
+    def _make_detections(self, header, detections):
+        arr = Detection2DArray()
+        arr.header = header
+        for x1, y1, x2, y2, label, score in detections:
+            det = Detection2D()
+            det.header = header
+            box = BoundingBox2D()
+            cx, cy = (x1 + x2) / 2.0, (y1 + y2) / 2.0
+            if hasattr(box.center, 'position'):
+                box.center.position.x = cx
+                box.center.position.y = cy
+            else:
+                box.center.x = cx
+                box.center.y = cy
+            box.size_x = float(x2 - x1)
+            box.size_y = float(y2 - y1)
+            det.bbox = box
+            hyp = ObjectHypothesisWithPose()
+            hyp.hypothesis.class_id = str(label)
+            hyp.hypothesis.score = float(score)
+            det.results.append(hyp)
+            arr.detections.append(det)
+        return arr
+
     def _stamp_delay_ms(self, msg):
         stamp = Time.from_msg(msg.header.stamp)
         if stamp.nanoseconds == 0:
@@ -184,7 +214,7 @@ class DetectorNode(Node):
         # use different time sources (usually use_sim_time is false).
         if delay_ms < 0 or delay_ms > 10_000:
             if not self._warned_clock:
-                self.get_logger().warn(
+                self.get_logger().warning(
                     f'Image stamp and node clock differ by {delay_ms:.0f} ms. '
                     'With Gazebo, start the node with use_sim_time:=true.')
                 self._warned_clock = True
@@ -220,7 +250,7 @@ class DetectorNode(Node):
                         f'stamp->publish {delay} | detections {self.last_dets}')
                 self._reset_stats()
         if line is None:
-            self.get_logger().warn(
+            self.get_logger().warning(
                 f'no frames processed in the last {elapsed:.1f} s '
                 f'(received {received}). Is Gazebo playing?')
         else:

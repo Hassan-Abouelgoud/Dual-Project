@@ -15,5 +15,6 @@ setup(
     maintainer="CSE429 team",
     description="Ground-truth recorder, offline evaluation, statistics, plots",
     license="MIT",
-    entry_points={"console_scripts": []},
+    entry_points={"console_scripts": ["record_gt = coop_eval.record_gt:main",
+                                      "evaluate = coop_eval.evaluate:main"]},
 )

@@ -1,49 +1,45 @@
-# Project Proposal: Real-Time Object Detection with YOLOv10 for a Simulated ROS 2 Robot
+# Project Proposal: YOLOv10 on a Simulated ROS 2 Robot
 
-**Course:** CSE 429, Computer Vision and Pattern Recognition  
-**Team (Paper A):** Hassan Abouelgoud, Ahmed Rashed, Mairoun Meachel
+**Course:** CSE 429, Computer Vision and Pattern Recognition, E-JUST (Dr. Ahmed Gomaa)
+**Team A:** Hassan Abouelgoud (120230083), Ahmed Rashed (120230263), Mairoun Meachel (120230136)
+**Paper A:** Wang et al., *YOLOv10: Real-Time End-to-End Object Detection*, NeurIPS 2024
 
-## Problem Statement
+## 1. Goal
 
-**Goal:** Study YOLOv10 (Wang et al., NeurIPS 2024), a real-time object detector that needs no NMS post-processing, and test whether it works as the vision module of a mobile robot in simulation.
+Study YOLOv10 and show that it works as the "eyes" of a robot. A simulated TurtleBot3 in Gazebo streams camera images through ROS 2. Our detection node runs YOLOv10 on them and publishes boxes, classes and scores as ROS 2 messages. We also measure how well the model detects objects and how fast it runs.
 
-- **Input:** An RGB image, or the live camera stream of a simulated TurtleBot3 in Gazebo.
-- **Output:** Bounding boxes, class labels and confidence scores, published as ROS 2 messages together with an annotated image.
+## 2. Approach
 
-## Approach
+1. **Paper study.** YOLOv10 removes non-maximum suppression at inference by training with consistent dual assignments (one-to-many head for training, one-to-one head for inference), plus efficiency- and accuracy-driven block designs.
+2. **Models.** Run the official pretrained YOLOv10-N and YOLOv10-S, and train the same two models on Kaggle (GPU) within the available budget.
+3. **ROS 2 + Gazebo.** A ROS 2 Lyrical node subscribes to `/camera/image_raw`, runs the detector, and publishes an annotated image (`/detections/image`) and `vision_msgs/Detection2DArray` (`/detections`). Any trained weights are loaded with one launch argument (`model:=`). A demo scene in Gazebo provides objects the model can recognize.
+4. **Baseline.** A simple colour-threshold (HSV) detector on Gazebo frames, to see what the deep model adds.
 
-1. **Review and understand** the paper: consistent dual assignments (one-to-many and one-to-one heads) that remove NMS, plus the efficiency-driven and accuracy-driven design changes.
-2. **Run and evaluate** the official YOLOv10 model with COCO-pretrained weights.
-3. **Integrate with ROS 2:** a node subscribes to the simulated camera topic, runs YOLOv10, and publishes detections and an annotated image. The robot runs in Gazebo on ROS 2 Jazzy.
-4. **Compare** YOLOv10 with a naive classical baseline (HSV color thresholding), and compare YOLOv10 model sizes against each other.
+## 3. Data
 
-## Experiments and Results
+- **COCO val2017** (5,000 images, 80 classes) for accuracy.
+- About 200 frames captured from the Gazebo camera, labelled by hand, for the simulation test.
 
-**Datasets**
-- **COCO val2017** (5,000 images) for standard evaluation.
-- **Our own Gazebo set:** frames captured from the simulated robot camera in a world with everyday objects, annotated by hand. Target: about 200 images. Protocol: vary object positions, distances and lighting, then split them into validation and test sets.
+## 4. Evaluation plan
 
-**Existing code used:** the official YOLOv10 repository (THU-MIG/yolov10) with pretrained weights, ROS 2, the TurtleBot3 Gazebo packages and OpenCV.
+| Experiment | Measure |
+|---|---|
+| Pretrained N and S on COCO val2017 | AP, compared with the paper (N 38.5, S 46.3) |
+| Our trained N and S on COCO val2017 | AP, against the pretrained models and the paper |
+| N vs S in the ROS 2 node (CPU only) | FPS, inference time (ms), camera-to-output delay |
+| Input size (640 vs 320) | speed and accuracy trade-off |
+| YOLOv10 vs HSV baseline on Gazebo frames | precision and recall |
+| Live demo | robot driven by teleop, detections shown in rqt |
 
-**Implemented by us:** the ROS 2 detection node and launch file, the Gazebo world, the annotation and evaluation scripts, the latency measurement, and the HSV baseline.
+## 5. Success criteria
 
-**Experiments**
+- The full pipeline (camera, detector, published messages) runs end to end in simulation. **Already working.**
+- Pretrained AP reproduced to within about 2 points of the paper.
+- YOLOv10 clearly outperforms the HSV baseline on Gazebo frames.
+- All speed numbers measured and reported honestly. The laptops have no GPU, so we expect a few FPS on CPU, far below the paper's T4 latencies (N 1.84 ms, S 2.49 ms).
 
-| # | Experiment | Metrics |
-|---|------------|---------|
-| 1 | YOLOv10-N, S and M on COCO val2017 | AP, latency |
-| 2 | Pretrained YOLOv10 on our Gazebo set (no fine-tuning) | AP, precision, recall |
-| 3 | HSV color-threshold baseline on the Gazebo set | Precision, recall |
-| 4 | Parameter study: model size, confidence threshold, input resolution, lighting | AP, FPS |
-| 5 | End-to-end ROS 2 pipeline, camera to published detection | FPS, delay |
-| 6 | Qualitative analysis of successes and failures | Example figures |
+## 6. Expected challenges
 
-If experiment 2 is weak, we fine-tune on part of our Gazebo set and repeat it.
+Gazebo's plain objects are not recognized by a model trained on real photos, so we add a real-photo billboard to the scene. Training on Kaggle is limited by session time, so our trained models may not reach the paper's AP. We will report whatever we measure.
 
-**Success** means that:
-- the ROS 2 pipeline runs end to end and shows live detections in a demo,
-- COCO AP for each variant comes within about 2 points of the value reported in the paper,
-- YOLOv10 clearly beats the HSV baseline on the Gazebo set,
-- the pipeline runs at an interactive frame rate on our hardware (target: at least 10 FPS).
-
-**Expected and uncertain outcomes.** We expect COCO accuracy close to the paper's, and latency that grows with model size. We are unsure how well a model trained on real photos transfers to simulated objects, and whether our laptops can run Gazebo and the detector together at real-time speed.
+**Deliverables:** GitHub repository, written report, poster, 2-minute video and live demo.

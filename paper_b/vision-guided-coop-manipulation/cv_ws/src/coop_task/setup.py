@@ -15,5 +15,6 @@ setup(
     maintainer="CSE429 team",
     description="Phase state machine, barriers, trial reset, experiment runner, logging",
     license="MIT",
-    entry_points={"console_scripts": []},
+    entry_points={"console_scripts": ["reset_trial = coop_task.sim_control:main", "env_check = coop_task.env_check:main",
+                                      "camera_noise = coop_task.camera_noise:main"]},
 )

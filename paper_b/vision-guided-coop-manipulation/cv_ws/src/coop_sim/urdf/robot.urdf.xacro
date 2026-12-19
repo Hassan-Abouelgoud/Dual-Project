@@ -73,7 +73,7 @@
         <horizontal_fov>${cam['hfov']}</horizontal_fov>
         <image><width>${cam['width']}</width><height>${cam['height']}</height><format>R8G8B8</format></image>
         <clip><near>0.03</near><far>20</far></clip>
-        <!-- no <noise> here: coop_task/camera_noise adds it, seeded (D11) -->
+        <!-- no <noise> here: coop_task/image_degrader adds it, seeded (D11) -->
       </camera>
     </sensor>
     <sensor name="seg" type="segmentation">
@@ -176,6 +176,7 @@
     </plugin>
     <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
       <topic>/${ns}/joint_states</topic>
+      <update_rate>100</update_rate>  <!-- every step (1000 Hz) overloads the Python nodes -->
     </plugin>
     <xacro:macro name="position_controller" params="joint topic speed">
       <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">

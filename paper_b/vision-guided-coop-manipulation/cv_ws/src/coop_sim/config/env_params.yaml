@@ -6,7 +6,7 @@
 world:
   name: coop
   step: 0.001
-  real_time_factor: 0.5        # final, from Member 1's laptop (D19)
+  real_time_factor: 1.0        # upper limit only: trials run in lockstep, so it cannot change results (D27)
   ambient: 0.35
   sun:  {diffuse: 0.8, direction: [0.0, 0.35, -0.9]}
   fill: {diffuse: 0.45}         # one light facing each rim, no shadows
@@ -43,6 +43,7 @@ arm_poses:                     # wrist (x, z) in the robot frame
   above: [0.235, 0.345]
   grasp: [0.235, 0.245]
   lift:  [0.235, 0.345]
+  place: [0.235, 0.045]        # pipe 2 cm above the floor (D23)
 gripper_closed: {open: 0.0, grip: 0.60, release: 0.0}    # fraction of travel closed (D13)
 start_pose:                    # nominal start, matches the paper's Figure 4(a)
   r1: {x: -0.38, y: -0.55, yaw: 1.5707963}

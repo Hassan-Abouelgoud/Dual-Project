@@ -19,7 +19,7 @@ World frame: pipe axis along x, robots start at y < 0 facing +y. `r1` handles th
 
 | Topic (per robot) | Use |
 |-------|-----|
-| `/<ns>/camera/image`, `/<ns>/camera/camera_info` | what the vision sees (noise added, reliable QoS) |
+| `/<ns>/camera/image`, `/<ns>/camera/camera_info` | what the vision sees (noise and degraded conditions added by `image_degrader`, reliable QoS) |
 | `/<ns>/seg/labels_map` | ground truth only: 1 left blue, 2 right blue, 3 left red, 4 right red, 5 body, 6 box |
 | `/<ns>/cmd_vel`, `/<ns>/odom`, `/<ns>/joint_states` | base and joints |
 | `/<ns>/arm/{shoulder,elbow,wrist}/cmd`, `/<ns>/gripper/{left,right}/cmd` | joint targets; use `coop_task.sim_control` |

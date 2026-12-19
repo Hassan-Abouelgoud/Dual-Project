@@ -16,7 +16,7 @@
 | C3 real-time factor (two cameras) | 0.70 with window, 0.76 headless | | |
 | Role | runs trials / analysis | runs trials / analysis | runs trials / analysis |
 
-**Decision: GO / NO-GO** (circle one): *open until Members 2 and 3 have run C1–C3.* Member 1's laptop: all ten checks pass.
+**Decision: GO / NO-GO** (circle one): *to be decided by the team.* Member 1's laptop: all ten checks pass. Members 2 and 3 run their checks at the Stage 5 handover (D18); until then all work runs on Member 1's laptop.
 
 Decision gate (Stage 0): NO-GO if C1 (colors), C3 (two cameras) or C4 (true poses) fails with no workaround. C5 failing is not a blocker (IoU is dropped; centroid error uses projected positions).
 
@@ -26,7 +26,7 @@ Decision gate (Stage 0): NO-GO if C1 (colors), C3 (two cameras) or C4 (true pose
 |---|------------|------------|---------|--------|--------------------------|
 | C1 | Colors | Median HSV of the blue stripe and red rim pixels (segmentation mask) in OpenCV | Blue H ≈ 100–125, red H ≈ 0–10 or 170–179 (OpenCV units) | **Pass.** Blue H=120, red H=0 |  |
 | C2 | Camera rate | Header stamps of `/robot1/camera/image` over 10 s | ≈ 15 Hz (sim time), < 5% dropped | **Pass.** 15.00 Hz sim time, 0% dropped | Subscribe with reliable QoS (D5) |
-| C3 | Two cameras at once | Both robots, RGB + segmentation, all bridged; sim time / wall time from the image stamps over 20 s (D7) | RTF ≥ 0.5 on every laptop | **Pass (1 of 3 laptops).** RTF 0.70 with window, 0.76 headless |  |
+| C3 | Two cameras at once | Both robots, RGB + segmentation, all bridged; sim time / wall time from the image stamps over 20 s (D7) | RTF ≥ 0.5 on every laptop | **Pass on Member 1's laptop; the others at Stage 5 (D18).** RTF 0.70 with window, 0.76 headless |  |
 | C4 | True poses | `/model/<name>/pose` (PosePublisher) → `tf2_msgs/TFMessage` | Pipe and robot poses in ROS 2 with timestamps | **Pass** with PosePublisher | `dynamic_pose/info` loses names and stamps in the bridge; use PosePublisher per model (D4) |
 | C5 | True masks | `/robot1/seg/labels_map` | Stripe (10) and rim (20) have their own values | **Pass.** Labels 1, 10, 20, 30 all present |  |
 | C6 | Camera intrinsics | `camera_info` → `image_geometry.PinholeCameraModel`; project the rim centre | fx matches the FOV; point lands on the rim | **Pass.** fx=1108.8 as expected; point on the rim |  |
@@ -46,7 +46,7 @@ Write here anything a later stage needs to know, for example:
 Findings from Member 1's laptop, 2026-12-19:
 
 - **Image subscriptions must be reliable (D5).** With best-effort QoS, 32–48% of the 1280×720 frames were lost between the bridge and the subscriber, although Gazebo rendered a steady 15 Hz. With reliable QoS, all four streams arrived with 0% loss.
-- **Real-time factor:** 0.70 sustained with the window, 0.76 headless, measured with four 1280×720 cameras. The gz stats value is a noisy snapshot (0.06 to 1.07 in the same run), so don't use it alone. Stage 1 still needs the slowest laptop's value.
+- **Real-time factor:** 0.70 sustained with the window, 0.76 headless, measured with four 1280×720 cameras. The gz stats value is a noisy snapshot (0.06 to 1.07 in the same run), so don't use it alone. Stage 1 uses 0.5 (D19).
 - **Memory:** WSL sees 7 GB of the laptop's 16 GB.
 - **Colors are very clean** (S=255, exact hues), so the baseline may never fail in nominal conditions; rule R7's degraded conditions matter. The red rim is fairly dark (V=119 against the paper's threshold of 80), so it has less margin than the blue stripe (V=211).
 - **Segmentation labels:** one `Label` plugin per visual works. `labels_map` has three equal channels, so channel 0 is the label.

@@ -58,11 +58,12 @@ If the plan, the paper and the code disagree, stop and tell the user. Do not pic
 ## Current status (update this section as stages finish)
 
 - **Stage 0: in progress.** C1 to C10 all pass on Member 1's laptop (2026-12-19, RTF 0.70 with window, 0.76 headless). See `docs/suitability_report.md` and decisions D4 to D7 (PosePublisher for true poses, reliable QoS for images, server and window as separate processes).
-  - Still open: C1 to C3, `cv_env_check` and `gz sim shapes.sdf` on the laptops of Members 2 and 3; the 0.3 exercise for everyone; the team's GO/NO-GO; the TA answers (T1 to T7); the proposal update (`proposal_paper_b.md` is not in the repo).
+  - Still open: the team's GO/NO-GO; the TA answers (T1 to T7); the proposal update (`proposal_paper_b.md` is not in the repo); Member 1's 0.3 exercise; the `setup/` installers are not in the repo.
+  - Moved to the Stage 5 handover (D18): Members 2 and 3's installs, `cv_env_check`, `gz sim shapes.sdf`, C1 to C3, 0.3 exercise, and `env_check`. Do not ask for their laptops before Stage 5.
   - Known behaviour: `DetachableJoint` starts attached, so publish `detach` first. The Gazebo window sometimes crashes under WSLg; the server keeps running.
 - **Stage 1: built, all checks pass on Member 1's laptop (2026-12-19), working ahead of Stage 0 (D8).** Branch `stage-01-sim-env`. See `cv_ws/src/coop_sim/README.md`, decisions D8 to D17 and `results/1_env_check/`.
   - All environment numbers are in `cv_ws/src/coop_sim/config/env_params.yaml`; run `scripts/make_models.py` after changing it.
-  - Placeholder: `real_time_factor` 0.5 (D8). Set it from the slowest laptop's C3 before `env-v1.0`.
+  - `real_time_factor` 0.5 is final (D19). A laptop that cannot hold it at the handover does analysis only.
 - **Stage 2 needs to know:** the pipe is reached 30 to 42° off its axis; vision reads `/<ns>/camera/image` (noisy), not `image_raw`; lighting conditions must change all three lights (D15).
 
 ## How to work with the user

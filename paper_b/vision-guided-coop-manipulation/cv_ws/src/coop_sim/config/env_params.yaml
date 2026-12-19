@@ -6,7 +6,7 @@
 world:
   name: coop
   step: 0.001
-  real_time_factor: 0.5        # PLACEHOLDER until all three laptops ran C3 (D8)
+  real_time_factor: 0.5        # final, from Member 1's laptop (D19)
   ambient: 0.35
   sun:  {diffuse: 0.8, direction: [0.0, 0.35, -0.9]}
   fill: {diffuse: 0.45}         # one light facing each rim, no shadows

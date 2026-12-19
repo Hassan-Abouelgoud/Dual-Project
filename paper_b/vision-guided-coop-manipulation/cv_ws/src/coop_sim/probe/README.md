@@ -44,7 +44,7 @@ It takes about two minutes, prints PASS/FAIL per check, saves frames to `probe/o
 ## Who runs what
 
 - **Member 1:** all ten checks on their laptop.
-- **Members 2 and 3:** at least C1–C3 on their own laptops (`--only C1 C2 C3`). C3 decides whether a laptop can run trials (real-time factor ≥ 0.5).
+- **Members 2 and 3:** at the Stage 5 handover, not before (D18): at least C1–C3 on their own laptops (`--only C1 C2 C3`). C3 decides whether a laptop can run trials (real-time factor ≥ 0.5).
 
 ## Look at the pictures, not only the numbers
 

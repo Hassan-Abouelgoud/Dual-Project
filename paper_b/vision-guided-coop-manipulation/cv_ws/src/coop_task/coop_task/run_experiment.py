@@ -24,6 +24,7 @@ from pathlib import Path
 
 import rclpy
 import yaml
+from ament_index_python.packages import get_package_share_directory
 from rcl_interfaces.srv import SetParameters
 from rclpy.parameter import Parameter
 from rclpy.signals import SignalHandlerOptions
@@ -161,7 +162,7 @@ class Runner:
             row.update(trial_id=trial_id, pipeline=self.name, condition=c, pose_set=group, pose_id=pose_id,
                        seed=seed, env_version=env, vision_version=vision)
             self.log.add(row, t.frames)
-            print(f"[{i}/{len(jobs)}] {trial_id}: " + (f"OK {row['total_time']:.1f} s" if row["success"]
+            print(f"{time.strftime('%T')} [{i}/{len(jobs)}] {trial_id}: " + (f"OK {row['total_time']:.1f} s" if row["success"]
                   else f"FAILED {row['failure_reason']}"), flush=True)
         self.set_condition({})
         self.set_degrader(effects="{}", seed=0, t0=0.0)
@@ -218,6 +219,9 @@ def main():
 def attempt(a, repo):
     """Run the open trials with one simulation (a new one if --launch)."""
     sim = runner = None
+    # inherited by the simulation too: shared memory large enough for the camera images
+    os.environ["FASTRTPS_DEFAULT_PROFILES_FILE"] = os.path.join(
+        get_package_share_directory("coop_sim"), "config", "fastdds.xml")
     if a.launch:
         with open(Path(a.out) / "sim.log", "w") as f:
             sim = subprocess.Popen(["ros2", "launch", "coop_sim", "sim.launch.py", "gui:=false"],

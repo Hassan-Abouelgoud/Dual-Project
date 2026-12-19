@@ -61,8 +61,10 @@ After a run, open the saved frames (`explorer.exe .` from the output folder open
 |-------|---------------------|
 | Any: "no image" | `gz topic -l \| grep camera` shows the Gazebo topic? `ros2 topic list` shows the ROS one? If only Gazebo has it, the bridge isn't running. |
 | C1 | Read the H values in the output. If blue is ~120 but red is ~5, it's a pass. If both are off, check `c1_rgb.png` for lighting/tint. |
+| Gazebo window doesn't open | Under WSLg it sometimes aborts with "Failed to create OpenGL context". The server keeps running, so the checks still work. To get the window back: `gz sim -g` in another terminal. |
+| C2 drops frames | Subscribe with *reliable* QoS. Best-effort loses 30-50% of 1280×720 frames (decision D5). |
 | C2, C3 | `cv_env_check` says `llvmpipe`? Update the GPU driver, `wsl --shutdown`. Try `gui:=false`. Close other programs. |
-| C4 | `ros2 topic echo /world/probe/dynamic_pose/info --once`. Empty `child_frame_id`? Workaround: PosePublisher system per model. |
+| C4 | `ros2 topic echo /model/pipe/pose --once`. Missing? Look for PosePublisher errors in terminal 1. (`/world/probe/dynamic_pose/info` is not used: the bridge drops its names and stamps, decision D4.) |
 | C5 | `gz topic -l \| grep seg`. If `labels_map` is missing, the segmentation sensor didn't load: look for errors in terminal 1. Not a blocker. |
 | C7 | `gz service -l \| grep light_config`. Missing means the UserCommands system didn't load. |
 | C8 | `gz topic -l \| grep robot1`. Look for `attach`/`detach`; if missing, the DetachableJoint plugin failed to load (terminal 1). |

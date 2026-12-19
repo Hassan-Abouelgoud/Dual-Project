@@ -1,0 +1,70 @@
+# CLAUDE.md
+
+Instructions for Claude Code in this repository. Read this file fully at the start of every session.
+
+## What this project is
+
+CSE 429 (Computer Vision and Pattern Recognition) course project. Team: Mohamed Ahmed, Nouran Wael, Mariam Mohamed.
+
+We rebuild the two-robot grasp-and-transport task from Aljohani, Abdel-Nasser and Mysorewala, "Vision-Guided Cooperative Manipulation Framework for Synchronized Grasping and Transport of Cylindrical Objects Using Dual Mobile Manipulators" (JURI), in ROS 2 Jazzy + Gazebo Harmonic. Then we **improve task performance by changing only the vision module**. The paper's vision (HSV thresholds, largest contour, centroid and area, proportional yaw control) is the **baseline**. The **oracle** (true poses from the simulator) is the upper bound.
+
+## Read before doing anything
+
+The plan, the paper and the constraints come first. Do not search the web or invent an approach before checking them. Their instructions take priority over your own defaults.
+
+1. `docs/plan/README.md`: the overview. Scope (section 2), fairness rules R1 to R8 (section 3), metrics (section 4), stage order (section 5), repository layout (section 7), risks (section 9), open TA decisions (section 10).
+2. `docs/plan/stages/stage_NN_*.md`: the instructions for the stage being worked on. Follow its steps, outputs, milestone and "Done when" list.
+3. `docs/paper/Vision-Guided-Cooperative.pdf`: the paper. Stage files cite its sections, figures and tables. Read the cited parts before building anything that should match the paper.
+4. `docs/decisions.md`: every decision made so far. It overrides placeholders in the stage files.
+5. `CONTRIBUTING.md`: branches, reviews, commits and tags.
+
+If the plan, the paper and the code disagree, stop and tell the user. Do not pick one silently.
+
+## Hard rules
+
+- **Stage order.** Stages 0 to 5 are strictly sequential (see the plan's section 5). Do not start a stage until the one before it has met its milestone, unless the user explicitly says to work ahead. If they do, mark every value that depends on the unfinished stage as a placeholder in `docs/decisions.md`.
+- **Fixed vs. variable.** Everything in the plan's section 2 "fixed environment" is frozen after the `env-v1.0` tag (end of Stage 2). After that, only `coop_vision` changes. Any change to the fixed environment needs `[ENV CHANGE]` in the PR title and a re-run of baseline and oracle (R8). Tell the user before making one.
+- **Fairness rules R1 to R8** apply to every stage. The ones most easily broken by accident:
+  - R1: test one technique at a time against the baseline.
+  - R2: tune only on development start poses and frames. The fixed position and configurations T6 to T11 are the test set, used only in Stage 11.
+  - R3: split frames by sequence, never at random.
+  - R4: no pipeline may exceed the baseline's speed limits.
+  - R5: all task timings in sim time (`use_sim_time:=true` on every node), camera at 15 Hz. Vision cost is measured in wall-clock ms.
+- **Log every decision.** Any choice that affects results (a threshold, a camera parameter, a speed, a workaround, a number of trials) gets one new line in `docs/decisions.md` in the same change: number, date, stage, decision, reason, who. Never edit an old line; add a new line that replaces it and name the one it replaces.
+- **TA decisions are not ours.** Items T1 to T7 in `docs/decisions.md` (from the plan's section 10) are decided by the TA. Do not assume an answer. Use the plan's proposed default only if the user says to, and log it as a placeholder.
+- **The plan is reference material.** Do not edit `docs/plan/` or `docs/paper/` unless the user asks. Record deviations in `docs/decisions.md` instead.
+
+## Environment
+
+- WSL2 instance `CSE429-Ubuntu`, Ubuntu 24.04, ROS 2 Jazzy, Gazebo Harmonic from `ros-jazzy-ros-gz`. Installed by `setup/setup_windows.bat` (Windows side) and `setup/setup_wsl.sh` (inside WSL). `cv_env_check` reports whether the install is complete and whether the GPU or software rendering (`llvmpipe`) is used.
+- Keep the repo in the WSL home folder (for example `~/cse429-coop-vision`), not on `/mnt/c/...`. Building on the Windows/OneDrive side is slow and sync can corrupt build files.
+- Build and source:
+
+  ```bash
+  cd cv_ws
+  colcon build --symlink-install
+  source install/setup.bash
+  ```
+
+- Gazebo opens a window through WSLg. Launching a simulation blocks the terminal, so run it in the background or a separate terminal, and stop the processes you started when done.
+- Package layout (plan section 7): `coop_sim` (worlds, models, launch, bridge), `coop_task` (state machine, barriers, reset, runner, logging), `coop_vision` (pipelines, controllers), `coop_eval` (ground truth, evaluation, statistics, plots). Configs in `configs/`. `data/` is git-ignored. Results go to `results/<experiment>/` together with the config that produced them.
+
+## Git
+
+- `main` is protected. Work on the stage branch (`stage-00-setup`, `stage-01-sim-env`, ...). Merge by pull request with at least one review from another member.
+- Small commits, present-tense messages. Never commit `data/`, bags (`*.mcap`, `*.db3`) or `build/ install/ log/`.
+- Ask before pushing, opening PRs, or creating tags (`env-v1.0`, `vision-final`).
+
+## Current status (update this section as stages finish)
+
+- **Stage 0: in progress.** C1 to C10 all pass on Member 1's laptop (2026-12-19, RTF 0.70 with window, 0.76 headless). See `docs/suitability_report.md` and decisions D4 to D7 (PosePublisher for true poses, reliable QoS for images, server and window as separate processes).
+  - Still open: C1 to C3, `cv_env_check` and `gz sim shapes.sdf` on the laptops of Members 2 and 3; the 0.3 exercise for everyone; the team's GO/NO-GO; the TA answers (T1 to T7); the proposal update (`proposal_paper_b.md` is not in the repo).
+  - Known behaviour: `DetachableJoint` starts attached, so publish `detach` first. The Gazebo window sometimes crashes under WSLg; the server keeps running.
+- **Stage 1 needs from Stage 0:** the slowest laptop's C3 real-time factor (it sets the world's `real_time_factor`), confirmation that C1, C3 and C4 pass, and how labels work per visual (C5).
+- Placeholder to replace in Stage 1: camera HFOV 60° (D2). Use the RoboMaster EP's real FOV from DJI's specifications, and match the mount height and tilt to the paper's Figure 4.
+
+## How to work with the user
+
+- Start each task by naming the stage and the step in its file that you are working on.
+- After building something, run it and check it against the stage's "Done when" list. Report what passed, what failed and what is still unchecked. Do not report a check as passed without running it.
+- When a step needs a choice the plan leaves open, give the options with one line on each, recommend one, and log the answer in `docs/decisions.md`.

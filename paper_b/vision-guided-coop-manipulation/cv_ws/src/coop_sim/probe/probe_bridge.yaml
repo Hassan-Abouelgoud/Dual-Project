@@ -7,9 +7,20 @@
   gz_type_name: "gz.msgs.Clock"
   direction: GZ_TO_ROS
 
-# C4: true poses of every non-static model, with sim-time stamps
-- ros_topic_name: "/world/probe/dynamic_pose/info"
-  gz_topic_name: "/world/probe/dynamic_pose/info"
+# C4: true pose of each moving model (PosePublisher system), with sim-time stamps.
+# /world/probe/dynamic_pose/info is not used: the bridge drops its names and stamps.
+- ros_topic_name: "/model/pipe/pose"
+  gz_topic_name: "/model/pipe/pose"
+  ros_type_name: "tf2_msgs/msg/TFMessage"
+  gz_type_name: "gz.msgs.Pose_V"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/model/robot1/pose"
+  gz_topic_name: "/model/robot1/pose"
+  ros_type_name: "tf2_msgs/msg/TFMessage"
+  gz_type_name: "gz.msgs.Pose_V"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/model/robot2/pose"
+  gz_topic_name: "/model/robot2/pose"
   ros_type_name: "tf2_msgs/msg/TFMessage"
   gz_type_name: "gz.msgs.Pose_V"
   direction: GZ_TO_ROS

@@ -110,17 +110,20 @@ def c3_two_cameras(c):
     for t in topics:  # subscribe so all four cameras render and get bridged
         c.node.watch(t, Image)
     c.node.spin_for(3.0)
-    rec = c.node.record(topics, 8.0)
-    rtf, samples = gz_rtf(W)
+    secs = 20.0
+    rec = c.node.record(topics, secs)
     got = {t: len(v) for t, v in rec.items()}
-    if rtf is None:
-        return res(ERROR, f"frames: {got}", "could not read real_time_factor from gz stats")
-    both = got[R1_IMG] > 0 and got[R2_IMG] > 0
-    ok = both and rtf >= 0.5
-    return res(PASS if ok else FAIL,
-               f"RTF {rtf:.2f} (samples {', '.join(f'{s:.2f}' for s in samples)}); frames in 8 s: "
-               + ", ".join(f"{t.split('/')[1]}{'/seg' if 'seg' in t else '/rgb'}={n}" for t, n in got.items()),
-               "2 RGB + 2 segmentation cameras at 1280x720, 15 Hz, all bridged")
+    frames = ", ".join(f"{t.split('/')[1]}{'/seg' if 'seg' in t else '/rgb'}={n}" for t, n in got.items())
+    if min(got.values()) < 3:
+        return res(FAIL, f"frames in {secs:.0f} s: {frames}", "a camera delivers (almost) no images")
+    # Sustained RTF: sim time passed / wall time passed, from the image stamps while
+    # all four streams are received. The gz stats value is a noisy snapshot.
+    rtf = min((v[-1][1] - v[0][1]) / (v[-1][0] - v[0][0]) for v in rec.values())
+    _, samples = gz_rtf(W)
+    return res(PASS if rtf >= 0.5 else FAIL,
+               f"sustained RTF {rtf:.2f} over {secs:.0f} s; frames: {frames}",
+               "2 RGB + 2 segmentation cameras at 1280x720, 15 Hz, all bridged; gz stats snapshots "
+               + ", ".join(f"{s:.2f}" for s in samples))
 
 
 def c4_true_poses(c):
@@ -136,9 +139,9 @@ def c4_true_poses(c):
     m = "; ".join(f"{n} ({p[0]:.3f}, {p[1]:.3f}, {p[2]:.3f}) yaw {math.degrees(p[3]):.1f} deg"
                   + (f" t={p[4]:.2f}s" if p[4] else "") for n, (p, _) in found.items())
     if srcs == {"ros"} and stamped:
-        return res(PASS, m, "from /world/probe/dynamic_pose/info bridged to tf2_msgs/TFMessage, sim-time stamps")
+        return res(PASS, m, "PosePublisher system per model, /model/<name>/pose bridged to tf2_msgs/TFMessage, sim-time stamps")
     return res(FAIL, m, f"source: {srcs}; poses readable only through the gz CLI, not in ROS 2 with stamps. "
-                        "Workaround: add the PosePublisher system to each model and bridge /model/<name>/pose")
+                        "Check the PosePublisher plugins and the /model/<name>/pose bridge entries")
 
 
 def c5_true_masks(c):
@@ -179,8 +182,8 @@ def c6_intrinsics(c):
     px_, py_, pz_ = (pipe[0], pipe[1], pipe[2]) if pipe else (0.0, 0.0, P["pipe"]["z"])
     near_end = py_ - (P["pipe"]["length"] / 2 + P["pipe"]["rim_thickness"] / 2)  # robot1 sees the -y end
     p_opt = V.world_to_optical((px_, near_end, pz_), t, R)
-    proj = cam.project3d_to_pixel(tuple(p_opt)) if hasattr(cam, "project3d_to_pixel") \
-        else cam.project3dToPixel(tuple(p_opt))
+    project = getattr(cam, "project_3d_to_pixel", None) or cam.project3dToPixel
+    proj = project(tuple(p_opt))
     u, v = int(round(proj[0])), int(round(proj[1]))
     rgb, labels = c.grab_r1()
     if labels is not None and (labels == P["labels"]["rim"]).any():

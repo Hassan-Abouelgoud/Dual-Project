@@ -96,7 +96,7 @@ def pipe_model():
           <pose>0 0 0 {roll} 0 0</pose>
           <geometry><cylinder><radius>{r}</radius><length>{l}</length></cylinder></geometry>
         </collision>{visuals}
-      </link>
+      </link>{pose_publisher()}
     </model>"""
 
 
@@ -115,6 +115,19 @@ def support_model():
         </visual>
       </link>
     </model>"""
+
+
+def pose_publisher():
+    """True model pose with name and sim-time stamp (C4). The bridged
+    dynamic_pose topic loses both, so each moving model publishes its own."""
+    return """
+      <plugin filename="gz-sim-pose-publisher-system" name="gz::sim::systems::PosePublisher">
+        <publish_model_pose>true</publish_model_pose>
+        <publish_link_pose>false</publish_link_pose>
+        <publish_nested_model_pose>false</publish_nested_model_pose>
+        <use_pose_vector_msg>true</use_pose_vector_msg>
+        <update_frequency>50</update_frequency>
+      </plugin>"""
 
 
 def camera_sensors(name):
@@ -188,7 +201,7 @@ def robot_model(name, x, y, yaw, detachable):
           {material("0.2 0.2 0.2 1")}
         </visual>{camera_sensors(name)}
       </link>
-      <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl"/>{joint}
+      <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl"/>{pose_publisher()}{joint}
     </model>"""
 
 

@@ -8,7 +8,6 @@ import rclpy
 from cv_bridge import CvBridge
 from geometry_msgs.msg import Twist
 from rclpy.node import Node
-from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import CameraInfo, Image
 from std_msgs.msg import Empty
 from tf2_msgs.msg import TFMessage
@@ -104,7 +103,8 @@ class ProbeNode(Node):
         self.stamps = {}       # topic -> list of (wall_time, stamp_sec) while recording
         self.recording = set()
         self.poses = {}        # name -> (x, y, z, yaw, stamp_sec)
-        self.create_subscription(TFMessage, "/world/probe/dynamic_pose/info", self._on_tf, 10)
+        for model in ("pipe", "robot1", "robot2"):
+            self.create_subscription(TFMessage, f"/model/{model}/pose", self._on_tf, 10)
         self.pubs = {}
         self._watched = set()
 
@@ -113,8 +113,9 @@ class ProbeNode(Node):
         if topic in self._watched:
             return
         self._watched.add(topic)
-        qos = qos_profile_sensor_data if msg_type is Image else 10
-        self.create_subscription(msg_type, topic, lambda m, t=topic: self._on_msg(t, m), qos)
+        # Reliable (the default for an int depth). Best-effort lost 30-50% of the
+        # 1280x720 frames between the bridge and the subscriber (decision D5).
+        self.create_subscription(msg_type, topic, lambda m, t=topic: self._on_msg(t, m), 10)
 
     def _on_msg(self, topic, msg):
         now = time.monotonic()
@@ -168,7 +169,7 @@ class ProbeNode(Node):
         return {t: list(self.stamps.get(t, [])) for t in topics}
 
     def pose(self, name, world="probe", timeout=5.0):
-        """True pose from the bridged dynamic_pose topic, else from the gz CLI."""
+        """True pose from the bridged PosePublisher topics, else from the gz CLI."""
         self.spin_for(0.2)
         end = time.monotonic() + timeout
         while name not in self.poses and time.monotonic() < end:

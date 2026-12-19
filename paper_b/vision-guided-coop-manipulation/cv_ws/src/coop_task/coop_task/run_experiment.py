@@ -5,7 +5,7 @@
 
 --poses       dev, test (Stage 11 only, needs --final), or pose names such as D1 D7
 --conditions  names from conditions.yaml, or all
---launch      start the simulation itself (no window) and stop it at the end
+--launch      start the simulation itself (no window), restart it every 8 trials, stop it at the end
 --resume      continue an interrupted batch: trials already in trials.csv are skipped
 --bag         also record every trial to data/bags/ (large)
 """
@@ -39,6 +39,9 @@ from coop_vision.loader import load_pipeline
 BAG_TOPICS = ["/clock", "/tf_static", *(f"/model/{m}/pose" for m in ("cylinder", *ROBOTS)),
               *(f"/{r}/{t}" for r in ROBOTS for t in
                 ("camera/image", "camera/camera_info", "seg/labels_map", "cmd_vel", "joint_states"))]
+
+
+RESTART_EVERY = 8   # trials per simulation; a long-running one gets slower and slower
 
 
 class SimProblem(Exception):
@@ -136,7 +139,10 @@ class Runner:
         jobs = [(f"{self.name}_{c}_{p[1]}_s{s}", c, *p, s) for c, p, s in itertools.product(names, poses, a.seeds)]
         todo = [(i, j) for i, j in enumerate(jobs, 1) if j[0] not in done]
         if not todo:
-            return
+            return True
+        left = 0
+        if a.launch:
+            left, todo = len(todo[RESTART_EVERY:]), todo[:RESTART_EVERY]
         # the config that produced the results is kept with them
         keep = self.log.out / "config"
         keep.mkdir(exist_ok=True)
@@ -166,6 +172,7 @@ class Runner:
                   else f"FAILED {row['failure_reason']}"), flush=True)
         self.set_condition({})
         self.set_degrader(effects="{}", seed=0, t0=0.0)
+        return not left
 
 
 def summary(path):
@@ -200,8 +207,8 @@ def main():
     try:
         while True:
             try:
-                attempt(a, repo)
-                break
+                if attempt(a, repo):
+                    break
             except SimProblem as e:
                 tries = tries + 1 if len(log.done()) == before else 1
                 before = len(log.done())
@@ -217,7 +224,7 @@ def main():
 
 
 def attempt(a, repo):
-    """Run the open trials with one simulation (a new one if --launch)."""
+    """Run open trials with one simulation (a new one if --launch). -> True if none are left."""
     sim = runner = None
     # inherited by the simulation too: shared memory large enough for the camera images
     os.environ["FASTRTPS_DEFAULT_PROFILES_FILE"] = os.path.join(
@@ -229,7 +236,7 @@ def attempt(a, repo):
     rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
     try:
         runner = Runner(a, repo)
-        runner.run()
+        return runner.run()
     finally:
         if runner:
             runner.node.close()

@@ -7,7 +7,7 @@ ros2 run coop_task run_experiment --launch --pipeline configs/pipelines/oracle.y
     --poses dev --conditions nominal --seeds 0-4 --out results/<name>
 ```
 
-`--launch` starts the simulation without a window. To watch, start `ros2 launch coop_sim sim.launch.py` yourself and leave it out. `--resume` continues an interrupted batch, `--bag` also records to `data/bags/`. Trials take about 2.5 times their simulated duration.
+`--launch` starts the simulation without a window and restarts it every 8 trials (D31). To watch, start `ros2 launch coop_sim sim.launch.py` yourself and leave it out. `--resume` continues an interrupted batch, `--bag` also records to `data/bags/`. Trials take about 3 to 4 times their simulated duration.
 
 | File | Content |
 |------|---------|

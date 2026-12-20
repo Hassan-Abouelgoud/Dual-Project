@@ -69,6 +69,7 @@ If the plan, the paper and the code disagree, stop and tell the user. Do not pic
   - Repeated trials differ by up to 0.2 s and 3.4 mm (D32). Vision reads `/<ns>/camera/image`, never `image_raw`.
 - **Stage 3: done (2026-12-20).** Branch `stage-03-ground-truth`. See `docs/dataset.md`, `cv_ws/src/coop_eval/README.md`, decisions D33 to D37. The dataset is only on Member 1's laptop (`data/gt/`, 8.4 GB): it has to be copied at the Stage 5 handover.
 - **Stage 4: done (2026-12-20), baseline frozen as `baseline-v1.0`.** Branch `stage-04-baseline`. Decisions D38 to D44, `results/4_*`. The grasp works only if the robot stops 0.135 to 0.145 m from the rim (D42).
+- **Stage 5: measured (2026-12-20), not finished.** Branch `stage-05-measurement`. `docs/weakness_list.md`, `results/5_headroom.csv`, decisions D45 to D47. Open: the noise model of the frozen environment repeats one noise picture per seed, which makes the `noise_*` results unreliable (waiting for the user's decision on an `[ENV CHANGE]`); the team has not agreed the ranking; handover to Members 2 and 3.
 - **Stages 3 to 5:** the user asked to do them one after another on Member 1's laptop: commit and push each stage on its own branch, then start the next. Tags `env-v1.0` and `baseline-v1.0` are approved once their checks pass.
 
 ## How to work with the user

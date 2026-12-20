@@ -1,0 +1,283 @@
+group,metric,condition,baseline,oracle,headroom,n
+perception,Detection rate,nominal,0.9845,1.0,-0.0155,4885
+perception,False positive rate,nominal,0.0,0.0,0.0,4885
+perception,"Centroid error, median (px)",nominal,0.2917,0.0,0.2917,4885
+perception,"Centroid error, p95 (px)",nominal,11.9893,0.0,11.9893,4885
+perception,Mask IoU,nominal,0.8883,1.0,-0.1117,4885
+perception,"Distance estimate error, median (cm)",nominal,,0.0,,4885
+cost,"Vision time, median (ms)",nominal,2.7733,4.5771,-1.8038,4885
+cost,"Vision time, p95 (ms)",nominal,5.5283,7.3468,-1.8185,4885
+cost,Achievable rate at p95 (frames/s),nominal,180.8874,136.1137,44.7738,
+perception,Detection rate,nominal_detour,0.9921,1.0,-0.0079,3663
+perception,False positive rate,nominal_detour,0.0,0.0,0.0,3663
+perception,"Centroid error, median (px)",nominal_detour,0.2324,0.0,0.2324,3663
+perception,"Centroid error, p95 (px)",nominal_detour,5.4504,0.0,5.4504,3663
+perception,Mask IoU,nominal_detour,0.8335,1.0,-0.1665,3663
+perception,"Distance estimate error, median (cm)",nominal_detour,,0.0,,3663
+cost,"Vision time, median (ms)",nominal_detour,2.7733,4.5771,-1.8038,3663
+cost,"Vision time, p95 (ms)",nominal_detour,5.5283,7.3468,-1.8185,3663
+cost,Achievable rate at p95 (frames/s),nominal_detour,180.8874,136.1137,44.7738,
+perception,Detection rate,dim_1,0.934,1.0,-0.066,4886
+perception,False positive rate,dim_1,0.0,0.0,0.0,4886
+perception,"Centroid error, median (px)",dim_1,2.9442,0.0,2.9442,4886
+perception,"Centroid error, p95 (px)",dim_1,15.8916,0.0,15.8916,4886
+perception,Mask IoU,dim_1,0.6349,1.0,-0.3651,4886
+perception,"Distance estimate error, median (cm)",dim_1,,0.0,,4886
+cost,"Vision time, median (ms)",dim_1,2.8862,4.436,-1.5498,4886
+cost,"Vision time, p95 (ms)",dim_1,4.9187,6.5459,-1.6272,4886
+cost,Achievable rate at p95 (frames/s),dim_1,203.3058,152.7674,50.5384,
+perception,Detection rate,dim_2,0.0,1.0,-1.0,4885
+perception,False positive rate,dim_2,0.0,0.0,0.0,4885
+perception,"Centroid error, median (px)",dim_2,,0.0,,4885
+perception,"Centroid error, p95 (px)",dim_2,,0.0,,4885
+perception,Mask IoU,dim_2,0.0,1.0,-1.0,4885
+perception,"Distance estimate error, median (cm)",dim_2,,0.0,,4885
+cost,"Vision time, median (ms)",dim_2,2.7903,3.7288,-0.9385,4885
+cost,"Vision time, p95 (ms)",dim_2,5.0111,6.3223,-1.3112,4885
+cost,Achievable rate at p95 (frames/s),dim_2,199.557,158.1703,41.3867,
+perception,Detection rate,dim_3,0.0,1.0,-1.0,4888
+perception,False positive rate,dim_3,0.0,0.0,0.0,4888
+perception,"Centroid error, median (px)",dim_3,,0.0,,4888
+perception,"Centroid error, p95 (px)",dim_3,,0.0,,4888
+perception,Mask IoU,dim_3,0.0,1.0,-1.0,4888
+perception,"Distance estimate error, median (cm)",dim_3,,0.0,,4888
+cost,"Vision time, median (ms)",dim_3,3.0313,4.5765,-1.5452,4888
+cost,"Vision time, p95 (ms)",dim_3,5.2266,6.4182,-1.1916,4888
+cost,Achievable rate at p95 (frames/s),dim_3,191.329,155.8069,35.522,
+perception,Detection rate,bright_1,0.9845,1.0,-0.0155,4887
+perception,False positive rate,bright_1,0.0,0.0,0.0,4887
+perception,"Centroid error, median (px)",bright_1,0.2823,0.0,0.2823,4887
+perception,"Centroid error, p95 (px)",bright_1,11.9884,0.0,11.9884,4887
+perception,Mask IoU,bright_1,0.8902,1.0,-0.1098,4887
+perception,"Distance estimate error, median (cm)",bright_1,,0.0,,4887
+cost,"Vision time, median (ms)",bright_1,2.9872,5.0341,-2.0469,4887
+cost,"Vision time, p95 (ms)",bright_1,5.06,7.7877,-2.7277,4887
+cost,Achievable rate at p95 (frames/s),bright_1,197.6285,128.4076,69.2208,
+perception,Detection rate,bright_2,0.9845,1.0,-0.0155,4885
+perception,False positive rate,bright_2,0.0,0.0,0.0,4885
+perception,"Centroid error, median (px)",bright_2,0.2778,0.0,0.2778,4885
+perception,"Centroid error, p95 (px)",bright_2,12.0148,0.0,12.0148,4885
+perception,Mask IoU,bright_2,0.8899,1.0,-0.1101,4885
+perception,"Distance estimate error, median (cm)",bright_2,,0.0,,4885
+cost,"Vision time, median (ms)",bright_2,2.8851,5.9549,-3.0698,4885
+cost,"Vision time, p95 (ms)",bright_2,5.405,7.9702,-2.5652,4885
+cost,Achievable rate at p95 (frames/s),bright_2,185.0139,125.4674,59.5465,
+perception,Detection rate,warm,0.9841,1.0,-0.0159,4886
+perception,False positive rate,warm,0.0,0.0,0.0,4886
+perception,"Centroid error, median (px)",warm,0.3169,0.0,0.3169,4886
+perception,"Centroid error, p95 (px)",warm,11.9718,0.0,11.9718,4886
+perception,Mask IoU,warm,0.8849,1.0,-0.1151,4886
+perception,"Distance estimate error, median (cm)",warm,,0.0,,4886
+cost,"Vision time, median (ms)",warm,3.1183,5.8252,-2.7069,4886
+cost,"Vision time, p95 (ms)",warm,5.5463,7.882,-2.3357,4886
+cost,Achievable rate at p95 (frames/s),warm,180.3004,126.8714,53.429,
+perception,Detection rate,cool,0.9843,1.0,-0.0157,4885
+perception,False positive rate,cool,0.0,0.0,0.0,4885
+perception,"Centroid error, median (px)",cool,0.3534,0.0,0.3534,4885
+perception,"Centroid error, p95 (px)",cool,12.1013,0.0,12.1013,4885
+perception,Mask IoU,cool,0.8753,1.0,-0.1247,4885
+perception,"Distance estimate error, median (cm)",cool,,0.0,,4885
+cost,"Vision time, median (ms)",cool,2.8054,4.6299,-1.8245,4885
+cost,"Vision time, p95 (ms)",cool,5.0335,7.6619,-2.6284,4885
+cost,Achievable rate at p95 (frames/s),cool,198.6689,130.5159,68.153,
+perception,Detection rate,low_angle,0.9843,1.0,-0.0157,4887
+perception,False positive rate,low_angle,0.0,0.0,0.0,4887
+perception,"Centroid error, median (px)",low_angle,0.3286,0.0,0.3286,4887
+perception,"Centroid error, p95 (px)",low_angle,11.9805,0.0,11.9805,4887
+perception,Mask IoU,low_angle,0.8921,1.0,-0.1079,4887
+perception,"Distance estimate error, median (cm)",low_angle,,0.0,,4887
+cost,"Vision time, median (ms)",low_angle,2.716,4.7748,-2.0588,4887
+cost,"Vision time, p95 (ms)",low_angle,5.5601,7.66,-2.0999,4887
+cost,Achievable rate at p95 (frames/s),low_angle,179.8529,130.5483,49.3046,
+perception,Detection rate,noise_1,0.9837,1.0,-0.0163,4885
+perception,False positive rate,noise_1,0.0,0.0,0.0,4885
+perception,"Centroid error, median (px)",noise_1,0.6182,0.0,0.6182,4885
+perception,"Centroid error, p95 (px)",noise_1,12.2882,0.0,12.2882,4885
+perception,Mask IoU,noise_1,0.8095,1.0,-0.1905,4885
+perception,"Distance estimate error, median (cm)",noise_1,,0.0,,4885
+cost,"Vision time, median (ms)",noise_1,2.9265,4.7275,-1.801,4885
+cost,"Vision time, p95 (ms)",noise_1,5.5262,7.6433,-2.1171,4885
+cost,Achievable rate at p95 (frames/s),noise_1,180.9562,130.8335,50.1226,
+perception,Detection rate,noise_2,0.9813,1.0,-0.0187,4885
+perception,False positive rate,noise_2,0.7071,0.0,0.7071,4885
+perception,"Centroid error, median (px)",noise_2,1.0425,0.0,1.0425,4885
+perception,"Centroid error, p95 (px)",noise_2,12.5074,0.0,12.5074,4885
+perception,Mask IoU,noise_2,0.2687,1.0,-0.7313,4885
+perception,"Distance estimate error, median (cm)",noise_2,,0.0,,4885
+cost,"Vision time, median (ms)",noise_2,6.5818,6.3703,0.2115,4885
+cost,"Vision time, p95 (ms)",noise_2,11.3203,8.1829,3.1374,4885
+cost,Achievable rate at p95 (frames/s),noise_2,88.3369,122.2061,-33.8692,
+perception,Detection rate,noise_3,0.9725,1.0,-0.0275,4885
+perception,False positive rate,noise_3,1.0,0.0,1.0,4885
+perception,"Centroid error, median (px)",noise_3,2.532,0.0,2.532,4885
+perception,"Centroid error, p95 (px)",noise_3,13.6332,0.0,13.6332,4885
+perception,Mask IoU,noise_3,0.0401,1.0,-0.9599,4885
+perception,"Distance estimate error, median (cm)",noise_3,,0.0,,4885
+cost,"Vision time, median (ms)",noise_3,51.8019,6.2736,45.5283,4885
+cost,"Vision time, p95 (ms)",noise_3,86.7036,7.7998,78.9038,4885
+cost,Achievable rate at p95 (frames/s),noise_3,11.5335,128.2084,-116.6749,
+perception,Detection rate,blur_1,0.9811,1.0,-0.0189,4885
+perception,False positive rate,blur_1,0.0,0.0,0.0,4885
+perception,"Centroid error, median (px)",blur_1,1.6034,0.0,1.6034,4885
+perception,"Centroid error, p95 (px)",blur_1,12.9412,0.0,12.9412,4885
+perception,Mask IoU,blur_1,0.7735,1.0,-0.2265,4885
+perception,"Distance estimate error, median (cm)",blur_1,,0.0,,4885
+cost,"Vision time, median (ms)",blur_1,2.5694,6.1576,-3.5882,4885
+cost,"Vision time, p95 (ms)",blur_1,6.2919,7.7778,-1.4859,4885
+cost,Achievable rate at p95 (frames/s),blur_1,158.9345,128.5711,30.3634,
+perception,Detection rate,blur_2,0.9143,1.0,-0.0857,4885
+perception,False positive rate,blur_2,0.0,0.0,0.0,4885
+perception,"Centroid error, median (px)",blur_2,5.2626,0.0,5.2626,4885
+perception,"Centroid error, p95 (px)",blur_2,15.2135,0.0,15.2135,4885
+perception,Mask IoU,blur_2,0.5996,1.0,-0.4004,4885
+perception,"Distance estimate error, median (cm)",blur_2,,0.0,,4885
+cost,"Vision time, median (ms)",blur_2,2.4915,6.4108,-3.9193,4885
+cost,"Vision time, p95 (ms)",blur_2,4.1879,7.8211,-3.6332,4885
+cost,Achievable rate at p95 (frames/s),blur_2,238.7832,127.8593,110.9239,
+perception,Detection rate,blur_3,0.6926,1.0,-0.3074,4885
+perception,False positive rate,blur_3,0.0,0.0,0.0,4885
+perception,"Centroid error, median (px)",blur_3,6.9359,0.0,6.9359,4885
+perception,"Centroid error, p95 (px)",blur_3,17.4299,0.0,17.4299,4885
+perception,Mask IoU,blur_3,0.4461,1.0,-0.5539,4885
+perception,"Distance estimate error, median (cm)",blur_3,,0.0,,4885
+cost,"Vision time, median (ms)",blur_3,2.2495,5.4728,-3.2233,4885
+cost,"Vision time, p95 (ms)",blur_3,3.8068,7.4386,-3.6318,4885
+cost,Achievable rate at p95 (frames/s),blur_3,262.6878,134.4339,128.2539,
+perception,Detection rate,hue_+5,0.9845,1.0,-0.0155,4885
+perception,False positive rate,hue_+5,0.0,0.0,0.0,4885
+perception,"Centroid error, median (px)",hue_+5,0.3035,0.0,0.3035,4885
+perception,"Centroid error, p95 (px)",hue_+5,11.9919,0.0,11.9919,4885
+perception,Mask IoU,hue_+5,0.8842,1.0,-0.1158,4885
+perception,"Distance estimate error, median (cm)",hue_+5,,0.0,,4885
+cost,"Vision time, median (ms)",hue_+5,2.5077,5.4119,-2.9042,4885
+cost,"Vision time, p95 (ms)",hue_+5,4.4256,8.3286,-3.903,4885
+cost,Achievable rate at p95 (frames/s),hue_+5,225.9581,120.0682,105.8899,
+perception,Detection rate,hue_+10,0.9843,1.0,-0.0157,4885
+perception,False positive rate,hue_+10,0.0,0.0,0.0,4885
+perception,"Centroid error, median (px)",hue_+10,0.4497,0.0,0.4497,4885
+perception,"Centroid error, p95 (px)",hue_+10,12.0115,0.0,12.0115,4885
+perception,Mask IoU,hue_+10,0.8031,1.0,-0.1969,4885
+perception,"Distance estimate error, median (cm)",hue_+10,,0.0,,4885
+cost,"Vision time, median (ms)",hue_+10,2.0315,4.4592,-2.4277,4885
+cost,"Vision time, p95 (ms)",hue_+10,4.258,7.8177,-3.5597,4885
+cost,Achievable rate at p95 (frames/s),hue_+10,234.852,127.9149,106.9372,
+perception,Detection rate,hue_-5,0.9845,1.0,-0.0155,4885
+perception,False positive rate,hue_-5,0.0,0.0,0.0,4885
+perception,"Centroid error, median (px)",hue_-5,0.3034,0.0,0.3034,4885
+perception,"Centroid error, p95 (px)",hue_-5,11.9893,0.0,11.9893,4885
+perception,Mask IoU,hue_-5,0.886,1.0,-0.114,4885
+perception,"Distance estimate error, median (cm)",hue_-5,,0.0,,4885
+cost,"Vision time, median (ms)",hue_-5,2.1343,4.9565,-2.8222,4885
+cost,"Vision time, p95 (ms)",hue_-5,4.487,8.3334,-3.8464,4885
+cost,Achievable rate at p95 (frames/s),hue_-5,222.8661,119.999,102.867,
+perception,Detection rate,hue_-10,0.9845,1.0,-0.0155,4885
+perception,False positive rate,hue_-10,0.0,0.0,0.0,4885
+perception,"Centroid error, median (px)",hue_-10,0.3004,0.0,0.3004,4885
+perception,"Centroid error, p95 (px)",hue_-10,11.9893,0.0,11.9893,4885
+perception,Mask IoU,hue_-10,0.8787,1.0,-0.1213,4885
+perception,"Distance estimate error, median (cm)",hue_-10,,0.0,,4885
+cost,"Vision time, median (ms)",hue_-10,2.19,4.0328,-1.8428,4885
+cost,"Vision time, p95 (ms)",hue_-10,3.3566,6.9526,-3.596,4885
+cost,Achievable rate at p95 (frames/s),hue_-10,297.9205,143.8311,154.0894,
+perception,Detection rate,jpeg_30,0.9658,1.0,-0.0342,4885
+perception,False positive rate,jpeg_30,0.0,0.0,0.0,4885
+perception,"Centroid error, median (px)",jpeg_30,1.8692,0.0,1.8692,4885
+perception,"Centroid error, p95 (px)",jpeg_30,12.8442,0.0,12.8442,4885
+perception,Mask IoU,jpeg_30,0.7436,1.0,-0.2564,4885
+perception,"Distance estimate error, median (cm)",jpeg_30,,0.0,,4885
+cost,"Vision time, median (ms)",jpeg_30,2.6214,4.3104,-1.689,4885
+cost,"Vision time, p95 (ms)",jpeg_30,6.7754,7.3267,-0.5513,4885
+cost,Achievable rate at p95 (frames/s),jpeg_30,147.5928,136.4871,11.1057,
+perception,Detection rate,jpeg_10,0.9208,1.0,-0.0792,4885
+perception,False positive rate,jpeg_10,0.0,0.0,0.0,4885
+perception,"Centroid error, median (px)",jpeg_10,4.5108,0.0,4.5108,4885
+perception,"Centroid error, p95 (px)",jpeg_10,15.477,0.0,15.477,4885
+perception,Mask IoU,jpeg_10,0.6227,1.0,-0.3773,4885
+perception,"Distance estimate error, median (cm)",jpeg_10,,0.0,,4885
+cost,"Vision time, median (ms)",jpeg_10,2.5044,5.5111,-3.0067,4885
+cost,"Vision time, p95 (ms)",jpeg_10,5.6302,7.8162,-2.186,4885
+cost,Achievable rate at p95 (frames/s),jpeg_10,177.6136,127.9394,49.6742,
+task,Success rate,nominal,1.0,1.0,0.0,40
+task,Phase 1 time (s),nominal,21.4467,21.4692,-0.0225,40
+task,Phase 2 time (s),nominal,22.8624,22.8725,-0.0101,40
+task,Grip latency (s),nominal,13.3098,13.3479,-0.0381,40
+task,Total task time (s),nominal,74.8368,74.8916,-0.0548,40
+task,Stop distance error (cm),nominal,0.1848,0.087,0.0978,40
+task,Settling time (s),nominal,1.96,1.9608,-0.0008,40
+task,Overshoot (px),nominal,0.469,0.7787,-0.3097,40
+task,Steady-state error (px),nominal,1.6367,1.6546,-0.0178,40
+task,Jitter (px),nominal,0.4343,0.4331,0.0011,40
+task,"Total task time, SD (s)",nominal,22.2474,22.2707,-0.0233,40
+task,"Total task time, CV",nominal,0.2973,0.2974,-0.0001,40
+task,Success rate,blur_2,0.5,1.0,-0.5,24
+task,Phase 1 time (s),blur_2,15.7251,15.7861,-0.061,12
+task,Phase 2 time (s),blur_2,16.5055,14.6084,1.8971,12
+task,Grip latency (s),blur_2,4.2508,2.9452,1.3057,12
+task,Total task time (s),blur_2,58.226,55.7454,2.4806,12
+task,Stop distance error (cm),blur_2,0.3963,0.0792,0.3171,12
+task,Settling time (s),blur_2,4.5778,1.8999,2.678,12
+task,Overshoot (px),blur_2,35.606,1.2162,34.3899,12
+task,Steady-state error (px),blur_2,2.461,2.2709,0.1902,12
+task,Jitter (px),blur_2,0.7453,0.5332,0.2121,12
+task,"Total task time, SD (s)",blur_2,16.6326,12.8897,3.7429,12
+task,"Total task time, CV",blur_2,0.2857,0.2312,0.0544,12
+task,Success rate,blur_3,0.375,1.0,-0.625,24
+task,Phase 1 time (s),blur_3,13.2407,13.311,-0.0703,9
+task,Phase 2 time (s),blur_3,25.2259,11.2445,13.9814,9
+task,Grip latency (s),blur_3,15.5817,3.3138,12.2679,9
+task,Total task time (s),blur_3,70.1289,50.0899,20.039,9
+task,Stop distance error (cm),blur_3,0.46,0.0789,0.3811,9
+task,Settling time (s),blur_3,17.2258,1.8665,15.3593,9
+task,Overshoot (px),blur_3,88.7409,1.5204,87.2204,9
+task,Steady-state error (px),blur_3,3.0713,2.6744,0.3969,9
+task,Jitter (px),blur_3,1.0527,0.5944,0.4583,9
+task,"Total task time, SD (s)",blur_3,39.3503,9.1918,30.1586,9
+task,"Total task time, CV",blur_3,0.5611,0.1835,0.3776,9
+task,Success rate,dim_1,0.7917,1.0,-0.2083,24
+task,Phase 1 time (s),dim_1,24.1545,24.2632,-0.1087,19
+task,Phase 2 time (s),dim_1,26.5929,26.6457,-0.0528,19
+task,Grip latency (s),dim_1,16.0756,16.5948,-0.5192,19
+task,Total task time (s),dim_1,82.6575,83.0822,-0.4247,19
+task,Stop distance error (cm),dim_1,0.6479,0.0787,0.5692,19
+task,Settling time (s),dim_1,2.1142,1.9929,0.1212,19
+task,Overshoot (px),dim_1,1.1033,0.9622,0.141,19
+task,Steady-state error (px),dim_1,1.47,1.3472,0.1228,19
+task,Jitter (px),dim_1,0.4393,0.3844,0.0549,19
+task,"Total task time, SD (s)",dim_1,17.6925,17.6096,0.0829,19
+task,"Total task time, CV",dim_1,0.214,0.212,0.0021,19
+task,Success rate,noise_2,0.3333,1.0,-0.6667,24
+task,Phase 1 time (s),noise_2,23.0583,21.5833,1.475,8
+task,Phase 2 time (s),noise_2,61.0584,23.0001,38.0583,8
+task,Grip latency (s),noise_2,71.5961,13.0678,58.5284,8
+task,Total task time (s),noise_2,143.7885,74.9935,68.795,8
+task,Stop distance error (cm),noise_2,0.235,0.0944,0.1406,8
+task,Settling time (s),noise_2,29.6626,1.9624,27.7002,8
+task,Overshoot (px),noise_2,145.8759,0.2343,145.6416,8
+task,Steady-state error (px),noise_2,1.0607,1.6227,-0.5621,8
+task,Jitter (px),noise_2,0.6669,0.4235,0.2434,8
+task,"Total task time, SD (s)",noise_2,29.6654,23.753,5.9125,8
+task,"Total task time, CV",noise_2,0.2063,0.3167,-0.1104,8
+task,Success rate,warm,1.0,1.0,0.0,24
+task,Phase 1 time (s),warm,21.4667,21.4917,-0.025,24
+task,Phase 2 time (s),warm,22.8555,22.8709,-0.0154,24
+task,Grip latency (s),warm,13.5128,13.5377,-0.025,24
+task,Total task time (s),warm,74.9523,75.0081,-0.0558,24
+task,Stop distance error (cm),warm,0.1775,0.0831,0.0944,24
+task,Settling time (s),warm,1.9597,1.9583,0.0015,24
+task,Overshoot (px),warm,0.707,1.0906,-0.3836,24
+task,Steady-state error (px),warm,1.6703,1.6937,-0.0234,24
+task,Jitter (px),warm,0.4322,0.4407,-0.0085,24
+task,"Total task time, SD (s)",warm,22.3883,22.4101,-0.0217,24
+task,"Total task time, CV",warm,0.2987,0.2988,-0.0001,24
+task,Success rate,dim_2,0.0,1.0,-1.0,8
+task,Phase 1 time (s),dim_2,,,,0
+task,Phase 2 time (s),dim_2,,,,0
+task,Grip latency (s),dim_2,,,,0
+task,Total task time (s),dim_2,,,,0
+task,Stop distance error (cm),dim_2,,,,0
+task,Settling time (s),dim_2,,,,0
+task,Overshoot (px),dim_2,,,,0
+task,Steady-state error (px),dim_2,,,,0
+task,Jitter (px),dim_2,,,,0
+task,"Total task time, SD (s)",dim_2,,,,0
+task,"Total task time, CV",dim_2,,,,0

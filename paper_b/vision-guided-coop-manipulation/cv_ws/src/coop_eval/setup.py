@@ -18,5 +18,6 @@ setup(
     entry_points={"console_scripts": ["record_gt = coop_eval.record_gt:main",
                                       "evaluate = coop_eval.evaluate:main",
                                       "run_parallel = coop_eval.run_parallel:main",
-                                      "grasp_window = coop_eval.grasp_window:main"]},
+                                      "grasp_window = coop_eval.grasp_window:main",
+                                      "headroom = coop_eval.headroom:main"]},
 )

@@ -13,6 +13,7 @@ ros2 run coop_eval evaluate --pipeline configs/pipelines/oracle.yaml \
 | `dataset.py` | Layout, splits, reading a sequence under a condition |
 | `record_gt.py` | Recorder. `--worker 0/2` and `1/2` in two terminals record side by side |
 | `evaluate.py` | Metrics per condition and cue, area plot, worst frames |
+| `grasp_window.py` | Which stop distances allow a grasp (D42) |
 | `run_parallel.py` | Trial batches in several simulations side by side, merged afterwards |
 | `test/` | The plan's four sanity tests and two more |
 

@@ -14,4 +14,4 @@ controller:
     forward_speed: 0.05           # m/s (D20)
     kp: 0.003                     # rad/(px s) (paper)
     search_yaw_rate: 0.5          # rad/s (D21)
-    stop: {area: 13500}           # px^2, the rim at 0.14 m in simulation (D38; the paper: 13000)
+    stop: {area: 12700}           # px^2, for stopping at 0.14 m (D43; the paper: 13000)

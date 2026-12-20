@@ -63,8 +63,11 @@ If the plan, the paper and the code disagree, stop and tell the user. Do not pic
   - Known behaviour: `DetachableJoint` starts attached, so publish `detach` first. The Gazebo window sometimes crashes under WSLg; the server keeps running.
 - **Stage 1: built, all checks pass on Member 1's laptop (2026-12-19), working ahead of Stage 0 (D8).** Branch `stage-01-sim-env`. See `cv_ws/src/coop_sim/README.md`, decisions D8 to D17 and `results/1_env_check/`.
   - All environment numbers are in `cv_ws/src/coop_sim/config/env_params.yaml`; run `scripts/make_models.py` after changing it.
-  - `real_time_factor` 0.5 is final (D19). A laptop that cannot hold it at the handover does analysis only.
-- **Stage 2 needs to know:** the pipe is reached 30 to 42° off its axis; vision reads `/<ns>/camera/image` (noisy), not `image_raw`; lighting conditions must change all three lights (D15).
+  - `real_time_factor` is 1.0 (D27 replaces D19): trials run in lockstep, so the speed of the laptop does not matter.
+- **Stage 2: done on Member 1's laptop (2026-12-19), environment frozen as `env-v1.0`.** Branch `stage-02-skeleton`. See `cv_ws/src/coop_task/README.md`, decisions D20 to D32, `results/2_oracle_check/` (40 of 40 oracle trials succeeded, 41 to 109 s), `results/2_oracle_conditions/` and `results/2_condition_check/`.
+  - Frozen: everything in `ENV_PATHS` of `coop_task/logger.py`. The runner writes `+modified` into the logs if it differs from the tag.
+  - Repeated trials differ by up to 0.2 s and 3.4 mm (D32). Vision reads `/<ns>/camera/image`, never `image_raw`.
+- **Stages 3 to 5:** the user asked to do them one after another on Member 1's laptop: commit and push each stage on its own branch, then start the next. Tags `env-v1.0` and `baseline-v1.0` are approved once their checks pass.
 
 ## How to work with the user
 

@@ -187,6 +187,12 @@ class SimControl(Node):
                 self.joint_pub[r, f"gripper/{side}"].publish(Float64(data=half))
         self.sleep(wait)
 
+    def gripper_hold(self, robot, squeeze=0.0005):
+        """Keep the fingers where they touched the pipe. Squeezing on would push an oblique pipe away."""
+        for side in ("left", "right"):
+            at = self.joints[robot][f"{robot}_finger_{side}_joint"]
+            self.joint_pub[robot, f"gripper/{side}"].publish(Float64(data=at - squeeze))
+
     def attach(self):
         self._switch(self.attach_pub, "attached")
 
@@ -225,6 +231,19 @@ class SimControl(Node):
         req.world_control.pause = paused
         self._call(self.control_cli, req)
 
+    def step(self, milliseconds, wall_timeout=60.0):
+        """Advance the paused simulation by exactly this much and wait until it got there."""
+        target = self.now() + milliseconds * 0.001
+        req = ControlWorld.Request()
+        req.world_control.pause = True
+        req.world_control.multi_step = int(milliseconds)
+        self._call(self.control_cli, req)
+        end = time.monotonic() + wall_timeout
+        while self.now() < target - 1e-6:
+            if time.monotonic() > end:
+                raise TimeoutError("simulation did not advance")
+            time.sleep(0.0005)
+
     def set_pose(self, model, x, y, z, yaw):
         req = SetEntityPose.Request()
         req.entity.name = model
@@ -235,11 +254,27 @@ class SimControl(Node):
         self._call(self.set_pose_cli, req)
 
     def reset_trial(self, start_pose=None):
-        """Put everything back for a new trial.
+        """Put everything back for a new trial, and check that it worked.
 
         start_pose: {'r1': {'x', 'y', 'yaw'}, 'r2': {...}}; default is the nominal one.
         """
         start_pose = start_pose or self.p["start_pose"]
+        for _ in range(5):
+            self._reset(start_pose)
+            errors = self.reset_error(start_pose)
+            if max(errors.values()) < 0.0002:   # a pipe that still rolls slowly must not pass
+                return
+            self.get_logger().warn("reset off by (mm) " + ", ".join(f"{m} {1000 * e:.1f}" for m, e in errors.items())
+                                   + ": trying again")
+        raise TimeoutError("reset_trial: models do not stay at their start poses")
+
+    def reset_error(self, start_pose):
+        """Distance (m) of each model from where the reset puts it."""
+        want = {r: (start_pose[r]["x"], start_pose[r]["y"], 0.0) for r in ROBOTS}
+        want["cylinder"] = (0.0, 0.0, self.p["cylinder"]["z"])
+        return {m: math.dist(self.pose(m)[:3], w) for m, w in want.items()}
+
+    def _reset(self, start_pose):
         self.stop()
         # set_pose keeps a model's velocity, so a falling or rolling cylinder would leave its
         # new pose again. Holding it with the standing robot 1 first brings it to rest.
@@ -247,16 +282,23 @@ class SimControl(Node):
         self.sleep(0.3)
         self.pause(True)
         try:
-            for _ in range(3):   # handled in the first step after the pause
+            # Detach before moving anything: a still attached cylinder would be flung away. Single
+            # steps, so it has no time to fall.
+            for _ in range(200):
                 self.detach_pub.publish(Empty())
-                time.sleep(0.05)
+                time.sleep(0.02)
+                self.step(1)
+                time.sleep(0.02)
+                if self.attach_state == "detached":
+                    break
+            else:
+                raise TimeoutError("cylinder did not detach")
             for r in ROBOTS:
                 s = start_pose[r]
                 self.set_pose(r, s["x"], s["y"], 0.001, s["yaw"])
             self.set_pose("cylinder", 0, 0, self.p["cylinder"]["z"], 0)
         finally:
             self.pause(False)
-        self.detach()            # wait for the confirmation
         self.gripper("open", wait=0.0)
         self.move_arm("stow", duration=1.0)
         self.sleep(1.0)

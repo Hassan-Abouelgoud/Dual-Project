@@ -3,7 +3,7 @@ import math
 import numpy as np
 import pytest
 
-from coop_task.camera_noise import NoiseModel
+from coop_task.image_degrader import NoiseModel
 from coop_task.sim_control import arm_fk, arm_ik, load_params
 
 P = load_params()

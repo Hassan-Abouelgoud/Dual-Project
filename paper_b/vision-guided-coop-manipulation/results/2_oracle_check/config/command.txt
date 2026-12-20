@@ -1,0 +1,1 @@
+--launch --resume --pipeline configs/pipelines/oracle.yaml --poses dev --conditions nominal --seeds 0-4 --out results/2_oracle_check

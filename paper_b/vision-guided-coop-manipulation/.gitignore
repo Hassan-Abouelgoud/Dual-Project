@@ -24,3 +24,5 @@ Thumbs.db
 cv_ws/src/coop_sim/probe/out/
 # Windows download markers
 *:Zone.Identifier
+# Gazebo output of a batch
+sim.log

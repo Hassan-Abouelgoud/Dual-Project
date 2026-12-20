@@ -1,3 +1,30 @@
-# Filled and frozen in Stage 2 (rule R7): nominal + degraded conditions.
+# Degraded conditions (rule R7). Frozen at env-v1.0. `nominal` adds nothing to the camera's own noise.
+#
+# Scene (changed in Gazebo):
+#   light: factor on all three lights   tint: factor per RGB channel of all three lights
+#   sun_direction, fill: direction of the sun, extra factor on the two fill lights
+# Image (applied by image_degrader, seeded):
+#   gain: brightness factor. Used in dim_*, because Gazebo's ambient light cannot be changed while running
+#   noise: std of extra Gaussian noise, fraction of full scale   blur: length of horizontal motion blur, px
+#   hue: shift in OpenCV units (0-179)                           jpeg: quality 0-100
 nominal: {}
-degraded: []
+dim_1: {light: 0.5, gain: 0.85}
+dim_2: {light: 0.2, gain: 0.6}
+dim_3: {light: 0.03, gain: 0.35}
+bright_1: {light: 1.8}
+bright_2: {light: 3.0}
+warm: {tint: [1.0, 0.75, 0.45]}
+cool: {tint: [0.5, 0.75, 1.0]}
+low_angle: {sun_direction: [0.9, 0.35, -0.25], fill: 0.2}
+noise_1: {noise: 0.03}
+noise_2: {noise: 0.08}
+noise_3: {noise: 0.15}
+blur_1: {blur: 9}
+blur_2: {blur: 21}
+blur_3: {blur: 41}
+hue_+5: {hue: 5}
+hue_+10: {hue: 10}
+hue_-5: {hue: -5}
+hue_-10: {hue: -10}
+jpeg_30: {jpeg: 30}
+jpeg_10: {jpeg: 10}

@@ -2,7 +2,7 @@
 
     ros2 launch coop_sim sim.launch.py              # with the Gazebo window
     ros2 launch coop_sim sim.launch.py gui:=false   # server only (official trials)
-    ros2 launch coop_sim sim.launch.py seed:=3      # seed of the camera noise
+    ros2 launch coop_sim sim.launch.py seed:=3      # seed of the camera noise (the runner sets it per trial)
 
 The robots start parked at the nominal start pose. Call reset_trial()
 (ros2 run coop_task reset_trial) before every trial: it also detaches the cylinder.
@@ -55,7 +55,7 @@ def generate_launch_description():
         publishers.append(Node(
             package="robot_state_publisher", executable="robot_state_publisher", namespace=ns,
             output="screen", parameters=[{"robot_description": urdf, "use_sim_time": True}]))
-        publishers.append(Node(package="coop_task", executable="camera_noise", namespace=ns, output="screen",
+        publishers.append(Node(package="coop_task", executable="image_degrader", namespace=ns, output="screen",
                                parameters=[{"seed": seed, "use_sim_time": True}]))
         s = P["start_pose"][ns]
         robots.append(create(ns, s["x"], s["y"], 0.001, s["yaw"],

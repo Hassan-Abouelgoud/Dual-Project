@@ -1,0 +1,1 @@
+run_parallel --pipeline configs/pipelines/baseline_literal.yaml --poses dev --conditions nominal --seeds 0 --out results/4_baseline_literal

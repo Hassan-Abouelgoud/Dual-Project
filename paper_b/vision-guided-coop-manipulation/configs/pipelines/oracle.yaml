@@ -12,4 +12,4 @@ controller:
     forward_speed: 0.05           # m/s (D20)
     kp: 0.003                     # rad/(px s) (paper)
     search_yaw_rate: 0.5          # rad/s (D21)
-    stop: {distance: 0.14}        # target grasp distance (D22)
+    stop: {distance: 0.1453}      # m, the robot then stands at the target of 0.14 m (D42)

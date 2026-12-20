@@ -1,0 +1,2 @@
+--pipeline configs/pipelines/oracle.yaml --split dev_val --out results/3_eval_oracle
+environment env-v1.0, vision e3c38e1

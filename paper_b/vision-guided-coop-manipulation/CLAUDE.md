@@ -64,8 +64,9 @@ If the plan, the paper and the code disagree, stop and tell the user. Do not pic
 - **Stage 1: built, all checks pass on Member 1's laptop (2026-12-19), working ahead of Stage 0 (D8).** Branch `stage-01-sim-env`. See `cv_ws/src/coop_sim/README.md`, decisions D8 to D17 and `results/1_env_check/`.
   - All environment numbers are in `cv_ws/src/coop_sim/config/env_params.yaml`; run `scripts/make_models.py` after changing it.
   - `real_time_factor` is 1.0 (D27 replaces D19): trials run in lockstep, so the speed of the laptop does not matter.
-- **Stage 2: done on Member 1's laptop (2026-12-19), environment frozen as `env-v1.0`.** Branch `stage-02-skeleton`. See `cv_ws/src/coop_task/README.md`, decisions D20 to D32, `results/2_oracle_check/` (40 of 40 oracle trials succeeded, 41 to 109 s), `results/2_oracle_conditions/` and `results/2_condition_check/`.
+- **Stage 2: done on Member 1's laptop (2026-12-19), environment frozen as `env-v1.0`, since 2026-12-20 `env-v1.1` (D48, D49).** Branch `stage-02-skeleton`. See `cv_ws/src/coop_task/README.md`, decisions D20 to D32, `results/2_oracle_check/` (40 of 40 oracle trials succeeded, 41 to 109 s), `results/2_oracle_conditions/` and `results/2_condition_check/`.
   - Frozen: everything in `ENV_PATHS` of `coop_task/logger.py`. The runner writes `+modified` into the logs if it differs from the tag.
+  - Before every long batch run `ros2 run coop_eval preflight` (D50).
   - Repeated trials differ by up to 0.2 s and 3.4 mm (D32). Vision reads `/<ns>/camera/image`, never `image_raw`.
 - **Stage 3: done (2026-12-20).** Branch `stage-03-ground-truth`. See `docs/dataset.md`, `cv_ws/src/coop_eval/README.md`, decisions D33 to D37. The dataset is only on Member 1's laptop (`data/gt/`, 8.4 GB): it has to be copied at the Stage 5 handover.
 - **Stage 4: done (2026-12-20), baseline frozen as `baseline-v1.0`.** Branch `stage-04-baseline`. Decisions D38 to D44, `results/4_*`. The grasp works only if the robot stops 0.135 to 0.145 m from the rim (D42).

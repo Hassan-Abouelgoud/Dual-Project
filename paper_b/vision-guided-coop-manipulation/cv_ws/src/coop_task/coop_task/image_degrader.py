@@ -13,6 +13,7 @@ Parameters, set by the experiment runner before each trial:
 import json
 import math
 import zlib
+from statistics import NormalDist
 
 import cv2
 import numpy as np
@@ -24,23 +25,26 @@ from sensor_msgs.msg import Image
 
 from coop_task.sim_control import load_params
 
-SHIFT = 256  # the noise field is this much larger than the image, in both directions
 EFFECTS = {"gain", "blur", "hue", "noise", "jpeg"}
 
 
+def noise_seed(pose_id, seed):
+    """Seed of a trial's noise: differs between start poses, the same for every pipeline (rule R6)."""
+    return zlib.crc32(f"{pose_id}/{int(seed)}".encode())
+
+
 class NoiseModel:
-    """Crops a fixed noise field at a random offset per frame (about 10x faster than new noise)."""
+    """Gaussian noise, new in every frame and independent between frames, pixels and colours (D48)."""
 
     def __init__(self, width, height, std, seed=0, stream=""):
-        self.key = (int(seed), zlib.crc32(stream.encode()))
-        rng = np.random.default_rng(self.key)
-        self.w, self.h = width, height
-        self.field = np.clip(np.rint(rng.normal(0, 255 * std, (height + SHIFT, width + SHIFT, 3))),
-                             -127, 127).astype(np.int8)
+        self.key, self.shape = (int(seed), zlib.crc32(stream.encode())), (height, width, 3)
+        # 16-bit random numbers -> rounded Gaussian: several times faster than drawing floats
+        q = NormalDist(0, max(255 * std, 1e-9))
+        self.table = np.array([max(-127, min(127, round(q.inv_cdf((i + 0.5) / 65536)))) for i in range(65536)], np.int8)
 
     def apply(self, img, frame):
-        dy, dx = np.random.default_rng((*self.key, int(frame))).integers(0, SHIFT + 1, 2)
-        return cv2.add(img, self.field[dy:dy + self.h, dx:dx + self.w], dtype=cv2.CV_8U)
+        rng = np.random.default_rng((*self.key, int(frame)))
+        return cv2.add(img, self.table[rng.integers(0, 65536, self.shape, np.uint16)], dtype=cv2.CV_8U)
 
 
 class Degrader:
@@ -84,7 +88,7 @@ class ImageDegrader(Node):
     def _build(self):
         c = self.conf
         key = (c["seed"], c["effects"])
-        if key != getattr(self, "built", None):   # building the noise field takes about 0.1 s
+        if key != getattr(self, "built", None):   # building the noise table takes a moment
             self.model = Degrader(self.cam, json.loads(c["effects"]), c["seed"], self.get_namespace())
             self.built = key
 

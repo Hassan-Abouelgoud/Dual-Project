@@ -30,6 +30,7 @@ from rclpy.parameter import Parameter
 from rclpy.signals import SignalHandlerOptions
 
 from coop_task.conditions import image_effects, load_conditions, set_lights
+from coop_task.image_degrader import noise_seed
 from coop_task.logger import ExperimentLog, git, versions
 from coop_task.sim_control import ROBOTS
 from coop_task.start_poses import jittered
@@ -46,6 +47,11 @@ RESTART_EVERY = 8   # trials per simulation; a long-running one gets slower and 
 
 class SimProblem(Exception):
     """The simulation, not the vision, broke down. Such trials are repeated, not logged."""
+
+
+def clean_shared_memory():
+    """Remove shared memory that stopped ROS processes left behind (70 MB each, D49). Skips what is in use."""
+    subprocess.run(["fastdds", "shm", "clean"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60, check=False)
 
 
 def parse_seeds(text):
@@ -117,7 +123,7 @@ class Runner:
             time.sleep(3)
         try:
             t0 = n.begin_lockstep()
-            self.set_degrader(seed=seed, effects=json.dumps(image_effects(cond)), t0=t0)
+            self.set_degrader(seed=noise_seed(pose_id, seed), effects=json.dumps(image_effects(cond)), t0=t0)
             t = Trial(n, self.vision, self.limits, trial_id)
             return t.run(), t
         finally:
@@ -230,6 +236,7 @@ def attempt(a, repo):
     os.environ["FASTRTPS_DEFAULT_PROFILES_FILE"] = os.path.join(
         get_package_share_directory("coop_sim"), "config", "fastdds.xml")
     if a.launch:
+        clean_shared_memory()
         with open(Path(a.out) / "sim.log", "w") as f:
             sim = subprocess.Popen(["ros2", "launch", "coop_sim", "sim.launch.py", "gui:=false"],
                                    stdout=f, stderr=f, start_new_session=True)

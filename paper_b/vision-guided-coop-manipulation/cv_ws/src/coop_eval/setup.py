@@ -19,5 +19,6 @@ setup(
                                       "evaluate = coop_eval.evaluate:main",
                                       "run_parallel = coop_eval.run_parallel:main",
                                       "grasp_window = coop_eval.grasp_window:main",
-                                      "headroom = coop_eval.headroom:main"]},
+                                      "headroom = coop_eval.headroom:main",
+                                      "preflight = coop_eval.preflight:main"]},
 )

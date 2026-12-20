@@ -68,6 +68,7 @@ If the plan, the paper and the code disagree, stop and tell the user. Do not pic
   - Frozen: everything in `ENV_PATHS` of `coop_task/logger.py`. The runner writes `+modified` into the logs if it differs from the tag.
   - Repeated trials differ by up to 0.2 s and 3.4 mm (D32). Vision reads `/<ns>/camera/image`, never `image_raw`.
 - **Stage 3: done (2026-12-20).** Branch `stage-03-ground-truth`. See `docs/dataset.md`, `cv_ws/src/coop_eval/README.md`, decisions D33 to D37. The dataset is only on Member 1's laptop (`data/gt/`, 8.4 GB): it has to be copied at the Stage 5 handover.
+- **Stage 4: done (2026-12-20), baseline frozen as `baseline-v1.0`.** Branch `stage-04-baseline`. Decisions D38 to D44, `results/4_*`. The grasp works only if the robot stops 0.135 to 0.145 m from the rim (D42).
 - **Stages 3 to 5:** the user asked to do them one after another on Member 1's laptop: commit and push each stage on its own branch, then start the next. Tags `env-v1.0` and `baseline-v1.0` are approved once their checks pass.
 
 ## How to work with the user

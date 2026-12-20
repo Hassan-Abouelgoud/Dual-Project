@@ -15,5 +15,5 @@ setup(
     maintainer="CSE429 team",
     description="VisionPipeline interface, oracle, baseline, techniques, controllers",
     license="MIT",
-    entry_points={"console_scripts": []},
+    entry_points={"console_scripts": ["debug_view = coop_vision.debug_view:main"]},
 )

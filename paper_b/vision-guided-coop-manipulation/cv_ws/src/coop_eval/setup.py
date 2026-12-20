@@ -16,5 +16,6 @@ setup(
     description="Ground-truth recorder, offline evaluation, statistics, plots",
     license="MIT",
     entry_points={"console_scripts": ["record_gt = coop_eval.record_gt:main",
-                                      "evaluate = coop_eval.evaluate:main"]},
+                                      "evaluate = coop_eval.evaluate:main",
+                                      "run_parallel = coop_eval.run_parallel:main"]},
 )

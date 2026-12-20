@@ -70,7 +70,8 @@ def score_sequence(job):
         f, _, truth, m = run_pipeline(pipe, seq, i)
         rows.append(score(f, truth, m))
     df = pd.DataFrame(rows)
-    df.insert(0, "condition", condition)
+    # off-path drives exist in nominal light only: own row, so that all conditions have the same drives
+    df.insert(0, "condition", condition + ("_detour" if seq.meta.get("detour") else ""))
     df.insert(0, "sequence_id", seq.dir.name)
     return df
 
@@ -124,7 +125,7 @@ def worst_frames(df, folders, pipeline, conds, out):
             continue
         (out / metric).mkdir(parents=True, exist_ok=True)
         for rank, r in enumerate(rows.itertuples(), 1):
-            seq = Sequence(folders[r.sequence_id], r.condition, conds)
+            seq = Sequence(folders[r.sequence_id], r.condition.removesuffix("_detour"), conds)
             pipe = load_pipeline(pipeline, seq.side)[1]
             pipe.reset()
             i = int(np.flatnonzero(seq.frames.frame == r.frame)[0])
@@ -179,8 +180,8 @@ def evaluate(pipeline, split, conditions, out, root="data/gt", repo=Path("."), w
     metrics = table(df)
     ms = {c: timing(next(j[0] for j in todo if j[1] == c), c, pipeline, conds) for c in names}
     ms["ALL"] = [x for v in list(ms.values()) for x in v]
-    metrics["ms_median"] = [np.median(ms[c]) for c in metrics.condition]
-    metrics["ms_p95"] = [np.percentile(ms[c], 95) for c in metrics.condition]
+    for col, p in (("ms_median", 50), ("ms_p95", 95)):
+        metrics[col] = [np.percentile(ms[c.removesuffix("_detour")], p) for c in metrics.condition]
     metrics.round(4).to_csv(out / "metrics.csv", index=False)
     df.round(4).to_csv(out / "frames.csv.gz", index=False)
     plot_area(df, out / "area_vs_distance.png", f"{Path(pipeline).stem}, {split}")

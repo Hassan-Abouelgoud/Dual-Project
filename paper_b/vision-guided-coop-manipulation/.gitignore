@@ -26,3 +26,6 @@ cv_ws/src/coop_sim/probe/out/
 *:Zone.Identifier
 # Gazebo output of a batch
 sim.log
+
+# per-frame scores: large, made again by coop_eval evaluate
+results/**/frames.csv.gz

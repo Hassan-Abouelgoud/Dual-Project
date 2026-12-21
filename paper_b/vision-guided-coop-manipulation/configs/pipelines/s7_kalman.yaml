@@ -1,0 +1,23 @@
+# Stage 7.1: Kalman filter on (cx, area).
+# Baseline with exactly one change (R1). Initial parameter values: tune on dev_tune only (R2).
+name: s7_kalman
+pipeline:
+  class: coop_vision.s7_centroid.KalmanPipeline
+  params:
+    blue: [[[90, 80, 80], [130, 255, 255]]]
+    red: [[[0, 80, 80], [10, 255, 255]], [[160, 80, 80], [179, 255, 255]]]
+    q: [100000, 10000000]
+    r: [4, 10000]
+    vel_var: [10000, 1000000]
+    gate: 9.21
+    max_predict: 3
+controller:
+  class: coop_vision.baseline_controller.BaselineController
+  params:
+    image_centre: 640
+    lateral_speed: 0.07
+    absent_frames: 8
+    forward_speed: 0.05
+    kp: 0.003
+    search_yaw_rate: 0.5
+    stop: {area: 12700}

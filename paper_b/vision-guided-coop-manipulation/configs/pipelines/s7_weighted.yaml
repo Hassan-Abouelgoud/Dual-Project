@@ -1,0 +1,20 @@
+# Stage 7.1: centroid weighted by colour confidence; area unchanged.
+# Baseline with exactly one change (R1). Initial parameter values: tune on dev_tune only (R2).
+name: s7_weighted
+pipeline:
+  class: coop_vision.s7_centroid.WeightedPipeline
+  params:
+    blue: [[[90, 80, 80], [130, 255, 255]]]
+    red: [[[0, 80, 80], [10, 255, 255]], [[160, 80, 80], [179, 255, 255]]]
+    weights: {blue: {hue: 110, half: 20}, red: {hue: 0, half: 20}}
+    min_weight: 0.1
+controller:
+  class: coop_vision.baseline_controller.BaselineController
+  params:
+    image_centre: 640
+    lateral_speed: 0.07
+    absent_frames: 8
+    forward_speed: 0.05
+    kp: 0.003
+    search_yaw_rate: 0.5
+    stop: {area: 12700}

@@ -198,14 +198,16 @@ sed -i '/# >>> cse429 cv project >>>/,/# <<< cse429 cv project <<</d' "$BASHRC"
 cat >> "$BASHRC" <<'EOF'
 # >>> cse429 cv project >>>
 source /opt/ros/jazzy/setup.bash
-[ -f "$HOME/cv_ws/install/setup.bash" ] && source "$HOME/cv_ws/install/setup.bash"
+# the project's repository (git clone it here); its workspace is cv_ws/ inside it
+export CSE429_REPO="$HOME/cse429-coop-vision"
+[ -f "$CSE429_REPO/cv_ws/install/setup.bash" ] && source "$CSE429_REPO/cv_ws/install/setup.bash"
 [ -f /usr/share/colcon_argcomplete/hook/colcon-argcomplete.bash ] && source /usr/share/colcon_argcomplete/hook/colcon-argcomplete.bash
 # keep ROS 2 traffic on this machine only (no cross-talk between team laptops)
 export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 # Gazebo transport inside WSL2 is most reliable on the loopback interface
 export GZ_IP=127.0.0.1
 # models and worlds of the project
-export GZ_SIM_RESOURCE_PATH="$HOME/cv_ws/src/coop_sim/models:${GZ_SIM_RESOURCE_PATH}"
+export GZ_SIM_RESOURCE_PATH="$CSE429_REPO/cv_ws/src/coop_sim/models${GZ_SIM_RESOURCE_PATH:+:$GZ_SIM_RESOURCE_PATH}"
 # <<< cse429 cv project <<<
 EOF
 chown "$USER_NAME":"$USER_NAME" "$BASHRC"
@@ -215,7 +217,7 @@ if [ ! -f /etc/ros/rosdep/sources.list.d/20-default.list ]; then
 fi
 su - "$USER_NAME" -c "rosdep update --rosdistro jazzy" || echo "WARNING: rosdep update failed (run 'rosdep update' later)"
 
-su - "$USER_NAME" -c "mkdir -p ~/cv_ws/src ~/cv_data"
+su - "$USER_NAME" -c "mkdir -p ~/cv_data"
 
 # ----------------------------------------------------------------------------
 step "9/9 Install the check command and verify"

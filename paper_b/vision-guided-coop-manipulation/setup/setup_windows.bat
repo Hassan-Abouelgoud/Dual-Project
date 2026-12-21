@@ -220,7 +220,7 @@ echo   3. Run:  gz sim shapes.sdf
 echo      A Gazebo window with shapes must open.
 echo   4. Run:  ros2 run demo_nodes_cpp talker
 echo      and in a second Ubuntu window:  ros2 run demo_nodes_py listener
-echo   5. In VS Code: F1, "WSL: Connect to WSL using Distro...", pick CSE429-Ubuntu, open ~/cv_ws
+echo   5. In VS Code: F1, "WSL: Connect to WSL using Distro...", pick CSE429-Ubuntu, open ~/cse429-coop-vision
 echo ============================================================
 pause
 exit /b 0

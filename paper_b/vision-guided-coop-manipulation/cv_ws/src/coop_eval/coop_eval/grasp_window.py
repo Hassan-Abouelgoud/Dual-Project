@@ -20,6 +20,7 @@ import yaml
 from ament_index_python.packages import get_package_share_directory
 from rclpy.signals import SignalHandlerOptions
 
+from coop_task.run_experiment import clean_shared_memory
 from coop_task.sim_control import ROBOTS, load_params
 from coop_task.trial import TaskNode, Trial, TrialFailed
 
@@ -74,6 +75,7 @@ def main():
     done = {(r["drive"], float(r["distance"])) for r in csv.DictReader(path.open())} if path.exists() else set()
     jobs = [(d, s) for d, s in jobs if (s.name[:5], d) not in done]
     for i in range(0, len(jobs), 20):
+        clean_shared_memory()
         sim = subprocess.Popen(["ros2", "launch", "coop_sim", "sim.launch.py", "gui:=false"],
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
         rclpy.init(signal_handler_options=SignalHandlerOptions.NO)

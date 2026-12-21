@@ -16,7 +16,7 @@ import pandas as pd
 import yaml
 
 from coop_task.conditions import SCENE, image_effects, load_conditions
-from coop_task.image_degrader import Degrader
+from coop_task.image_degrader import Degrader, noise_seed
 from coop_task.sim_control import load_params
 
 SEEDS = (0, 1)
@@ -70,8 +70,8 @@ class Sequence:
         self.robot, self.side = self.meta["robot"], SIDE[self.meta["robot"]]
         params = params or load_params()
         self.labels = params["labels"]
-        self.degrader = Degrader(params["camera"], image_effects(conds[condition]), self.meta["seed"],
-                                 f"/{self.robot}")
+        self.degrader = Degrader(params["camera"], image_effects(conds[condition]),
+                                 noise_seed(self.meta["pose"], self.meta["seed"]), f"/{self.robot}")
 
     def __len__(self):
         return len(self.frames)

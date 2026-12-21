@@ -31,6 +31,7 @@ from sensor_msgs.msg import CameraInfo
 from coop_eval.dataset import DETOUR_SEED, SIDE, VISIBLE, build_manifest, jobs, sequence_id
 from coop_task.conditions import load_conditions, set_lights
 from coop_task.logger import git, versions
+from coop_task.run_experiment import clean_shared_memory
 from coop_task.sim_control import ROBOTS
 from coop_task.start_poses import jittered
 from coop_task.trial import TaskNode, Trial
@@ -191,6 +192,7 @@ def session(todo, root, repo, conds):
     controller = yaml.safe_load((repo / "configs/pipelines/oracle.yaml").read_text())["controller"]["params"]
     os.environ["FASTRTPS_DEFAULT_PROFILES_FILE"] = os.path.join(
         get_package_share_directory("coop_sim"), "config", "fastdds.xml")
+    clean_shared_memory()
     with open(root / f"sim_{os.environ.get('ROS_DOMAIN_ID', 0)}.log", "w") as f:
         sim = subprocess.Popen(["ros2", "launch", "coop_sim", "sim.launch.py", "gui:=false"],
                                stdout=f, stderr=f, start_new_session=True)

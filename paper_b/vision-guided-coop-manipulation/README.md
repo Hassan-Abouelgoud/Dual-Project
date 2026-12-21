@@ -24,10 +24,14 @@ setup/           setup_windows.bat, setup_wsl.sh
 
 ```bash
 wsl -d CSE429-Ubuntu
-cd ~/cv_ws          # or wherever you cloned this repo's cv_ws/
+git clone https://github.com/Mohamed-AhmedThe/vision-guided-coop-manipulation.git ~/cse429-coop-vision
+cd ~/cse429-coop-vision/cv_ws
 colcon build --symlink-install
-source install/setup.bash
 ```
+
+`setup_wsl.sh` makes every new terminal load this workspace and Gazebo's model path from `~/cse429-coop-vision`. Clone it elsewhere and you have to change `CSE429_REPO` in `~/.bashrc`. Run all commands of the stages from `~/cse429-coop-vision`.
+
+Before a long batch of trials: `ros2 run coop_eval preflight` (about 6 minutes).
 
 ## Stage 0 suitability checks
 

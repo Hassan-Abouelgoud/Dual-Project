@@ -1,0 +1,2 @@
+--pipeline configs/pipelines/oracle.yaml --split dev_val --conditions all --out results/5_oracle_offline
+environment env-v1.1, vision e33fc15

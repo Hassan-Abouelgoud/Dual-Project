@@ -1,20 +1,20 @@
 # Weakness list (Stage 5) - PROPOSAL, not yet agreed by the team
 
-Baseline (`baseline-v1.0`) against the oracle, development data only. Every number is in `results/5_headroom.csv`; figure: `results/5_headroom.png`. In-loop: 8 dev poses, 5 seeds in nominal light, 3 in the degraded conditions (`dim_2`: 1). Offline: `dev_val`.
+Baseline (`baseline-v1.0`) against the oracle on `env-v1.1`, development data only. Every number is in `results/5_headroom.csv`; figure: `results/5_headroom.png`. In-loop: 8 dev poses, 5 seeds in nominal light, 3 in the degraded conditions (`dim_2`: 1). Offline: `dev_val`.
 
 ## Main result
 
-**In nominal light the baseline already equals perfect vision:** 40 of 40 trials succeed for both, and both take 74.9 s. The headroom is in the degraded conditions.
+**In nominal light the baseline already equals perfect vision:** 40 of 40 trials succeed for both, and both take 74.9 s on average. The headroom is in the degraded conditions.
 
 | Condition | Detection rate | Success, baseline | Success, oracle |
 |---|---|---|---|
 | nominal | 98.4 % | 40/40 | 40/40 |
+| noise_2 | 98.2 %, with 56 % false positives | 24/24, 4 s slower | 24/24 |
 | warm | 98.4 % | 24/24 | 24/24 |
 | dim_1 | 93.4 % | 19/24 | 24/24 |
 | blur_2 | 91.4 % | 12/24 | 24/24 |
 | blur_3 | 69.3 % | 9/24 | 24/24 |
 | dim_2 | 0 % | 0/8 | 8/8 |
-| noise_2 (provisional, see below) | 98.1 %, with 71 % false positives | 8/24 | 24/24 |
 
 The oracle was run in nominal light only; its result there stands for all conditions (D46).
 
@@ -24,12 +24,12 @@ The oracle was run in nominal light only; its result there stands for all condit
 |---|----------|-----------------|--------------------|-----------|
 | 1 | **Blind in the dark** | `dim_2`, `dim_3`: 0 % detected, no trial gets past Phase 1 | The cues are darker than the fixed limit V ≥ 80, although a person still sees them (`worst_frames/missed`) | Stage 6: adaptive or lower V limit, brightness normalisation, other colour space |
 | 2 | **Loses the far rim under motion blur** | `blur_2` 50 %, `blur_3` 38 % success. All 27 failures are Phase 2 timeouts | The thin red ring smears into its surroundings. `blur_2` finds 100 % of the rims up to 0.9 m, 71 % at 0.9 to 1.3 m, 16 % beyond. The robot then turns on the spot and looks for it: it drives forward in only 4 to 7 % of the frames | Stage 6: saturation limit, colour space. Stage 7: tracking over missed frames |
-| 3 | **Stops too close in weak light** | `dim_1` 79 % success; 5 failed grasps; stops at 0.110 to 0.143 m (the grasp needs about 0.135 to 0.145 m, D42) | Parts of the rim fall below the V limit, so its area is about 10 % too small at 0.15 m and the area threshold is reached late | Stage 7: ellipse fit or distance estimate instead of area. Stage 6 as in 1 |
-| 4 | **False detections in strong noise** (provisional) | `noise_2`: 71 % false positives, 33 % success. `noise_3`: 100 %. Phase 1 does not end, because blue never seems to be absent | Any single speck counts as a detection: there is no minimum size | Stage 6: smoothing, morphology, minimum area. Stage 7: hysteresis |
-| 5 | **Slow in strong noise** | `noise_3`: 52 ms median, 87 ms at the 95th percentile; the budget is 66 ms | Thousands of contours per image | Same as 4 |
+| 3 | **Stops too close in weak light** | `dim_1` 79 % success; 5 failed grasps; stops at 0.109 to 0.147 m, median 0.134 m (the grasp needs about 0.135 to 0.145 m, D42) | Parts of the rim fall below the V limit, so its area is about 10 % too small at 0.15 m and the area threshold is reached late | Stage 7: ellipse fit or distance estimate instead of area. Stage 6 as in 1 |
+| 4 | **False detections in noise** | `noise_2`: 56 % false positives offline; in the loop all 24 trials succeed, but 4 s slower (Phase 2 +2.5 s, overshoot 54 px instead of 1). `noise_3`: 100 % false positives, not tried in the loop | Any single speck counts as a detection: there is no minimum size. Phase 1 ends only when 8 frames in a row are clean | Stage 6: smoothing, morphology, minimum area. Stage 7: hysteresis |
+| 5 | **Slower in strong noise** | `noise_3`: 40 ms median, 57 ms at the 95th percentile: inside the 66 ms budget, but with little margin | Thousands of contours per image | Same as 4 |
 | 6 | **Can pick the stripe at the wrong end** | Only in detours, with both stripes in view. No failed trial so far | Largest contour wins, without memory or position check (`worst_frames/centroid`) | Stage 6: region of interest. Stage 7: tracking |
 
-No weakness found in `bright_*`, `warm`, `cool`, `low_angle`, `hue_*`, `noise_1` and `blur_1` (detection 98 %). `jpeg_10` (92 %) loses far rims like `blur_2` does; it was not tried in the loop.
+No weakness found in `bright_*`, `warm`, `cool`, `low_angle`, `hue_*`, `noise_1` and `blur_1` (detection 98 %); `warm` succeeds 24 of 24 in the loop. `jpeg_10` (92 %) loses far rims like `blur_2` does; it was not tried in the loop.
 
 ## What this means for the plan
 
@@ -39,7 +39,8 @@ No weakness found in `bright_*`, `warm`, `cool`, `low_angle`, `hue_*`, `noise_1`
 
 ## Limits of these numbers
 
-- **Noise conditions are provisional.** The simulated noise reuses one noise picture per seed, so a trial's result depends on the seed: in `noise_2` seed 0 succeeds from all 8 poses, seeds 1 and 2 from none. In an empty scene the baseline's false positive rate is 0 to 100 % depending on seed and robot, but 30 % with fresh noise in every frame. Correcting it is a change of the frozen environment (rule R8).
+- The first measurement on `env-v1.0` showed `noise_2` at 8 of 24, because its noise repeated within a trial (D48). Only the numbers from `env-v1.1` count.
+- The outcome is decided mostly by the start pose: in `blur_2` the poses D1 to D4 succeed and D5 to D8 fail, with every seed. 24 trials are closer to 8 independent results than to 24.
 - 24 trials give a rough success rate only: 12/24 has a 95 % interval of about 31 to 69 %.
 - `dev_val` has few far approaches (up to 1.6 m), so offline detection rates look better than the trials from 1.5 to 2.2 m.
 - The oracle uses the baseline's controller. It is the upper bound for better vision, not for better control.

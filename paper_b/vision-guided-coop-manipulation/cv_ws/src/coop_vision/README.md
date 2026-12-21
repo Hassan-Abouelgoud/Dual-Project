@@ -47,5 +47,5 @@ Run the same for `baseline.yaml` to get the reference. Lag is in frames (1 frame
 ### Tests
 
 ```bash
-cd cv_ws && colcon test --packages-select coop_vision && colcon test-result --verbose
+python3 -m pytest -q cv_ws/src/coop_vision/test
 ```

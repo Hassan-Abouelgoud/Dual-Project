@@ -55,7 +55,7 @@ Every choice that affects results (thresholds, speeds, number of trials, environ
 | D49 | 2026-12-20 | 5 | Part of `env-v1.1`: the runner removes leftover shared memory before it starts a simulation. | Every stopped simulation left 70 MB blocks behind (a side effect of D31). After two days /dev/shm was full and the swap memory too. | Member 1 (with Claude) |
 | D50 | 2026-12-20 | 5 | Before every long batch: `coop_eval preflight` (6 checks, 6 minutes). `run_parallel` stops by itself if the oracle fails, a safety check fails or the environment is not the tagged one, and reports at the end if success depends on the seed. Two simulations at a time, not three. | Avoids finding a problem only after hours of trials. Three simulations were not faster than two on 12 threads. | Member 1 (with Claude) |
 | D51 | 2026-12-21 | 5 | Stage 5's results are the ones on `env-v1.1`; the first run on `env-v1.0` is replaced (in Git history only). D47 no longer applies: all 40 nominal baseline trials were run again. | R8 after D48. | Member 1 (with Claude) |
-| D52 | 2026-12-21 | 5 | The Git history was rewritten to remove the co-author lines, and all branches and tags were force-pushed. The files did not change. Old commit ids in the results are listed with their new ids in . | User's decision. A backup of the old history is kept on Member 1's laptop (). | Member 1 |
+| D52 | 2026-12-21 | 5 | The Git history was rewritten to remove the co-author lines, and all branches and tags were force-pushed. The files did not change. Old commit ids in the results are listed with their new ids in `docs/commit_ids.md`. | User's decision. A backup of the old history is kept on Member 1's laptop (`~/cse429-backup/`). | Member 1 |
 
 ## TA answers (Stage 0, task 0.7)
 

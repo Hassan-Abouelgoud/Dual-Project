@@ -1,6 +1,6 @@
 # Old and new commit ids
 
-On 2026-12-21 the history was rewritten to remove co-author lines from the commit messages; the files did not change (D52). Every commit got a new id. Result files written before that date name the old ids (,  , ). This table gives the new id for each.
+On 2026-12-21 the history was rewritten to remove co-author lines from the commit messages; the files did not change (D52). Every commit got a new id. Result files written before that date name the old ids (`vision_version` in `trials.csv`, `env_version` as `untagged-...`, `command.txt`). This table gives the new id for each.
 
 | Old | New | Commit |
 |---|---|---|

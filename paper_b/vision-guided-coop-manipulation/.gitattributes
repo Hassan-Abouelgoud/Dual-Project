@@ -1,0 +1,3 @@
+# setup scripts: Windows batch files need CRLF, shell scripts LF
+*.bat text eol=crlf
+*.sh text eol=lf

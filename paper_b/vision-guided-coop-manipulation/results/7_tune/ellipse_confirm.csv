@@ -1,0 +1,6 @@
+condition,detection_rate,false_positive_rate,centroid_error_median,centroid_error_p95,lag_frames,error_at_lag0_px,jitter_px,distance_error_cm_median,distance_error_cm_p95,drives,stop_in_window,stop_early,stop_late,stop_error_mm_median,stop_error_mm_max_abs,ms_median,setting
+nominal_detour,0.9933,0.0,0.2345,7.1505,0.0,1.3702,0.9384,1.4771,13.0862,,,,,,,6.4842,"{""confirm"": true}"
+nominal,0.9951,0.0,0.2855,8.8918,0.0,3.4481,0.8502,6.168,19.3367,11.0,1.0,0.0,0.0,-1.18,3.98,6.2399,"{""confirm"": true}"
+dim_1,0.9841,0.0,2.3408,13.3267,0.0,3.9702,0.7831,6.2834,23.3203,11.0,1.0,0.0,0.0,-1.41,4.37,6.0945,"{""confirm"": true}"
+blur_3,0.6433,0.0,5.9496,16.022,0.0,6.0439,0.7059,34.1458,1863.9065,11.0,1.0,0.0,0.0,-1.18,3.98,5.7909,"{""confirm"": true}"
+ALL,0.8889,0.0,1.5094,13.3371,,,,5.8173,58.7772,,,,,,,,"{""confirm"": true}"

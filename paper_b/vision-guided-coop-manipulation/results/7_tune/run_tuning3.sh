@@ -18,3 +18,4 @@ $T --pipeline $P/s7_weighted.yaml --settings '[{"weights.blue.half":10,"weights.
 $T --pipeline $P/s7_subpixel.yaml --settings '[{}]' --conditions nominal blur_3 --out results/7_tune/subpixel.csv
 echo ALL DONE
 $T --pipeline $P/s7_ellipse.yaml --settings '[{"min_fill":0.4},{"min_fill":0.6},{"min_fill":0.8}]' --conditions nominal dim_1 blur_3 --out results/7_tune/ellipse_min_fill.csv  # added after dev_val showed early stops in blur_3 (D66)
+$T --pipeline $P/s7_ellipse.yaml --settings '[{"confirm":true}]' --conditions nominal dim_1 blur_3 --out results/7_tune/ellipse_confirm.csv  # check of the confirm rule (D67)

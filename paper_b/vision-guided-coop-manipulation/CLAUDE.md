@@ -71,6 +71,7 @@ If the plan, the paper and the code disagree, stop and tell the user. Do not pic
 - **Stage 3: done (2026-12-20).** Branch `stage-03-ground-truth`. See `docs/dataset.md`, `cv_ws/src/coop_eval/README.md`, decisions D33 to D37. The dataset is only on Member 1's laptop (`data/gt/`, 8.4 GB): it has to be copied at the Stage 5 handover.
 - **Stage 4: done (2026-12-20), baseline frozen as `baseline-v1.0`.** Branch `stage-04-baseline`. Decisions D38 to D44, `results/4_*`. The grasp works only if the robot stops 0.135 to 0.145 m from the rim (D42).
 - **Stage 5: measured (2026-12-21) on `env-v1.1`.** Branch `stage-05-measurement`. `docs/weakness_list.md`, `results/5_headroom.csv`, decisions D45 to D50. Still open: the team's agreement on the ranking and on who does what; the handover to Members 2 and 3 (copy `data/gt/`; they already installed with `setup/`).
+- **Stage 6: done (2026-12-22) on Member 1's laptop, short protocol (D62).** Branch `phase-6`, to be pushed from Mariam's laptop (`docs/handover/phase6_push.md`). Adopted `s6_hsv` (dark light) and `s6_median` (noise); 14 techniques rejected. See `docs/stage6_results.md`, `results/technique_log.csv`, D62 to D64. Mariam's first draft (PR #6) was merged without review and reverted (PR #7); `main` is now protected (1 review, no force-push).
 - **Stages 3 to 5:** the user asked to do them one after another on Member 1's laptop: commit and push each stage on its own branch, then start the next. Tags `env-v1.0` and `baseline-v1.0` are approved once their checks pass.
 
 ## How to work with the user

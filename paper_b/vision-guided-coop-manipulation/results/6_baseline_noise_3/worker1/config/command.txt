@@ -1,0 +1,1 @@
+--launch --resume --seeds 0 --pipeline configs/pipelines/baseline.yaml --conditions noise_3 --poses D2 D3 D6 D7 --out results/6_baseline_noise_3/worker1

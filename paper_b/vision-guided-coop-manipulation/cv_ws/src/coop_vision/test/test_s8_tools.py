@@ -5,20 +5,26 @@ import pytest
 from coop_vision import s8_tools as s
 
 
-def test_error_metrics_settling_and_overshoot():
+def test_error_metrics_follow_stage_5_formulas():
     t = np.arange(10) * 0.1
-    e = np.array([200, 100, -50, 20, 10, 5, 0, 0, 0, 0])
-    m = s.error_metrics(t, e, tol=30, tail=3)
+    e = np.array([200, 100, -50, 20, 10, 5, 0, 0, 0, 0], float)
+    m = s.error_metrics(t, e)
     assert m["settling_s"] == pytest.approx(0.3)
-    assert m["overshoot_px"] == 0
-    assert m["steady_px"] == 0
+    assert m["overshoot_px"] == pytest.approx(50)
+    assert m["steady_px"] == pytest.approx(np.mean([20, 10, 5, 0, 0, 0, 0]))
+    assert m["jitter_px"] == pytest.approx(np.std(np.diff(e[3:])))
 
 
-def test_never_settles_gives_nan_and_overshoot_after_entry():
+def test_undetected_frames_count_as_outside_the_band():
     t = np.arange(6) * 0.1
-    e = np.array([100, 10, 5, 80, 60, 50])
-    m = s.error_metrics(t, e, tol=30, tail=2)
-    assert np.isnan(m["settling_s"]) and m["overshoot_px"] == pytest.approx(50)
+    e = np.array([10, 5, np.nan, 5, 5, 5])
+    m = s.error_metrics(t, e)
+    assert m["settling_s"] == pytest.approx(0.3)
+
+
+def test_never_settles_gives_nan():
+    m = s.error_metrics(np.arange(4) * 0.1, np.array([100, 80, 60, 50.0]))
+    assert np.isnan(m["settling_s"]) and np.isnan(m["steady_px"]) and m["overshoot_px"] == 0
 
 
 def test_caps_flags_a_violation():
@@ -50,7 +56,7 @@ def make_run(tmp_path, name, pose_ids, success=True):
 def test_report_splits_symmetric_and_asymmetric(tmp_path):
     d = make_run(tmp_path, "a", ["D2", "D7"])
     trials, frames = s.load_runs([d])
-    per_trial, per_robot = s.report(trials, frames, {"D2": 0.0, "D7": 1.2}, 0.2, 30, 3, 0.1453)
+    per_trial, per_robot = s.report(trials, frames, {"D2": 0.0, "D7": 1.2}, 1.0, 30, 0.1453)
     groups = per_trial.index.get_level_values("group")
     assert set(groups) == {"symmetric", "asymmetric"}
     row = per_trial.xs("asymmetric", level="group").iloc[0]

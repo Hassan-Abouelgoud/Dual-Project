@@ -1,6 +1,6 @@
 """Stage 8 analysis tools. Run from the repository's root folder.
 
-    python3 -m coop_vision.s8_tools report --runs results/8_ref results/8_speed_sched --asym-threshold 0.2 --out results/8_report.csv
+    python3 -m coop_vision.s8_tools report --runs results/8_ref results/8_speed_sched --out results/8_report.csv
     python3 -m coop_vision.s8_tools caps --runs results/8_ref results/8_speed_sched
     python3 -m coop_vision.s8_tools plot --runs results/8_ref results/8_speed_sched --pose D7 --seed 0 --out results/8_fig2_D7.png
 """
@@ -12,7 +12,9 @@ import pandas as pd
 import yaml
 
 ROBOTS = ("r1", "r2")
-DEFAULT_TARGET = 0.1453
+DEFAULT_TARGET = 0.14
+DEFAULT_ASYM = 1.0
+BAND = 30
 
 
 def load_run(path):
@@ -34,33 +36,28 @@ def pose_asymmetry(poses_path):
     return {k: abs(v["r1"]["d"] - v["r2"]["d"]) for k, v in dev.items()}
 
 
-def error_metrics(t, e, tol, tail):
-    """Settling time, overshoot, steady-state error and jitter of the centering error e (px) at times t (s)."""
+def error_metrics(t, e, tol=BAND):
     t, e = np.asarray(t, float), np.asarray(e, float)
-    ok = np.isfinite(e)
-    t, e = t[ok], e[ok]
+    out = dict(settling_s=np.nan, overshoot_px=np.nan, steady_px=np.nan, jitter_px=np.nan)
     if len(e) == 0:
-        return dict(settling_s=np.nan, overshoot_px=np.nan, steady_px=np.nan, jitter_px=np.nan)
-    inside = np.abs(e) <= tol
-    outside = np.flatnonzero(~inside)
-    if inside[-1]:
-        settle = t[outside[-1] + 1] - t[0] if len(outside) else 0.0
-    else:
-        settle = np.nan
-    first = np.flatnonzero(inside)
-    overshoot = float(np.max(np.abs(e[first[0]:]))) - tol if len(first) else np.nan
-    return dict(settling_s=float(settle), overshoot_px=max(overshoot, 0.0) if len(first) else np.nan,
-                steady_px=float(np.mean(np.abs(e[-tail:]))),
-                jitter_px=float(np.std(np.diff(e))) if len(e) > 1 else 0.0)
+        return out
+    outside = np.flatnonzero(~(np.abs(e) <= tol))
+    k = outside[-1] + 1 if len(outside) else 0
+    seen = np.flatnonzero(np.isfinite(e))
+    if len(seen):
+        out["overshoot_px"] = max(0.0, float(np.nanmax(-np.sign(e[seen[0]]) * e)))
+    if k < len(e):
+        out.update(settling_s=float(t[k] - t[0]), steady_px=float(np.mean(np.abs(e[k:]))),
+                   jitter_px=float(np.std(np.diff(e[k:]))) if len(e) - k > 2 else np.nan)
+    return out
 
 
-def per_robot(trials, frames, tol, tail, target):
+def per_robot(trials, frames, tol, target):
     rows = []
     phase2 = frames[frames.phase == "2"]
     for (trial, robot), g in phase2.groupby(["trial_id", "robot"]):
         g = g.sort_values("stamp")
-        det = g[g.detected.astype(bool)]
-        m = error_metrics(det.stamp.values - g.stamp.values[0], det.error_px.values, tol, tail)
+        m = error_metrics(g.stamp.values - g.stamp.values[0], g.error_px.values, tol)
         m.update(trial_id=trial, robot=robot, wz_jitter=float(np.std(np.diff(g.cmd_wz.values))) if len(g) > 1 else 0.0)
         rows.append(m)
     out = pd.DataFrame(rows)
@@ -77,13 +74,13 @@ def per_robot(trials, frames, tol, tail, target):
     return long.merge(out, on=["trial_id", "robot"], how="left")
 
 
-def report(trials, frames, asym, threshold, tol, tail, target):
+def report(trials, frames, asym, threshold, tol, target):
     trials = trials.copy()
     delta = trials.pose_id.map(asym)
     if delta.isna().any():
         raise SystemExit("pose_id not found in configs/start_poses.yaml dev: " + ", ".join(sorted(set(trials.pose_id[delta.isna()].astype(str)))))
     trials["group"] = np.where(delta >= threshold, "asymmetric", "symmetric")
-    long = per_robot(trials, frames, tol, tail, target).merge(trials[["trial_id", "pipeline", "condition", "group"]], on="trial_id")
+    long = per_robot(trials, frames, tol, target).merge(trials[["trial_id", "pipeline", "condition", "group"]], on="trial_id")
     robot_cols = ["phase1_s", "phase2_s", "settling_s", "overshoot_px", "steady_px", "jitter_px", "wz_jitter"]
     mean = long.groupby(["pipeline", "condition", "group", "robot"])[robot_cols].agg(["mean", "std"])
     mean.columns = ["_".join(c) for c in mean.columns]
@@ -135,9 +132,8 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("report")
     r.add_argument("--runs", nargs="+", required=True)
-    r.add_argument("--asym-threshold", type=float, required=True, help="|d_r1 - d_r2| in m from which a dev pose counts as asymmetric")
-    r.add_argument("--tol-px", type=float, default=30.0)
-    r.add_argument("--tail", type=int, default=5)
+    r.add_argument("--asym-threshold", type=float, default=DEFAULT_ASYM, help="|d_r1 - d_r2| in m from which a dev pose counts as asymmetric")
+    r.add_argument("--tol-px", type=float, default=BAND)
     r.add_argument("--target", type=float, default=DEFAULT_TARGET)
     r.add_argument("--poses", default="configs/start_poses.yaml")
     r.add_argument("--out", required=True)
@@ -154,7 +150,7 @@ def main():
         trials, frames = load_runs(a.runs)
         if (trials.pose_set != "dev").any():
             raise SystemExit("non-dev trials found: Stage 8 uses dev poses only (rule R2)")
-        per_trial, per_robot_table = report(trials, frames, pose_asymmetry(a.poses), a.asym_threshold, a.tol_px, a.tail, a.target)
+        per_trial, per_robot_table = report(trials, frames, pose_asymmetry(a.poses), a.asym_threshold, a.tol_px, a.target)
         out = Path(a.out)
         per_trial.to_csv(out)
         per_robot_table.to_csv(out.with_name(out.stem + "_robots.csv"))

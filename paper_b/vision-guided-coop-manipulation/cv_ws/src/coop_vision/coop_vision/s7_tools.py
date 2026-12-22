@@ -302,7 +302,7 @@ def report(runs, conditions, root, split, out):
         s = summarise(df, cfg["controller"]["params"]["stop"])
         metrics = pd.read_csv(run / "metrics.csv")
         ms = metrics[metrics.cue == "both"][["condition", "ms_median", "ms_p95"]]
-        tables.append(s.merge(ms, on="condition", how="left").assign(pipeline=cfg["name"]))
+        tables.append(s.merge(ms, on="condition", how="left").assign(pipeline=run.name.removesuffix("_offline")))
     t = pd.concat(tables)
     t = t[["pipeline", *[c for c in t.columns if c != "pipeline"]]]
     t.round(4).to_csv(out, index=False)

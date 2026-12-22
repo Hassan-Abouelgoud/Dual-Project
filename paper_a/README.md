@@ -41,7 +41,7 @@ paper_a/
 ├── README.md
 ├── proposal.md, proposal.pdf
 ├── model/
-│   └── testing-1/              # UA-DETRAC and TiROD tests: notebook, Kaggle outputs, PDF report
+│   └── testing-1/              # UA-DETRAC and TiROD tests: notebook, Kaggle outputs, PDF report, training results
 ├── results/
 │   └── Video/                  # recordings of the ROS 2 tests
 ├── ros2/
@@ -64,6 +64,10 @@ paper_a/
 | Augmentation | Mosaic (off for the last 10 epochs), scaling, translation, horizontal flip, HSV colour changes |
 | Hardware | Kaggle, Tesla T4 GPUs |
 | Training time | 25.6 hours over 8 sessions |
+
+![Training curves](model/testing-1/training_results/training_curves.png)
+
+The accuracy was still rising slowly at epoch 100, so longer training would probably help. All training result files are in [training_results](model/testing-1/training_results/).
 
 ## Results
 
@@ -244,16 +248,21 @@ Open [the notebook](model/testing-1/yolov10n-detrac-tirod-evaluation.ipynb) on K
 
 ## Status
 
+Completed:
+
 - [x] YOLOv10-N trained and tested on our COCO split
+- [x] Training curves and result files added to the repository
 - [x] ONNX export and ROS 2 node working with the TurtleBot3 camera
 - [x] Demo videos
 - [x] UA-DETRAC and TiROD quick test (100 images per dataset)
-- [ ] UA-DETRAC and TiROD full test
-- [ ] Training curves and training result files added to the repository
-- [ ] Official pretrained N and S models on COCO val2017
-- [ ] YOLOv10-S training
-- [ ] 640 against 320 input size
-- [ ] HSV colour baseline on Gazebo frames
+
+Remaining experiments and future work:
+
+- UA-DETRAC and TiROD full test
+- Official pretrained N and S models on COCO val2017
+- YOLOv10-S training
+- 640 against 320 input size
+- HSV colour baseline on Gazebo frames
 
 ## Credits
 

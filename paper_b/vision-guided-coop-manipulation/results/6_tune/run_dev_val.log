@@ -1,0 +1,13 @@
+== hsv 14:57:32
+== gamma 15:02:51
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+skip hsv
+== gamma 15:14:25
+== lab 15:21:54
+== ycrcb 15:32:14
+== backproj 15:40:56
+== gaussian 15:45:40
+== median 15:49:52
+== downscale 15:54:37
+DONE 15:58:25

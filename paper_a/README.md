@@ -5,7 +5,7 @@
 - **Paper:** [arXiv 2405.14458](https://arxiv.org/abs/2405.14458)
 - **Official code:** [THU-MIG/yolov10](https://github.com/THU-MIG/yolov10)
 - **Team:** Hassan Abouelgoud, Ahmed Rashed, Mairoun Meachel
-- **Our proposal:** [proposal.md](proposal.md)
+- **Our proposal:** [proposal_paper_a.md](proposal_paper_a.md) ([PDF](Proposal_Paper_A_YOLOv10.pdf))
 
 We trained YOLOv10-N from scratch on part of COCO, exported it to ONNX, and ran it as the vision module of a simulated TurtleBot3 in ROS 2 and Gazebo.
 
@@ -39,7 +39,8 @@ This matters for a robot because the network's output is already the final list 
 ```
 paper_a/
 ├── README.md
-├── proposal.md, proposal.pdf
+├── proposal_paper_a.md, Proposal_Paper_A_YOLOv10.pdf    # current proposal
+├── proposal.md, proposal.pdf                            # earlier version
 ├── model/
 │   └── testing-1/              # UA-DETRAC and TiROD tests: notebook, Kaggle outputs, PDF report, training results
 ├── results/
@@ -67,7 +68,12 @@ paper_a/
 
 ![Training curves](model/testing-1/training_results/training_curves.png)
 
-The accuracy was still rising slowly at epoch 100, so longer training would probably help. All training result files are in [training_results](model/testing-1/training_results/).
+The accuracy was still rising slowly at epoch 100, so longer training would probably help. All training result files are in [training_results](model/testing-1/training_results/):
+
+- [training_report.pdf](model/testing-1/training_results/training_report.pdf): the full training report
+- [training_config.json](model/testing-1/training_results/training_config.json): every training setting
+- [coco_split.json](model/testing-1/training_results/coco_split.json): the exact training, validation and test images
+- [test_predictions.png](model/testing-1/training_results/test_predictions.png): example detections
 
 ## Results
 
@@ -176,7 +182,7 @@ Tested on ROS 2 Lyrical with Python 3.14. You also need `turtlebot3_gazebo`, `cv
 
 ```bash
 python3 -m venv --system-site-packages ~/yolo_onnx_env
-~/yolo_onnx_env/bin/pip install onnxruntime
+~/yolo_onnx_env/bin/pip install -r requirements.txt
 ```
 
 `--system-site-packages` lets the environment use the ROS 2 Python packages.
@@ -259,9 +265,10 @@ Completed:
 Remaining experiments and future work:
 
 - UA-DETRAC and TiROD full test
-- Official pretrained N and S models on COCO val2017
-- YOLOv10-S training
-- 640 against 320 input size
+- YOLOv10-N on the official COCO val2017 images
+- YOLOv10-S training, and comparison with N
+- Speed on a real Jetson Nano (only memory use was checked, on Kaggle)
+- 640 against 320 input size (optional)
 - HSV colour baseline on Gazebo frames
 
 ## Credits

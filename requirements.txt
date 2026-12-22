@@ -1,1 +1,12 @@
 # Add the libraries your code uses, one per line.
+
+# Paper A: ROS 2 detector (paper_a/ros2/yolov10n_onnx)
+onnxruntime>=1.32
+numpy
+
+# Not installed from here:
+# - OpenCV, cv_bridge, rclpy, sensor_msgs and vision_msgs come with ROS 2 and the system.
+#   Do not install opencv-python with pip: version 5 breaks cv_bridge.
+# - The evaluation notebook in paper_a/model/testing-1 runs on Kaggle and installs its own
+#   libraries (onnxruntime-gpu, onnxconverter-common, pycocotools, reportlab).
+# - paper_a/ros2/paper_a_detector needs ultralytics. Its README has the install steps.

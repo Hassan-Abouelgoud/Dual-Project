@@ -178,7 +178,7 @@ Dual-Project/
 │   └── README.md         # Dataset files stay local
 ├── paper_a/
 │   ├── README.md
-│   ├── proposal.md
+│   ├── proposal_paper_a.md
 │   ├── model/            # Evaluation notebook, test report, training results
 │   ├── results/Video/    # ROS 2 demo videos
 │   └── ros2/             # ONNX model, ROS 2 nodes, simulation files
@@ -213,7 +213,7 @@ Dual-Project/
 ```bash
 git clone https://github.com/Hassan-Abouelgoud/Dual-Project.git
 cd Dual-Project
-python -m venv venv
+python3 -m venv --system-site-packages venv      # lets Python find the ROS 2 packages
 source venv/bin/activate      # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
@@ -222,7 +222,7 @@ pip install -r requirements.txt
 
 ```bash
 # Paper A: run the detector in ROS 2 (setup steps are in paper_a/README.md)
-~/yolo_onnx_env/bin/python paper_a/ros2/yolov10n_onnx/yolov10_ros2_node.py --ros-args -p publish_image:=true -p use_sim_time:=true
+python paper_a/ros2/yolov10n_onnx/yolov10_ros2_node.py --ros-args -p publish_image:=true -p use_sim_time:=true
 
 # Paper B (planned)
 python paper_b/train.py --data data/
@@ -237,7 +237,7 @@ _To be completed after the experiments._
 
 Completed:
 
-- [x] Proposals: [Paper A](paper_a/proposal.md), [Paper B](paper_b/proposal_paper_b.md) (10%)
+- [x] Proposals: [Paper A](paper_a/proposal_paper_a.md), [Paper B](paper_b/proposal_paper_b.md) (10%)
 - [x] Paper A code, trained model and documentation
 - [x] Paper A results and test report
 - [x] Paper A ROS 2 demo, with videos

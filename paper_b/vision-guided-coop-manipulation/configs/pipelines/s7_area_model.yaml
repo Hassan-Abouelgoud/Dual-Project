@@ -7,7 +7,7 @@ pipeline:
   params:
     blue: [[[90, 80, 80], [130, 255, 255]]]
     red: [[[0, 80, 80], [10, 255, 255]], [[160, 80, 80], [179, 255, 255]]]
-    k: null
+    k: 16.3331
     area_range: [50, 60000]
 controller:
   class: coop_vision.baseline_controller.BaselineController

@@ -1,0 +1,2 @@
+SubPixelPipeline: median area 8266 px^2 at 0.1453 m +- 0.003 m, 40 frames (quartiles 7994 to 8499)
+wrote stop area to configs/pipelines/s7_subpixel.yaml

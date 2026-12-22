@@ -67,6 +67,43 @@ def test_ellipse_falls_back_to_the_area_model_under_five_points():
     assert m.detected and m.distance == pytest.approx(5.0 / math.sqrt(m.area)) and p.counts["fallback"] == 1
 
 
+def arc_img(radius=150, thickness=6):
+    """A quarter of a red ring: what blur leaves of the far rim."""
+    img = np.zeros((720, 1280, 3), np.uint8)
+    cv2.ellipse(img, (640, 360), (radius, radius), 0, 200, 290, (0, 0, 200), thickness)
+    return img
+
+
+def test_a_broken_ring_falls_back_to_the_area_model_with_min_fill():
+    loose = EllipsePipeline({**baseline_params(), "k_major": 10.0, "k": 5.0})
+    strict = EllipsePipeline({**baseline_params(), "k_major": 10.0, "k": 5.0, "min_fill": 0.5})
+    m_loose, m_strict = loose.process(arc_img(), "red", 0), strict.process(arc_img(), "red", 0)
+    assert m_strict.distance == pytest.approx(5.0 / math.sqrt(m_strict.area)) and strict.counts["fallback"] == 1
+    assert loose.counts["fallback"] == 0
+    # a whole ring is not affected
+    assert strict.process(ellipse_img(120, 80), "red", 0).distance == pytest.approx(10.0 / 120, rel=0.03)
+
+
+def test_confirm_reports_a_distance_only_after_a_frame_that_had_one():
+    p = EllipsePipeline({**baseline_params(), "k_major": 10.0, "k": 5.0, "confirm": True})
+    p.reset()
+    img = ellipse_img(120, 80)
+    assert math.isnan(p.process(img, "red", 0).distance)              # first frame: not confirmed
+    assert p.process(img, "red", DT).distance == pytest.approx(10.0 / 120, rel=0.03)
+    p.process(np.zeros((720, 1280, 3), np.uint8), "red", 2 * DT)       # a miss
+    assert math.isnan(p.process(img, "red", 3 * DT).distance)
+    edge = ellipse_img(120, 80, cx=30)                                 # touching the border: no distance
+    assert math.isnan(p.process(edge, "red", 4 * DT).distance)
+    assert math.isnan(p.process(img, "red", 5 * DT).distance)
+    assert p.process(img, "red", 6 * DT).distance == pytest.approx(10.0 / 120, rel=0.03)
+
+
+def test_without_confirm_the_first_frame_has_a_distance():
+    p = EllipsePipeline({**baseline_params(), "k_major": 10.0, "k": 5.0})
+    p.reset()
+    assert p.process(ellipse_img(120, 80), "red", 0).distance == pytest.approx(10.0 / 120, rel=0.03)
+
+
 def test_ellipse_raw_mode_has_no_fallback():
     p = EllipsePipeline({**baseline_params(), "k_major": None, "raw": True})
     assert math.isnan(p.process(image(("rect", 0, 200, 150, 600, 300, 2, 2)), "red", 0).distance)

@@ -85,6 +85,6 @@ def test_lag_report_joins_the_truth_of_each_sequence(dataset):
     pd.DataFrame({"frame": np.arange(n), "true_cx": true}).to_csv(folder / "frames.csv", index=False)
     est = np.concatenate([[true[0]] * 2, true])[:n]
     pd.DataFrame({"sequence_id": "S1", "condition": "nominal", "frame": np.arange(n), "cue": "blue", "visible": 1,
-                  "hit": 1, "cx": est}).to_csv(dataset / "frames.csv.gz", index=False)
+                  "hit": 1, "detected": 1, "cx": est}).to_csv(dataset / "frames.csv.gz", index=False)
     table = s7_tools.lag_report(dataset / "frames.csv.gz", "dev_val", dataset, dataset / "lag.csv")
     assert table.iloc[0].lag_frames == 2 and (dataset / "lag.csv").exists()

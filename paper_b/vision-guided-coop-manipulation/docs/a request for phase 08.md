@@ -10,7 +10,7 @@ Written by Nouran (with Claude), 2026-12-22; updated 2026-12-23 after Stage 7's 
 | Six YAMLs (`s8_ref`, `s8_p_lateral`, `s8_gain_sched`, `s8_speed_sched`, `s8_hyst_stop`, `s8_combined`) | `configs/pipelines/` | written, one controller change each (R1) |
 | Analysis tool: `report`, `caps`, `plot` | `cv_ws/src/coop_vision/coop_vision/s8_tools.py` | written, unit-tested on synthetic logs |
 | Decisions | `docs/decisions.md` D57 to D61 (Stage 8 code), D70 (measures), D71 (estimator) | D58 (controller values) is still a placeholder. Stage 7's D65 to D69 are Member 1's; my measures line was D65 and is now D70 |
-| Tests | `cv_ws/src/coop_vision/test/` | 137 pass (Stage 6 + 7 + 8), synthetic data only |
+| Tests | `cv_ws/src/coop_vision/test/` | 148 pass (Stage 6 + 7 + 8; checked 2026-12-23 with a `geometry_msgs` stub and `PYTHONPATH=cv_ws/src/coop_vision`), synthetic data only |
 
 Stage 7 is merged into `main` (PRs #11 and #13) with its results (`docs/stage7_results.md`, D65 to D69). **The estimator is chosen: `s7_ellipse`** (D69). Since 2026-12-23 all six `s8_*.yaml` use it (D71).
 
@@ -65,3 +65,21 @@ Check the exact `run_parallel` call against `command.txt` of a Stage 7 run befor
 
 - Is the in-loop part feasible on Nouran's laptop (speed, RAM)? `preflight` will show it.
 - Who reviews Stage 8 (the handover says Member 1)? Who approves the PR into the protected `main`?
+
+## 7. Checked without data or simulator (2026-12-23, main tip 7ff0b91)
+
+Main has no newer Stage 7, Stage 8 or data commits than the ones merged on 2026-12-23 (PR #13); `phase-08` already contains it. Done now:
+
+- **Tests:** 148 pass. Run: `PYTHONPATH=<stub dir with geometry_msgs>:cv_ws/src/coop_vision python3 -m pytest -q cv_ws/src/coop_vision/test` (without ROS 2, a stub `geometry_msgs.msg.Twist` is enough).
+- **Estimator blocks:** all six `s8_*.yaml` carry `s7_ellipse`'s block (D69, D71) and differ from `s8_ref` only in `controller:` (a test checks this).
+- **Stage 5 formulas:** `s8_tools.error_metrics` matches `coop_eval/headroom.py` `servoing` line by line (band 30 px, settled until the end of Phase 2, undetected frames outside, overshoot against the first seen sign, steady-state and jitter from the settling frame).
+- **`s8_tools` on real logs:** `report` and `caps` run on `results/7_ellipse_in_loop` and `results/5_baseline_degraded`; the Stage 8 CLI flags (`--runs --out --pose --seed`) match what section 3 uses. `run_parallel` flags match `results/7_ellipse_in_loop/config/command.txt`.
+- **Caps in the controllers:** a test drives every variant and checks vx at most 0.05 and vy at most 0.07 before clipping (`configs/limits.yaml`).
+
+### Where the plan, the rules and the code disagree (reported, not resolved)
+
+1. **The caps check on logged commands cannot fail.** Plan "Done when" says "check the logged commands", and `s8_tools caps` does. But `coop_task/trial.py` logs the command after `clip()` (R4 is enforced there), so the log never exceeds 0.05, 0.07, 1.0: on the real logs `cmd_wz` is exactly 1.0, which is the clip, not the request. The evidence that no variant asks for more is the pre-clip unit test (vx, vy) only. For yaw, the baseline rule `kp 0.003` times 640 px already asks for 1.92 rad/s at the image edge, and `gain_sched` raises it further. Changing the logger would be an `[ENV CHANGE]` (frozen at `env-v1.1`), so it is not done here. Decision for the team: accept "pre-clip unit test plus post-clip log" as the check, or log the raw command (ENV CHANGE, baseline and oracle re-run, R8).
+2. **Distance-scheduled variants use the estimate where it is weakest.** Plan 8.1 schedules on the distance estimate; Stage 7 says `s7_ellipse` is good only within about 1 % from 0.12 to 0.20 m (3.4 cm median overall). `s8_speed_sched` (0.25 to 0.6 m) and `s8_gain_sched` (0.3 to 1.0 m) sit outside that range. Read their results with that in mind.
+3. **`s8_hyst_stop` against the plan's wording.** The plan's variant is "distance stop instead of an area threshold", but `s8_ref` already stops on distance (Stage 7's estimator). The variant therefore tests only the hysteresis and confirmation on top of it. The estimator's stop bias by pose (3.5 to 4 mm early on D1, D2, D7; late on D3, D4) is a separate change and would need its own YAML (R1).
+4. **Degraded-condition check (plan 8.2) has limits in the loop.** Baseline segmentation is blind in `dim_2` (0/8, D62) and the baseline is about 1/30 of real time in `noise_3` (D64), so those two cannot give a controller comparison in the loop. Practical set: `nominal`, `dim_1`, `noise_2`, `blur_3` (blur is the target, `blur_3` first). The team should confirm this set (it is a choice, so it needs a decision line when it is made).
+5. **Short protocol vs plan 8.3.** D62 (seed 0, 8 dev poses) gives 2 asymmetric poses (D7, D8) and 6 symmetric ones. The symmetric/asymmetric split rests on very few trials; report counts next to every mean.

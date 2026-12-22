@@ -1,0 +1,19 @@
+# Stage 6: the baseline with one change: Otsu on chromaticity inside a broad HSV gate. Controller exactly as baseline.yaml.
+name: s6_otsu
+pipeline:
+  class: coop_vision.s6.Otsu
+  params:
+    gate:
+      blue: [[[85, 60, 20], [135, 255, 255]]]
+      red: [[[0, 60, 20], [15, 255, 255]], [[155, 60, 20], [179, 255, 255]]]
+    min_gate_px: 200
+controller:
+  class: coop_vision.baseline_controller.BaselineController
+  params:
+    image_centre: 640
+    lateral_speed: 0.07           # m/s (paper)
+    absent_frames: 8              # paper
+    forward_speed: 0.05           # m/s (D20)
+    kp: 0.003                     # rad/(px s) (paper)
+    search_yaw_rate: 0.5          # rad/s (D21)
+    stop: {area: 12700}           # px^2, for stopping at 0.14 m (D43; the paper: 13000)

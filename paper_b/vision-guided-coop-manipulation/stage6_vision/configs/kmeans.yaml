@@ -1,0 +1,33 @@
+# Independent K-Means segmentation experiment.
+# No additional preprocessing techniques are applied.
+
+preprocessing: []
+
+kmeans:
+  n_clusters: 3
+  random_seed: 42
+  fit_scale: 0.5
+  max_iter: 30
+  epsilon: 0.1
+
+# HSV ranges identify the representative cluster colors.
+# The thresholds are copied from the original baseline.
+
+segmentation:
+
+  blue:
+    method: kmeans
+    min_area_px: 50
+    ranges:
+      - lower: [100, 120, 70]
+        upper: [130, 255, 255]
+
+  red:
+    method: kmeans
+    min_area_px: 50
+    ranges:
+      - lower: [0, 120, 70]
+        upper: [10, 255, 255]
+
+      - lower: [170, 120, 70]
+        upper: [179, 255, 255]

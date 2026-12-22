@@ -1,0 +1,28 @@
+# Baseline HSV configuration for the blue stripe and red rim.
+#
+# !!! ASSUMED VALUES !!!
+# Every number below is a generic, textbook-style starting point chosen by the
+# implementer. NONE of them were taken from the original research
+# implementation. They must be verified against it (and tuned on real images
+# from the robot camera) before any result is trusted.
+# See docs/baseline_hsv.md for the verification checklist.
+#
+# Conventions (OpenCV): H in 0-179, S in 0-255, V in 0-255, bounds inclusive.
+# No preprocessing is configured: the baseline works on the raw image.
+
+segmentation:
+  blue:                       # blue stripe
+    method: hsv_threshold
+    min_area_px: 50           # ASSUMED: smallest contour area counted as a detection
+    ranges:
+      - lower: [100, 120, 70]   # ASSUMED
+        upper: [130, 255, 255]  # ASSUMED
+
+  red:                        # red rim; red hue wraps around 0/179, so two ranges
+    method: hsv_threshold
+    min_area_px: 50           # ASSUMED
+    ranges:
+      - lower: [0, 120, 70]     # ASSUMED  (low-hue side)
+        upper: [10, 255, 255]   # ASSUMED
+      - lower: [170, 120, 70]   # ASSUMED  (high-hue side)
+        upper: [179, 255, 255]  # ASSUMED

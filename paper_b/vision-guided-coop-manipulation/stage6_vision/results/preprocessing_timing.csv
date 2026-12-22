@@ -1,7 +1,0 @@
-experiment,width,height,frames,warmup_frames,opencv_version,opencv_threads,mean_preprocessing_ms,mean_total_ms,p95_total_ms
-baseline_hsv,640,480,30,5,5.1.0,1,0.000472,3.844298,7.315881
-gaussian_3x3,640,480,30,5,5.1.0,1,0.510645,4.890424,7.198207
-gaussian_5x5,640,480,30,5,5.1.0,1,1.298477,5.471178,8.203224
-median_3x3,640,480,30,5,5.1.0,1,0.730873,4.526779,6.615913
-median_5x5,640,480,30,5,5.1.0,1,4.356714,8.721143,14.312979
-bilateral,640,480,30,5,5.1.0,1,16.561605,23.277548,28.247217

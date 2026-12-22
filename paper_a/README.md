@@ -41,7 +41,7 @@ paper_a/
 ├── README.md
 ├── proposal.md, proposal.pdf
 ├── model/
-│   └── testing-1/              # Kaggle notebook for the UA-DETRAC and TiROD tests
+│   └── testing-1/              # UA-DETRAC and TiROD tests: notebook, Kaggle outputs, PDF report
 ├── results/
 │   └── Video/                  # recordings of the ROS 2 tests
 ├── ros2/
@@ -113,6 +113,36 @@ The lower accuracy is expected with about a quarter of the images and a fifth of
 | Laptop CPU (Core i5-1135G7), ROS 2 node, Gazebo running | not measured | about 170 to 190 ms median delay, about 4 FPS |
 
 The laptop delay is measured from receiving the camera image to receiving its detections. The paper reports 1.84 ms on a T4 using TensorRT, which we did not use.
+
+### Tests on other datasets (quick test)
+
+We also tested the model, without any further training, on two datasets it was not trained on: TiROD (recorded by a small mobile robot) and UA-DETRAC (traffic cameras).
+
+**These are not final results.** They use only 100 images per dataset. The full test is still to be run.
+
+| Dataset | Images | Objects | mAP@50 | mAP@50:95 | Precision | Recall |
+|---|---|---|---|---|---|---|
+| TiROD | 100 | 221 | 26.6% | 18.2% | 100.0% | 1.8% |
+| UA-DETRAC | 100 | 531 | 77.7% | 60.1% | 76.0% | 60.8% |
+
+Precision and recall use confidence 0.25 and IoU 0.5. Only classes shared with COCO are scored: bottle, chair, potted plant, bicycle and ball in TiROD, and car and bus in UA-DETRAC.
+
+Each image was also tested with five kinds of simulated damage (mAP@50):
+
+| Condition | TiROD | UA-DETRAC |
+|---|---|---|
+| Original | 26.6% | 77.7% |
+| Low light | 19.7% | 63.3% |
+| Motion blur | 4.8% | 63.7% |
+| Gaussian noise | 13.9% | 52.1% |
+| JPEG compression | 19.0% | 68.5% |
+| Gaussian blur | 21.5% | 74.7% |
+
+- **TiROD:** at confidence 0.25 the model finds only 4 of the 221 objects. Those few detections are correct, but the other objects are missed or scored below 0.25. Motion blur, which is common on a moving robot, does the most damage.
+- **UA-DETRAC:** the model works much better on vehicles. Gaussian noise does the most damage.
+- **Labels:** we used a YOLO-format copy of UA-DETRAC. It has no ignored regions, so detections of unlabelled vehicles may count as wrong. It stores class numbers only, so the car and bus classes were identified from how common and how large they are.
+
+Full details and photos: [output_report.pdf](model/testing-1/output_report.pdf). Executed notebook: [cv-project-model-test-Outputs.ipynb](model/testing-1/cv-project-model-test-Outputs.ipynb).
 
 ## ROS 2 demo
 
@@ -193,7 +223,7 @@ The [paper_a_detector](ros2/paper_a_detector/README.md) package runs `.pt` weigh
 
 ### UA-DETRAC and TiROD tests
 
-Open [the notebook](model/testing-1/yolov10n-detrac-tirod-evaluation.ipynb) on Kaggle and follow the steps in its first cell. It tests the model under six image conditions and creates `output_report.pdf`.
+Open [the notebook](model/testing-1/yolov10n-detrac-tirod-evaluation.ipynb) on Kaggle and follow the steps in its first cell. It tests the model under six image conditions and creates `output_report.pdf`. Set `QUICK_TEST = False` in the settings cell for the full test.
 
 ## Troubleshooting
 
@@ -208,6 +238,7 @@ Open [the notebook](model/testing-1/yolov10n-detrac-tirod-evaluation.ipynb) on K
 ## Limitations
 
 - Accuracy is well below the paper's, because of the smaller training set and fewer epochs.
+- In the quick test, the model missed almost all objects in TiROD, the dataset closest to our robot's view.
 - About 4 FPS on a CPU is too slow for fast robot reactions.
 - The ROS 2 demo uses one flat picture in one world. It shows that the pipeline works, not how accurate the model is in general.
 
@@ -216,8 +247,9 @@ Open [the notebook](model/testing-1/yolov10n-detrac-tirod-evaluation.ipynb) on K
 - [x] YOLOv10-N trained and tested on our COCO split
 - [x] ONNX export and ROS 2 node working with the TurtleBot3 camera
 - [x] Demo videos
-- [ ] UA-DETRAC and TiROD tests (notebook ready, not run yet)
-- [ ] Training curves and result files added to the repository
+- [x] UA-DETRAC and TiROD quick test (100 images per dataset)
+- [ ] UA-DETRAC and TiROD full test
+- [ ] Training curves and training result files added to the repository
 - [ ] Official pretrained N and S models on COCO val2017
 - [ ] YOLOv10-S training
 - [ ] 640 against 320 input size

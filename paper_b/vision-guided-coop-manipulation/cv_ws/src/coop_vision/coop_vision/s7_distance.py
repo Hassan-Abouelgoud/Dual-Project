@@ -17,7 +17,11 @@ NAN = float("nan")
 
 
 class AreaModelPipeline(Stage7Pipeline):
-    """d = k / sqrt(area). config: k, area_range: [low, high] px^2 where the model is trusted, raw."""
+    """d = k / sqrt(area). config: k, area_range: [low, high] px^2 where the model is trusted, raw.
+
+    confirm: true -> a distance is reported only if the previous frame gave one too. The first frame after the
+    rim comes off the image border (or after a miss) can contain more than the rim and look far too close.
+    """
 
     def __init__(self, config, side="left"):
         super().__init__(config, side)
@@ -34,15 +38,25 @@ class AreaModelPipeline(Stage7Pipeline):
     def constant(self):
         return 1.0 if self.raw else self.primary_constant()
 
+    def clear(self):
+        self.had_distance = False
+
     def measure(self, hsv, mask, contour, cue):
         m = super().measure(hsv, mask, contour, cue)
         if cue != "red" or not m.detected:
+            self.had_distance = False
             return m
         self.counts["frames"] += 1
         if touches_border(contour, mask.shape):
             self.counts["border"] += 1
+            self.had_distance = False
             return replace(m, distance=NAN)
-        return replace(m, distance=self.estimate(m, contour))
+        d = self.estimate(m, contour)
+        before, self.had_distance = self.had_distance, math.isfinite(d)
+        if self.config.get("confirm") and not before:
+            self.counts["unconfirmed"] = self.counts.get("unconfirmed", 0) + 1
+            return replace(m, distance=NAN)
+        return replace(m, distance=d)
 
     def estimate(self, m, contour):
         low, high = self.config.get("area_range", [0, math.inf])
@@ -97,6 +111,7 @@ class KalmanDistancePipeline(AreaModelPipeline, KalmanPipeline):
 
     def clear(self):
         KalmanPipeline.clear(self)
+        AreaModelPipeline.clear(self)
         self.distance_seen = False
 
     def observation(self, m):

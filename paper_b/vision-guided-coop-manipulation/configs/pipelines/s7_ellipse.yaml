@@ -10,6 +10,7 @@ pipeline:
     k_major: 19.3059
     k: 16.3331
     min_fill: 0.4
+    confirm: true
 controller:
   class: coop_vision.baseline_controller.BaselineController
   params:

@@ -84,6 +84,26 @@ def test_a_broken_ring_falls_back_to_the_area_model_with_min_fill():
     assert strict.process(ellipse_img(120, 80), "red", 0).distance == pytest.approx(10.0 / 120, rel=0.03)
 
 
+def test_confirm_reports_a_distance_only_after_a_frame_that_had_one():
+    p = EllipsePipeline({**baseline_params(), "k_major": 10.0, "k": 5.0, "confirm": True})
+    p.reset()
+    img = ellipse_img(120, 80)
+    assert math.isnan(p.process(img, "red", 0).distance)              # first frame: not confirmed
+    assert p.process(img, "red", DT).distance == pytest.approx(10.0 / 120, rel=0.03)
+    p.process(np.zeros((720, 1280, 3), np.uint8), "red", 2 * DT)       # a miss
+    assert math.isnan(p.process(img, "red", 3 * DT).distance)
+    edge = ellipse_img(120, 80, cx=30)                                 # touching the border: no distance
+    assert math.isnan(p.process(edge, "red", 4 * DT).distance)
+    assert math.isnan(p.process(img, "red", 5 * DT).distance)
+    assert p.process(img, "red", 6 * DT).distance == pytest.approx(10.0 / 120, rel=0.03)
+
+
+def test_without_confirm_the_first_frame_has_a_distance():
+    p = EllipsePipeline({**baseline_params(), "k_major": 10.0, "k": 5.0})
+    p.reset()
+    assert p.process(ellipse_img(120, 80), "red", 0).distance == pytest.approx(10.0 / 120, rel=0.03)
+
+
 def test_ellipse_raw_mode_has_no_fallback():
     p = EllipsePipeline({**baseline_params(), "k_major": None, "raw": True})
     assert math.isnan(p.process(image(("rect", 0, 200, 150, 600, 300, 2, 2)), "red", 0).distance)

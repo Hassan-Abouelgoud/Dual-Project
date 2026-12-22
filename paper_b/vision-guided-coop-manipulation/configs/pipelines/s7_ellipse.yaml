@@ -7,8 +7,9 @@ pipeline:
   params:
     blue: [[[90, 80, 80], [130, 255, 255]]]
     red: [[[0, 80, 80], [10, 255, 255]], [[160, 80, 80], [179, 255, 255]]]
-    k_major: null
-    k: null
+    k_major: 19.3059
+    k: 16.3331
+    min_fill: 0.4
 controller:
   class: coop_vision.baseline_controller.BaselineController
   params:

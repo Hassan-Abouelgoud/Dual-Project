@@ -46,7 +46,8 @@ def frames(est_delay=0, seed=0):
     true = 100 + 8 * np.arange(n, dtype=float)
     est = np.concatenate([np.full(est_delay, true[0]), true])[:n] + rng.normal(0, 0.0, n)
     return pd.DataFrame({"sequence_id": "s", "condition": "nominal", "frame": np.arange(n), "cue": "blue",
-                         "visible": 1, "hit": 1, "cx": est, "true_cx": true})
+                         "visible": 1, "detected": 1, "hit": (np.abs(est - true) <= 20).astype(int), "cx": est,
+                         "true_cx": true})
 
 
 @pytest.mark.parametrize("delay", [0, 1, 3])
@@ -65,9 +66,69 @@ def test_jitter_is_the_spread_of_frame_to_frame_error_changes():
 
 def test_missing_detections_do_not_break_the_lag():
     df = frames(2)
-    df.loc[10:20, "hit"] = 0
+    df.loc[10:20, ["hit", "detected"]] = 0
     df.loc[10:20, "cx"] = np.nan
     assert s7_tools.lag_and_jitter(df).iloc[0].lag_frames == 2
+
+
+def test_lag_beyond_the_hit_radius_is_still_measured():
+    # 8 px per frame and 4 frames of delay = 32 px behind: no frame is a hit, the lag must still show
+    df = frames(4)
+    assert (df.hit.iloc[10:] == 0).all()
+    assert s7_tools.lag_and_jitter(df).iloc[0].lag_frames == 4
+
+
+def test_wrong_blobs_far_from_the_truth_are_left_out_of_the_lag():
+    df = frames(1)
+    df.loc[30:40, "cx"] = 1200.0
+    assert s7_tools.lag_and_jitter(df).iloc[0].lag_frames == 1
+
+
+def drive(area, distance=None, detour=False):
+    n = len(area)
+    d = np.linspace(0.30, 0.138, n)
+    return pd.DataFrame({"sequence_id": "s", "condition": "nominal_detour" if detour else "nominal",
+                         "frame": np.arange(n), "cue": "red", "detected": 1, "area": area, "true_distance": d,
+                         "distance": d if distance is None else distance})
+
+
+def test_stop_replay_reports_the_true_distance_of_the_first_trigger():
+    df = drive(np.linspace(3000, 14000, 50))
+    first = df[df.area >= 12700].iloc[0].true_distance
+    r = s7_tools.stop_replay(df, {"area": 12700}).iloc[0]
+    assert r.stop_distance == pytest.approx(first)
+    assert r.verdict == ("in_window" if abs(first - 0.1453) <= 0.005 else "early" if first > 0.1453 else "late")
+
+
+def test_stop_replay_verdicts():
+    area = np.linspace(3000, 14000, 50)
+    spike = area.copy()
+    spike[5] = 20000                                          # one noisy frame far away
+    assert s7_tools.stop_replay(drive(spike), {"area": 12700}).iloc[0].verdict == "early"
+    assert s7_tools.stop_replay(drive(area), {"area": 99999}).iloc[0].verdict == "late"
+    df = drive(area)
+    assert s7_tools.stop_replay(df, {"distance": 0.1453}).iloc[0].verdict == "in_window"
+    assert s7_tools.stop_replay(drive(area, detour=True), {"area": 12700}).empty
+
+
+def test_undetected_frames_never_stop_the_robot():
+    df = drive(np.linspace(3000, 14000, 50))
+    df["detected"] = 0
+    assert s7_tools.stop_replay(df, {"area": 12700}).iloc[0].verdict == "late"
+
+
+def test_set_reaches_lists_and_nested_keys():
+    tree = {"r": [4, 100], "min_area": {"red": 1}}
+    s7_tools._set(tree, "r.0", 9)
+    s7_tools._set(tree, "min_area.red", 50)
+    assert tree == {"r": [9, 100], "min_area": {"red": 50}}
+
+
+def test_tuning_commands_refuse_dev_val(monkeypatch):
+    for cmd in ("calibrate", "stop-area"):
+        monkeypatch.setattr("sys.argv", ["s7_tools", cmd, "--pipeline", "x.yaml", "--split", "dev_val"])
+        with pytest.raises(SystemExit):
+            s7_tools.main()
 
 
 @pytest.mark.parametrize("path", sorted(PIPELINES.glob("s7_*.yaml")), ids=lambda p: p.stem)
@@ -81,7 +142,7 @@ def test_every_stage7_yaml_builds_and_changes_only_the_pipeline_and_the_stop_rul
     assert ctrl["class"] == base_ctrl["class"]
     assert {k: v for k, v in ctrl["params"].items() if k != "stop"} == {k: v for k, v in base_ctrl["params"].items() if k != "stop"}
     expected = {"distance": 0.1453} if path.stem in NEEDS_K or path.stem == "s7_known_size" else \
-        {"area": None} if path.stem == "s7_subpixel" else {"area": 12700}
+        {"area": 8266} if path.stem == "s7_subpixel" else {"area": 12700}
     assert ctrl["params"]["stop"] == expected
     params = {**cfg["pipeline"]["params"], **NEEDS_K.get(path.stem, {})}
     pipe = _make({**cfg["pipeline"], "params": params}, "left")
@@ -92,8 +153,18 @@ def test_every_stage7_yaml_builds_and_changes_only_the_pipeline_and_the_stop_rul
 def test_unfitted_yamls_refuse_to_run():
     for name in NEEDS_K:
         cfg = yaml.safe_load((PIPELINES / f"{name}.yaml").read_text())
+        params = {**cfg["pipeline"]["params"], "k": None, "k_major": None}
         with pytest.raises(ValueError):
-            _make(cfg["pipeline"], "left")
+            _make({**cfg["pipeline"], "params": params}, "left")
+
+
+def test_the_distance_yamls_are_fitted_on_dev_tune():
+    # D65: k and k_major fitted on dev_tune at 0.12 to 0.20 m, results/7_calibrate/
+    for name in NEEDS_K:
+        params = yaml.safe_load((PIPELINES / f"{name}.yaml").read_text())["pipeline"]["params"]
+        assert params["k"] == pytest.approx(16.3331)
+    assert yaml.safe_load((PIPELINES / "s7_ellipse.yaml").read_text())["pipeline"]["params"]["k_major"] == \
+        pytest.approx(19.3059)
 
 
 def test_write_stop_area_changes_only_the_area(tmp_path):
@@ -112,4 +183,7 @@ def test_the_subpixel_yaml_cannot_run_in_the_loop_before_its_stop_area_is_set():
     from coop_vision.interfaces import Measurement
     cfg = yaml.safe_load((PIPELINES / "s7_subpixel.yaml").read_text())["controller"]["params"]
     with pytest.raises(TypeError):
-        BaselineController(cfg).phase2(Measurement(True, 640.0, 360.0, 5000.0), 0.0)
+        BaselineController({**cfg, "stop": {"area": None}}).phase2(Measurement(True, 640.0, 360.0, 5000.0), 0.0)
+    # set by `s7_tools stop-area` (D43's method): stops at 8266 mask pixels, not before
+    assert BaselineController(cfg).phase2(Measurement(True, 640.0, 360.0, 8300.0), 0.0)[1] is True
+    assert BaselineController(cfg).phase2(Measurement(True, 640.0, 360.0, 8000.0), 0.0)[1] is False

@@ -56,6 +56,8 @@ class EllipsePipeline(AreaModelPipeline):
     """d = k_major / major axis of the ellipse fitted to the rim contour (config: k_major).
 
     Under 5 contour points no ellipse can be fitted: the area model with `k` is used instead (not in raw mode).
+    The same fallback is used when the contour fills less than `min_fill` of its fitted ellipse: a ring broken
+    by blur leaves an arc, and the ellipse through an arc is far too large (distance far too small, early stop).
     """
 
     constant_key = "k_major"
@@ -64,6 +66,9 @@ class EllipsePipeline(AreaModelPipeline):
         if len(contour) < 5:
             return None
         (_, _), (a, b), _ = cv2.fitEllipse(contour)
+        fill = self.config.get("min_fill")
+        if fill is not None and cv2.contourArea(contour) < fill * math.pi / 4 * a * b:
+            return None
         return max(a, b) or None
 
     def estimate(self, m, contour):

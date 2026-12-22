@@ -1,0 +1,7 @@
+EllipsePipeline: k_major = 18.5397 from 2974 frames of dev_tune with true distance 0.1 to 0.6 m
+ from_m  to_m  frames  median_error_pct  p95_error_pct
+   0.10  0.15      89              5.03           7.75
+   0.15  0.20     333              3.67           6.03
+   0.20  0.30     672              1.49           3.16
+   0.30  0.50    1289              1.04           2.22
+   0.50  1.00     591              2.10           3.47

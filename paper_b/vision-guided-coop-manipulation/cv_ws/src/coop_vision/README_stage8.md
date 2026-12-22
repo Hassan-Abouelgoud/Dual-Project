@@ -19,4 +19,4 @@ python3 -m coop_vision.s8_tools plot --runs results/8_ref results/8_speed_sched 
 
 `caps` exits with an error if a logged command exceeds `configs/limits.yaml`. `report` prints success rate, grip latency, stop error, Phase 1/2 times and the error metrics, split into symmetric and asymmetric poses; it refuses non-dev trials.
 
-`report` defaults: asymmetric from |Δd| >= 1.0 m, settling band 30 px, stop target 0.14 m (D65). Settling, overshoot, steady-state error and jitter use the formulas of `coop_eval/headroom.py` (Stage 5), so results are comparable with `results/5_headroom.csv`.
+`report` defaults: asymmetric from |Δd| >= 1.0 m, settling band 30 px, stop target 0.14 m (D70). Settling, overshoot, steady-state error and jitter use the formulas of `coop_eval/headroom.py` (Stage 5), so results are comparable with `results/5_headroom.csv`.

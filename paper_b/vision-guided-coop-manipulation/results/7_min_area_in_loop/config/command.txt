@@ -1,0 +1,1 @@
+run_parallel --workers 2 --seeds 0 --pipeline configs/pipelines/s7_min_area.yaml --conditions noise_2 --out results/7_min_area_in_loop

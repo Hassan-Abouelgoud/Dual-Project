@@ -17,4 +17,4 @@ controller:
     forward_speed: 0.05
     kp: 0.003
     search_yaw_rate: 0.5
-    stop: {area: null}
+    stop: {area: 8266}

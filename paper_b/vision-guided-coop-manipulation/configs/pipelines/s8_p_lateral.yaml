@@ -1,18 +1,15 @@
 # Stage 8: 8.1 P-control in Phase 1: lateral speed proportional to the stripe's remaining distance to its exit edge.
-# Estimator: s7_kalman_distance as a PLACEHOLDER until Stage 7 picks one (D57). Controller values are untuned starting values (D58).
+# Estimator: s7_ellipse, the Stage 7 winner (D69, D71). Controller values are untuned starting values (D58).
 name: s8_p_lateral
 pipeline:
-  class: coop_vision.s7_distance.KalmanDistancePipeline
+  class: coop_vision.s7_distance.EllipsePipeline
   params:
     blue: [[[90, 80, 80], [130, 255, 255]]]
     red: [[[0, 80, 80], [10, 255, 255]], [[160, 80, 80], [179, 255, 255]]]
-    k: null
-    area_range: [50, 60000]
-    q: [100000, 10000000, 0.01]
-    r: [4, 10000, 0.0004]
-    vel_var: [10000, 1000000, 0.01]
-    gate: 11.34
-    max_predict: 3
+    k_major: 19.3059
+    k: 16.3331
+    min_fill: 0.4
+    confirm: true
 controller:
   class: coop_vision.s8_control.PLateralController
   params:

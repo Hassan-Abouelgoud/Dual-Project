@@ -1,0 +1,18 @@
+# Stage 6: the baseline with one change: thresholds in Lab instead of HSV. Controller exactly as baseline.yaml.
+name: s6_lab
+pipeline:
+  class: coop_vision.s6.ColourSpace
+  params:
+    space: lab                    # L, a*, b* in OpenCV 8-bit units (128 = grey)
+    blue: [[[0, 115, 0], [255, 145, 117]]]     # tuned (D63)
+    red: [[[0, 143, 120], [255, 255, 200]]]
+controller:
+  class: coop_vision.baseline_controller.BaselineController
+  params:
+    image_centre: 640
+    lateral_speed: 0.07           # m/s (paper)
+    absent_frames: 8              # paper
+    forward_speed: 0.05           # m/s (D20)
+    kp: 0.003                     # rad/(px s) (paper)
+    search_yaw_rate: 0.5          # rad/s (D21)
+    stop: {area: 12700}           # px^2, for stopping at 0.14 m (D43; the paper: 13000)

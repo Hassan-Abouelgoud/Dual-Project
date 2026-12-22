@@ -1,0 +1,26 @@
+# Independent preprocessing experiment; exactly one filter.
+# Parameters are initial settings, not tuned on robot images.
+# HSV settings below are copied unchanged from baseline_hsv.yaml.
+# They are ASSUMED, not verified against the research implementation.
+
+preprocessing:
+  - name: gaussian_blur
+    params:
+      kernel_size: 5
+
+segmentation:
+  blue:                       # blue stripe
+    method: hsv_threshold
+    min_area_px: 50           # ASSUMED: smallest contour area counted as a detection
+    ranges:
+      - lower: [100, 120, 70]   # ASSUMED
+        upper: [130, 255, 255]  # ASSUMED
+
+  red:                        # red rim; red hue wraps around 0/179, so two ranges
+    method: hsv_threshold
+    min_area_px: 50           # ASSUMED
+    ranges:
+      - lower: [0, 120, 70]     # ASSUMED  (low-hue side)
+        upper: [10, 255, 255]   # ASSUMED
+      - lower: [170, 120, 70]   # ASSUMED  (high-hue side)
+        upper: [179, 255, 255]  # ASSUMED

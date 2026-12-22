@@ -1,0 +1,5 @@
+Baseline, noise_3, seed 0, 8 dev poses: STOPPED on 2026-12-22 at 17:59 after 36 minutes, no trial finished (D64).
+The simulation ran at about 1/30 of real time: its clock advanced 0 to 1 s in 20 s of wall time, at 40 and 50 s of
+simulated time. In noise_3 the baseline's vision sees thousands of false specks per frame (offline: 100 % false
+positives, 40 ms median, 57 ms p95 per frame, results/5_baseline_offline), so Phase 1 never sees the 8 clean frames
+it needs to end. The 8 trials would have needed about 8 to 10 more hours. Rerun results/6_tune/run_in_loop.sh to continue.

@@ -1,0 +1,224 @@
+== baseline
+{} (109 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9950               0.0000                 0.2643     3.5139
+    dim_1          0.9803               0.0000                 2.2973     3.8493
+    dim_2          0.0000               0.0000                    NaN     3.7392
+  noise_2          0.9938               0.1944                 0.8980     8.2796
+  noise_3          0.9903               1.0000                 2.2251    58.8422
+      ALL          0.8092               0.2087                 0.8641     4.9601
+== hsv
+{"blue": [[[90, 80, 40], [130, 255, 255]]], "red": [[[0, 80, 40], [10, 255, 255]], [[160, 80, 40], [179, 255, 255]]]} (55 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9953               0.0000                 0.2618     3.9948
+    dim_1          0.9954               0.0000                 0.3481     3.6724
+    dim_2          0.9954               0.0000                 0.3700     3.8118
+      ALL          0.9953               0.0000                 0.3267     3.8480
+{"blue": [[[90, 100, 20], [130, 255, 255]]], "red": [[[0, 100, 20], [10, 255, 255]], [[160, 100, 20], [179, 255, 255]]]} (52 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9953               0.0000                 0.3267     3.7272
+    dim_1          0.9954               0.0000                 0.3658     3.6004
+    dim_2          0.9954               0.0000                 0.3708     3.7780
+      ALL          0.9953               0.0000                 0.3519     3.7039
+{"blue": [[[95, 120, 15], [125, 255, 255]]], "red": [[[0, 120, 15], [12, 255, 255]], [[160, 120, 15], [179, 255, 255]]]} (54 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9953               0.0000                 0.3441     3.9656
+    dim_1          0.9950               0.0000                 0.3702     3.8196
+    dim_2          0.9950               0.0000                 0.3699     3.5795
+      ALL          0.9951               0.0000                 0.3593     3.8028
+== gamma
+{"pre.target": 100} (58 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9950               0.0000                 0.2643     7.6071
+    dim_1          0.9803               0.0000                 2.2973     7.4525
+    dim_2          0.0000               0.0000                    NaN     7.2362
+      ALL          0.7036               0.0000                 0.4631     7.4370
+{"pre.target": 140} (59 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9950               0.0000                 0.2643     7.5753
+    dim_1          0.9803               0.0000                 2.2973     7.7475
+    dim_2          0.9954               0.0000                 0.3556     7.2573
+      ALL          0.9909               0.0000                 0.4075     7.5113
+== clahe
+{"pre.channel": "v"} (69 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9776               0.0000                 2.5020    15.0212
+    dim_1          0.9757               0.0000                 2.4190    14.8459
+    dim_2          0.6218               0.0000                 9.6122    14.5830
+      ALL          0.8744               0.0000                 4.0906    14.8230
+{"pre.channel": "l"} (80 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9831               0.0000                 2.4597    25.3193
+    dim_1          0.9807               0.0000                 2.3886    25.3408
+    dim_2          0.2520               0.0000                15.0787    23.5262
+      ALL          0.7714               0.0000                 3.2140    25.0029
+== grayworld
+{} (62 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9950               0.0000                 0.2623     9.0338
+    dim_1          0.9803               0.0000                 2.2973     8.7942
+    dim_2          0.0000               0.0000                    NaN     8.2655
+      ALL          0.7036               0.0000                 0.4599     8.6928
+== lab
+{"blue": [[[0, 115, 0], [255, 145, 112]]], "red": [[[0, 150, 120], [255, 255, 200]]]} (61 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9950               0.0000                 0.2902     8.3317
+    dim_1          0.9958               0.0000                 0.3359     8.4020
+    dim_2          0.9946               0.0000                 0.6688     8.3603
+      ALL          0.9951               0.0000                 0.4019     8.3575
+{"blue": [[[0, 115, 0], [255, 145, 117]]], "red": [[[0, 143, 120], [255, 255, 200]]]} (63 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9953               0.0000                 0.2752     8.3352
+    dim_1          0.9958               0.0000                 0.3303     8.4596
+    dim_2          0.9954               0.0000                 0.3599     8.4210
+      ALL          0.9954               0.0000                 0.3235     8.3953
+{"blue": [[[0, 115, 0], [255, 145, 121]]], "red": [[[0, 137, 118], [255, 255, 200]]]} (64 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9953               0.0000                 0.3064     8.4780
+    dim_1          0.9958               0.0000                 0.3093     8.9166
+    dim_2          0.9958               0.0000                 0.4491     8.4095
+      ALL          0.9955               0.0000                 0.3638     8.5192
+== ycrcb
+{"blue": [[[0, 0, 145], [255, 125, 255]]], "red": [[[0, 155, 0], [255, 255, 125]]]} (55 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9947               0.0000                 0.2953     2.5398
+    dim_1          0.9950               0.0000                 0.3250     2.6226
+    dim_2          0.7673               0.0000                 8.1112     2.5825
+      ALL          0.9292               0.0000                 0.6899     2.5747
+{"blue": [[[0, 0, 138], [255, 128, 255]]], "red": [[[0, 145, 0], [255, 255, 128]]]} (69 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9953               0.0000                 0.2825     3.1349
+    dim_1          0.9958               0.0000                 0.3000     3.0338
+    dim_2          0.9954               0.0000                 0.3370     3.1131
+      ALL          0.9954               0.0000                 0.3037     3.0961
+{"blue": [[[0, 0, 133], [255, 130, 255]]], "red": [[[0, 138, 0], [255, 255, 130]]]} (67 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9955               0.0000                 0.3189     3.1480
+    dim_1          0.9958               0.0000                 0.2778     3.1571
+    dim_2          0.9958               0.0000                 0.3520     3.1578
+      ALL          0.9957               0.0000                 0.3185     3.1544
+== otsu
+{"gate": {"blue": [[[85, 60, 20], [135, 255, 255]]], "red": [[[0, 60, 20], [15, 255, 255]], [[155, 60, 20], [179, 255, 255]]]}} (80 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9676               0.0000                 3.1169    19.0836
+    dim_1          0.9714               0.0000                 2.3828    15.0554
+    dim_2          0.9799               0.0000                 0.8649    17.6719
+      ALL          0.9723               0.0000                 2.3098    17.8165
+{"gate": {"blue": [[[85, 100, 15], [135, 255, 255]]], "red": [[[0, 100, 15], [15, 255, 255]], [[155, 100, 15], [179, 255, 255]]]}} (87 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9676               0.0000                 3.1048    19.4991
+    dim_1          0.9714               0.0000                 2.3979    19.3898
+    dim_2          0.9795               0.0000                 1.9307    18.9794
+      ALL          0.9722               0.0000                 2.6170    19.3571
+== kmeans
+{} (83 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.8162               0.0000                 1.3125    14.9346
+    dim_1          0.7147               0.0000                 1.3825    14.3239
+    dim_2          0.5508               0.0000                 1.3639    12.4256
+      ALL          0.7103               0.0000                 1.3615    13.8428
+== backproj
+{"threshold": 64} (68 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9953               0.0000                 0.3181     5.0399
+    dim_1          0.9954               0.0000                 0.4494     4.9977
+    dim_2          0.9954               0.0000                 0.4306     4.9474
+      ALL          0.9953               0.0000                 0.4021     5.0032
+{"threshold": 128} (62 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9792               0.0000                 0.7631     5.0848
+    dim_1          0.9811               0.0000                 1.4060     5.0842
+    dim_2          0.9931               0.0000                 1.0143     4.2332
+      ALL          0.9837               0.0000                 0.9657     4.9480
+{"threshold": 192} (52 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.0000               0.0000                    NaN     4.0706
+    dim_1          0.0000               0.0000                    NaN     4.1324
+    dim_2          0.0000               0.0000                    NaN     4.0599
+      ALL          0.0000               0.0000                    NaN     4.0856
+== gaussian
+{"pre.ksize": 3} (57 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9945               0.0000                 0.3405     5.9621
+  noise_2          0.9938               0.0000                 0.5428     5.6232
+  noise_3          0.9931               0.5278                 0.9438     5.3791
+      ALL          0.9939               0.1407                 0.4595     5.7191
+{"pre.ksize": 5} (55 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9945               0.0000                 0.4452     6.1858
+  noise_2          0.9942               0.0000                 0.6210     5.8134
+  noise_3          0.9927               0.0833                 0.9758     5.7361
+      ALL          0.9939               0.0222                 0.5711     5.9468
+== median
+{"pre.ksize": 3} (55 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9947               0.0000                 0.3194     4.7651
+  noise_2          0.9934               0.0000                 0.7172     4.6831
+  noise_3          0.9931               0.9722                 1.1562     5.3956
+      ALL          0.9939               0.2593                 0.5490     5.0014
+{"pre.ksize": 5} (62 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9945               0.0000                 0.5606    11.8608
+  noise_2          0.9942               0.0000                 0.8918    10.8119
+  noise_3          0.9923               0.0000                 1.1949    10.7863
+      ALL          0.9938               0.0000                 0.8201    11.2272
+== bilateral
+{} (84 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9950               0.0000                 0.2659    15.0028
+  noise_2          0.9942               0.0000                 0.6679    15.7909
+  noise_3          0.9915               1.0000                 1.7665    48.6475
+      ALL          0.9938               0.2667                 0.5542    16.9826
+== morph
+{"open": 3, "close": 0} (85 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9924               0.0000                 0.6965     4.5589
+  noise_2          0.9749               0.0000                 4.2581    10.5128
+  noise_3          0.8973               0.4167                 7.1605    60.2210
+      ALL          0.9599               0.1111                 4.2991     9.0904
+{"open": 3, "close": 3} (83 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9924               0.0000                 0.6874     4.9312
+  noise_2          0.9757               0.0000                 4.0863     9.1183
+  noise_3          0.9336               0.4167                 6.4618    63.7021
+      ALL          0.9706               0.1111                 4.1033     8.2099
+{"open": 5, "close": 5} (81 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.7964               0.0000                 1.3988     5.7957
+  noise_2          0.7367               0.0000                 6.3118    10.0284
+  noise_3          0.4502               0.0000                11.2128    57.4736
+      ALL          0.6793               0.0000                 4.9736     9.5527
+== contour
+{"min_area": 10} (115 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9950               0.0000                 0.2643     3.9786
+  noise_2          0.9911               0.0000                 0.8922    13.1654
+  noise_3          0.9575               0.0000                 2.1082   133.1945
+      ALL          0.9831               0.0000                 0.6727    11.2450
+{"min_area": 20} (122 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9937               0.0000                 0.2638     4.7208
+  noise_2          0.9764               0.0000                 0.8952    17.2836
+  noise_3          0.9112               0.0000                 2.0813   129.1081
+      ALL          0.9649               0.0000                 0.6390    14.8850
+{"min_area": 40} (125 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9934               0.0000                 0.2640     4.8840
+  noise_2          0.9575               0.0000                 0.9157    15.5351
+  noise_3          0.8614               0.0000                 2.1380   138.7595
+      ALL          0.9450               0.0000                 0.6162    14.0442
+== downscale
+{} (51 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9881               0.0000                 0.5004     2.2680
+  noise_2          0.9842               0.0000                 1.0872     2.2711
+  noise_3          0.9726               0.0278                 1.6853     2.6553
+      ALL          0.9825               0.0074                 0.7902     2.3811
+== roi
+{} (166 s)
+condition  detection_rate  false_positive_rate  centroid_error_median  ms_median
+  nominal          0.9952               0.0000                 0.2682     0.8381
+  noise_2          0.9872               0.3738                 0.8838     1.4569
+  noise_3          0.9664               1.0000                 2.2868     4.7772
+      ALL          0.9846               0.3722                 0.7002     1.4411
+DONE

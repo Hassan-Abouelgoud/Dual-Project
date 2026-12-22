@@ -5,7 +5,7 @@
 > Instructor: Dr. Ahmed Gomaa  
 > Teaching assistants: Eng. Rowida Elsayed, Eng. Menna Abdelawi, Eng. Sara Basheer
 
-**Status:** 🟡 In progress. Both papers are selected.
+**Status:** 🟡 In progress. Paper A is trained, tested and running in ROS 2. Paper B is in progress.
 
 ---
 
@@ -76,24 +76,34 @@ YOLO detectors predict many overlapping boxes per object, and NMS removes the du
 *COCO results reported in the paper. Latency was measured on a T4 GPU with TensorRT FP16.*
 
 ### Implementation
-- **Existing code used:** [THU-MIG/yolov10](https://github.com/THU-MIG/yolov10) and pretrained weights (to be confirmed).
-- **Planned:** a ROS 2 node that subscribes to a simulated camera in Gazebo, runs YOLOv10 (start with the N or S variant) and publishes the detections and an annotated image.
-- **Implemented by us:** _To be completed_
-- **Challenges and solutions:** _To be completed_
+- **Implemented by us:** YOLOv10-N trained from scratch on Kaggle (no pretrained weights), exported to ONNX, and run in a ROS 2 node. The node reads the camera of a simulated TurtleBot3 in Gazebo and publishes the detections and an annotated image.
+- **Existing libraries used:** PyTorch, ONNX Runtime, `cv_bridge` and `vision_msgs`. A second ROS 2 package runs `.pt` weights through `ultralytics`.
+- **Challenges and solutions:**
+  - Kaggle sessions are limited in time, so training was resumed from checkpoints over 8 sessions (25.6 hours).
+  - Gazebo's plain objects are not COCO objects, so we added a real photo of a bus and people to the scene.
+  - Our laptops have no GPU, so the node runs on the CPU at about 4 FPS.
 
 ### Dataset
-The paper trains and evaluates on COCO. For our demo we will test on images from the Gazebo simulation. Dataset details and any fine-tuning data: _To be completed_.
+- **Training and testing:** 30,000 images from COCO 2017, split into 27,000 for training, 1,500 for validation and 1,500 for testing.
+- **Extra tests, without further training:** TiROD (small mobile robot) and UA-DETRAC (traffic cameras).
 
 ### Experiments and Results
-**Success criteria:** _To be completed_
 
-| Experiment | Metric | Result |
-|------------|--------|--------|
-| Baseline | AP, latency | – |
-| Our implementation | AP, latency | – |
-| Parameter study (model size N / S / M) | AP, latency | – |
+| Experiment | mAP@50 | mAP@50:95 | Speed |
+|------------|--------|-----------|-------|
+| Paper, YOLOv10-N on COCO val2017 | – | 38.5% | 1.84 ms (T4, TensorRT) |
+| Ours, YOLOv10-N on our COCO test split | 36.7% | 24.7% | 10.1 ms end to end (T4, PyTorch) |
+| Ours, TiROD quick test (100 images) | 26.6% | 18.2% | 11.0 ms (T4, ONNX Runtime) |
+| Ours, UA-DETRAC quick test (100 images) | 77.7% | 60.1% | 17.1 ms (T4, ONNX Runtime) |
+| Ours, ROS 2 node with Gazebo running | – | – | about 4 FPS (laptop CPU) |
 
-_Sample outputs will be added here._
+Our model used about a quarter of the paper's training images and a fifth of its epochs, and was tested on different images, so the comparison with the paper is not exact. The quick tests are not final results.
+
+- **Videos:** [ROS 2 test](paper_a/results/Video/yolov10n_ros2_turtlebot3_test.mp4), [robot driving](paper_a/results/Video/yolov10n_ros2_turtlebot3_driving_boxes.mp4)
+- **Test report:** [output_report.pdf](paper_a/model/testing-1/output_report.pdf)
+- **Full results and run steps:** [Paper A README](paper_a/README.md)
+
+![Training curves](paper_a/model/testing-1/training_results/training_curves.png)
 
 ## Paper B: Vision-Guided Cooperative Manipulation
 
@@ -154,7 +164,7 @@ A comparison between the two papers is in [`comparison/`](comparison/README.md).
 
 ## Getting Started
 
-> The structure and commands below are the planned layout. Will be updated once the code is done.
+> Paper A runs as described in its [README](paper_a/README.md#how-to-run). The Paper B and shared evaluation commands below are planned and not implemented yet.
 
 ### Repository Structure
 
@@ -168,9 +178,10 @@ Dual-Project/
 │   └── README.md         # Dataset files stay local
 ├── paper_a/
 │   ├── README.md
-│   ├── model.py
-│   ├── train.py
-│   └── results/
+│   ├── proposal.md
+│   ├── model/            # Evaluation notebook, test report, training results
+│   ├── results/Video/    # ROS 2 demo videos
+│   └── ros2/             # ONNX model, ROS 2 nodes, simulation files
 ├── paper_b/
 │   ├── README.md
 │   ├── model.py
@@ -182,7 +193,7 @@ Dual-Project/
 ├── comparison/
 │   └── README.md
 ├── reviews/
-│   └── member1.md ... member6.md
+│   └── [Name].md
 └── docs/
     ├── README.md
     └── proposal.md
@@ -210,12 +221,11 @@ pip install -r requirements.txt
 ### Usage
 
 ```bash
-# Train
-python paper_a/train.py --data data/
-python paper_b/train.py --data data/
+# Paper A: run the detector in ROS 2 (setup steps are in paper_a/README.md)
+~/yolo_onnx_env/bin/python paper_a/ros2/yolov10n_onnx/yolov10_ros2_node.py --ros-args -p publish_image:=true -p use_sim_time:=true
 
-# Evaluate
-python common/evaluate.py --method a --weights path/to/weights
+# Paper B (planned)
+python paper_b/train.py --data data/
 python common/evaluate.py --method b --weights path/to/weights
 ```
 
@@ -225,14 +235,21 @@ _To be completed after the experiments._
 
 ## Deliverables
 
-- [ ] 1-page proposal (10%)
-- [ ] GitHub repository with code and documentation (50%)
-- [ ] PDF project report in the repository (part of the 50%)
-- [ ] Individual paper reviews
-- [ ] Poster (poster and slides together: 40%)
-- [ ] Presentation slides
-- [ ] 2-minute summary video
-- [ ] Live demo (encouraged)
+Completed:
+
+- [x] Proposals: [Paper A](paper_a/proposal.md), [Paper B](paper_b/proposal_paper_b.md) (10%)
+- [x] Paper A code, trained model and documentation
+- [x] Paper A results and test report
+- [x] Paper A ROS 2 demo, with videos
+
+Remaining:
+
+- Paper B code, results and documentation
+- PDF project report in the repository
+- Individual paper reviews
+- Poster and presentation slides (40%)
+- 2-minute summary video
+- Live demo (encouraged)
 
 ## References
 

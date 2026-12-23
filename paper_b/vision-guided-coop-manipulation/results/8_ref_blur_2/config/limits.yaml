@@ -1,0 +1,4 @@
+# Maximum speeds for every pipeline (rule R4). The task clips every command. Frozen at env-v1.0.
+lateral: 0.07    # m/s, paper Phase 1
+forward: 0.05    # m/s, from the paper's Figures 5 and 6 (D20)
+yaw: 1.0         # rad/s, from the slope in the paper's Figure 2 (D20)

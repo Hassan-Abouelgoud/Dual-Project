@@ -80,6 +80,11 @@ class EllipsePipeline(AreaModelPipeline):
         if len(contour) < 5:
             return None
         (_, _), (a, b), _ = cv2.fitEllipse(contour)
+        # A blob of a few pixels can give a degenerate fit (an axis of 0, or a huge one), which would give a
+        # distance near 0 m and stop the robot far from the pipe (D76). Such a fit is not used (D82).
+        _, _, w, h = cv2.boundingRect(contour)
+        if not (math.isfinite(a) and math.isfinite(b)) or min(a, b) < 1 or max(a, b) > 2 * math.hypot(w, h):
+            return None
         fill = self.config.get("min_fill")
         if fill is not None and cv2.contourArea(contour) < fill * math.pi / 4 * a * b:
             return None

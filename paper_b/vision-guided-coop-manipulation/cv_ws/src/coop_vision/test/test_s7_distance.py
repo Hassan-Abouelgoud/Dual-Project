@@ -163,3 +163,16 @@ def test_kalman_distance_never_reports_zero_distance_from_an_unobserved_channel(
     p = KalmanDistancePipeline(kd_cfg())
     outs = [p.process(square(100, x=1200), "red", i * DT) for i in range(5)]
     assert all(math.isnan(o.distance) for o in outs)
+
+
+def test_a_degenerate_ellipse_fit_falls_back_to_the_area_model(monkeypatch):
+    """D76, D82: a blob of a few pixels gave a fit with an axis of ~0 or a huge one (distance 0.0 m, early stop)."""
+    p = EllipsePipeline({**baseline_params(), "k_major": 19.3, "k": 16.3, "min_fill": 0.4})
+    flat = np.array([[4, 6], [4, 8], [6, 6], [7, 6], [6, 6], [5, 7]], np.int32).reshape(-1, 1, 2)
+    assert min(cv2.fitEllipse(flat)[1]) < 1e-6          # really degenerate in this OpenCV
+    assert p.major_axis(flat) is None
+    import coop_vision.s7_distance as s7d
+    monkeypatch.setattr(s7d.cv2, "fitEllipse", lambda c: ((5.0, 5.0), (3.0, 1e9), 0.0))
+    assert p.major_axis(flat) is None
+    m = p.process(ellipse_img(120, 80), "red", 0)
+    assert m.distance == pytest.approx(16.3 / math.sqrt(m.area)) and p.counts["fallback"] == 1

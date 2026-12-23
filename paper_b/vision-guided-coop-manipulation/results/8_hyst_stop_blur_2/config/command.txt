@@ -1,0 +1,1 @@
+run_parallel --workers 2 --seeds 0 --poses D2 D3 D7 D8 --pipeline configs/pipelines/s8_hyst_stop.yaml --conditions blur_2 --out results/8_hyst_stop_blur_2

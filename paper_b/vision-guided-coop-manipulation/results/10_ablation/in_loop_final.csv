@@ -1,0 +1,25 @@
+version,condition,trials,success,time_s_mean,grip_latency_s_mean,stops,stops_in_window,stop_m_min,stop_m_max,failures
+baseline,blur_2,8,4,58.5942,4.5028,10,4,0.1325,0.1397,D5:r2:phase2_timeout; D6:r1:phase2_timeout; D7:r2:phase2_timeout; D8:r1:phase2_timeout
+improved,blur_2,8,4,75.4058,9.75,10,6,0.1322,0.1393,D5:r1:phase2_timeout; D6:r2:phase2_timeout; D7:r2:phase2_timeout; D8:r1:phase2_timeout
+improved_ellipse,blur_2,8,4,76.9725,11.6335,10,10,0.1393,0.1439,D5:r2:phase2_timeout; D6:r1:phase2_timeout; D7:r2:phase2_timeout; D8:r1:phase2_timeout
+baseline,dim_1,8,6,84.4527,15.6907,16,2,0.109,0.1379,D1:r1:missed_grasp; D2:r1:missed_grasp
+improved,dim_1,8,8,75.4064,13.4513,16,16,0.1359,0.1412,
+no_pre,dim_1,8,8,74.9516,13.0275,16,16,0.1359,0.1414,
+no_seg,dim_1,8,6,86.0048,17.2017,16,2,0.11,0.136,D1:r1:missed_grasp; D2:r1:missed_grasp
+improved_ellipse,dim_1,8,7,73.5647,9.0689,15,12,0.1393,0.1458,D7:r1:missed_grasp
+baseline,dim_2,8,0,,,0,0,,,D1:r1:phase1_timeout; D2:r1:phase1_timeout; D3:r1:phase1_timeout; D4:r1:phase1_timeout; D5:r1:phase1_timeout; D6:r1:phase1_timeout; D7:r1:phase1_timeout; D8:r1:phase1_timeout
+improved,dim_2,8,8,80.2801,17.4429,16,16,0.1358,0.1419,
+no_pre,dim_2,8,8,74.9802,13.0679,16,16,0.1359,0.1412,
+improved_ellipse,dim_2,8,8,80.2265,17.5832,16,13,0.1389,0.1458,
+baseline,noise_2,8,8,79.1506,11.8832,16,16,0.1371,0.1419,
+improved,noise_2,8,8,75.0672,13.151,16,16,0.1359,0.1422,
+no_pre,noise_2,8,8,74.9505,12.9679,16,15,0.1345,0.1413,
+no_seg,noise_2,8,8,75.074,13.1426,16,13,0.1326,0.1408,
+improved_ellipse,noise_2,8,7,73.0629,8.6213,15,12,0.1398,0.1458,D7:r1:missed_grasp
+improved,noise_3,8,8,75.7148,13.6929,16,16,0.1358,0.1419,
+no_seg,noise_3,8,8,75.0654,12.9358,16,11,0.1326,0.14,
+improved_ellipse,noise_3,8,8,75.6659,13.751,16,15,0.1395,0.1457,
+baseline,nominal,8,8,74.9744,13.043,16,16,0.1358,0.1412,
+improved,nominal,8,8,74.9756,13.0609,16,16,0.1358,0.1415,
+oracle,nominal,8,8,74.9341,13.0012,16,16,0.1379,0.1417,
+improved_ellipse,nominal,8,8,74.8241,12.9941,16,14,0.1398,0.1458,

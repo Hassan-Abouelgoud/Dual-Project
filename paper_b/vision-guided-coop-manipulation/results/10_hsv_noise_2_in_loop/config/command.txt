@@ -1,0 +1,1 @@
+run_parallel --workers 2 --seeds 0 --pipeline configs/pipelines/s6_hsv.yaml --conditions noise_2 --out results/10_hsv_noise_2_in_loop

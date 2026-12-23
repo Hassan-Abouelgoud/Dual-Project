@@ -1,4 +1,5 @@
 # Stage 8: 8.1 speed scheduling: forward speed from the distance estimate, never above forward_speed.
+# Stop distance 0.1424 m instead of 0.1453 m: the slower final approach rolls less after the stop signal (D72).
 # Estimator: s7_ellipse, the Stage 7 winner (D69, D71). Controller values are untuned starting values (D58).
 name: s8_speed_sched
 pipeline:
@@ -19,7 +20,7 @@ controller:
     forward_speed: 0.05
     kp: 0.003
     search_yaw_rate: 0.5
-    stop: {distance: 0.1453}
+    stop: {distance: 0.1424}
     speed_far: 0.05
     speed_near: 0.02
     d_far: 0.6

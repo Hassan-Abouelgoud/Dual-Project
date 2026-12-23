@@ -141,4 +141,7 @@ def test_yaml_differs_from_the_reference_only_in_the_controller(name):
     cfg = yaml.safe_load((PIPELINES / f"s8_{name}.yaml").read_text())
     assert cfg["pipeline"] == ref["pipeline"]
     base = ref["controller"]["params"]
-    assert all(cfg["controller"]["params"][k] == v for k, v in base.items())
+    expected = dict(base)
+    if name == "speed_sched":
+        expected["stop"] = {"distance": 0.1424}
+    assert all(cfg["controller"]["params"][k] == v for k, v in expected.items())

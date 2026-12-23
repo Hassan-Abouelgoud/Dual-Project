@@ -23,8 +23,8 @@ Stage 7 is merged into `main` (PRs #11 and #13) with its results (`docs/stage7_r
 | 3 | ~~`k`, `k_major`~~ | Done by Member 1 (D66): `k_major` 19.3059, `k` 16.3331, already in the YAMLs. | - |
 | 4 | ~~`technique_log.csv` rows for Stage 7~~ | Done by Member 1 (11 rows). Stage 8 rows (stage = 8, one per variant) are still to add after the runs | Nouran |
 | 5 | Tuned Stage 8 values (all of D58 is a starting guess) | Tune on dev poses, nominal light (plan 8.2) | Nouran, in the simulator |
-| 6 | In-loop runs of every variant against `s8_ref` | Phase times, grip latency, stop error, settling, success (plan 8.3). Short protocol D62: seed 0, 8 dev poses, baseline vision, target conditions (blur first) | Nouran, simulator on her WSL |
-| 7 | The check under the degraded conditions of Stage 5 | A variant that is fast in nominal light but fails in dim light or blur is not an improvement (plan 8.2) | Nouran |
+| 6 | ~~In-loop runs of every variant against `s8_ref`~~ Done in nominal light (D73, D74). | Phase times, grip latency, stop error, settling, success (plan 8.3). Short protocol D62: seed 0, 8 dev poses, baseline vision, target conditions (blur first) | Nouran, simulator on her WSL |
+| 7 | **Partly done.** `blur_3` on 3 pipelines and 4 poses (D75). Still open: `blur_2` / `blur_1`, `dim_*`, `noise_*`, and the other three variants | A variant that is fast in nominal light but fails in dim light or blur is not an improvement (plan 8.2) | Nouran |
 | 8 | The winner, or a combination of two non-interfering variants, with evidence | Plan 8.4, `docs/decisions.md` | Nouran, then review by Member 1 |
 | 9 | Figure-2-style plots and `results/8_*` | Plan outputs | Nouran, via `s8_tools plot` |
 
@@ -83,3 +83,23 @@ Main has no newer Stage 7, Stage 8 or data commits than the ones merged on 2026-
 3. **`s8_hyst_stop` against the plan's wording.** The plan's variant is "distance stop instead of an area threshold", but `s8_ref` already stops on distance (Stage 7's estimator). The variant therefore tests only the hysteresis and confirmation on top of it. The estimator's stop bias by pose (3.5 to 4 mm early on D1, D2, D7; late on D3, D4) is a separate change and would need its own YAML (R1).
 4. **Degraded-condition check (plan 8.2) has limits in the loop.** Baseline segmentation is blind in `dim_2` (0/8, D62) and the baseline is about 1/30 of real time in `noise_3` (D64), so those two cannot give a controller comparison in the loop. Practical set: `nominal`, `dim_1`, `noise_2`, `blur_3` (blur is the target, `blur_3` first). The team should confirm this set (it is a choice, so it needs a decision line when it is made).
 5. **Short protocol vs plan 8.3.** D62 (seed 0, 8 dev poses) gives 2 asymmetric poses (D7, D8) and 6 symmetric ones. The symmetric/asymmetric split rests on very few trials; report counts next to every mean.
+
+## 8. Results so far (2026-12-23, Nouran's laptop, dev split, seed 0 unless stated)
+
+Raw runs are in `results/8_*` on her laptop (decisions D73 to D76 hold the numbers). What was found:
+
+- **Nominal light, 8 dev poses (D73):** `s8_ref`, `p_lateral`, `gain_sched`, `hyst_stop` 8/8; `combined` and `speed_sched` 7/8 (D1 r2). No variant beats the reference. `p_lateral` is about 25 % slower; `speed_sched` is 6 to 7 s slower per trial; `gain_sched` and `hyst_stop` match the reference (`hyst_stop` stops about 3 mm closer, 1 mm from the lower edge of the grasp window on D8 r1 and D3).
+- **D1 r2 is marginal for every pipeline (D74):** the reference also missed it (seed 2). Do not read D1 as a variant effect. Stop distance alone does not predict the grip overlap on this pose.
+- **`blur_3` (D75):** 4 poses, 3 pipelines. D7 r2 times out in all of them (target hardly detected), so blur 41 cannot separate controllers. No winner.
+- **Estimator finding for Member 1 (D76):** `s7_ellipse` returned 0.0 m for a tiny blob and fired a stop at 0.646 m. Not changed here.
+
+### Still to do (needs the simulator)
+
+1. `blur_2` (21 px) then `blur_1` for `s8_ref`, `s8_hyst_stop`, `s8_gain_sched` on D2 D3 D7 D8, then the other degraded conditions of the plan; the full 8-pose set where time allows (D62).
+2. Tune the D58 values on dev poses (still untuned), only for a variant that shows a gain.
+3. Pick a winner or a non-interfering pair with evidence (plan 8.4); add rows with stage = 8 to `results/technique_log.csv`; `results/8_*` figures via `s8_tools plot`.
+4. Commit the `results/8_*` folders from Nouran's laptop (not in this branch yet).
+5. Decide with Member 1 whether `s7_ellipse` should return no measurement for tiny blobs (D76); that would change Stage 7.
+6. Confirm D59 and D70 (marked "to confirm").
+
+PR #12 stays a draft until there is a winner.

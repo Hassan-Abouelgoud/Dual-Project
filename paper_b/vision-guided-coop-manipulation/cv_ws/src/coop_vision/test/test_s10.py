@@ -37,9 +37,9 @@ def test_pre_applies_the_stage6_filter_first():
     assert e.area == b.area and e.distance == pytest.approx(19.3 / 120, rel=0.05)
 
 
-@pytest.mark.parametrize("name", ["improved", "s10_no_pre", "s10_no_seg", "s10_no_est"])
+@pytest.mark.parametrize("name", ["s10_improved_ellipse", "s10_no_pre", "s10_no_seg", "s10_no_est"])
 def test_stage10_yamls_load_and_differ_from_improved_in_one_part(name):
-    improved = yaml.safe_load((PIPELINES / "improved.yaml").read_text())
+    improved = yaml.safe_load((PIPELINES / "s10_improved_ellipse.yaml").read_text())
     cfg = yaml.safe_load((PIPELINES / f"{name}.yaml").read_text())
     load_pipeline(PIPELINES / f"{name}.yaml")
     p, q = improved["pipeline"]["params"], cfg["pipeline"]["params"]
@@ -52,3 +52,10 @@ def test_stage10_yamls_load_and_differ_from_improved_in_one_part(name):
         assert cfg["pipeline"]["class"].endswith("CombinedArea") and "distance" not in cfg["controller"]["params"]["stop"]
     if name != "s10_no_est":
         assert cfg["controller"] == improved["controller"]
+
+
+def test_improved_is_the_ellipse_version_without_the_estimator():
+    final = yaml.safe_load((PIPELINES / "improved.yaml").read_text())
+    no_est = yaml.safe_load((PIPELINES / "s10_no_est.yaml").read_text())
+    assert final["pipeline"] == no_est["pipeline"] and final["controller"] == no_est["controller"]
+    load_pipeline(PIPELINES / "improved.yaml")

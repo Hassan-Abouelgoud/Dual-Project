@@ -52,9 +52,8 @@ class PLateralController(Stage8Controller):
         cmd, finished = super().phase1(m, stamp)
         if finished or not self.slide:
             return cmd, finished
-        if m.detected:
-            self.last_speed = self.lateral_speed(m)
-        cmd.linear.y = self.slide * self.last_speed
+        speed = self.lateral_speed(m) if m.detected else self.config["min_speed"]
+        cmd.linear.y = self.slide * speed
         return cmd, False
 
 

@@ -100,6 +100,6 @@ Raw runs are in `results/8_*` on her laptop (decisions D73 to D76 hold the numbe
 3. Pick a winner or a non-interfering pair with evidence (plan 8.4); add rows with stage = 8 to `results/technique_log.csv`; `results/8_*` figures via `s8_tools plot`.
 4. Commit the `results/8_*` folders from Nouran's laptop (not in this branch yet).
 5. Decide with Member 1 whether `s7_ellipse` should return no measurement for tiny blobs (D76); that would change Stage 7.
-6. ~~Confirm D59 and D70~~ Done (D80).
+6. Confirm the Stage 5 formulas and the 0.14 m stop target of D70 (D81). Rerun `s8_p_lateral` nominal if its results are to be cited: they used the old D59 rule.
 
 PR #12 stays a draft until there is a winner.

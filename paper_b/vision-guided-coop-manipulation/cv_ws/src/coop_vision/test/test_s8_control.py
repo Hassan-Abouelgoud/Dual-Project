@@ -58,13 +58,13 @@ def test_p_lateral_slows_near_the_exit_edge_and_never_exceeds_the_cap():
     assert all(c.phase1(seen(x), 0)[0].linear.y <= 0.07 for x in range(0, 1281, 20))
 
 
-def test_p_lateral_mirrors_for_the_other_direction_and_holds_speed_while_absent():
+def test_p_lateral_mirrors_for_the_other_direction_and_moves_at_the_minimum_speed_while_absent():
     c = make(PLateralController, image_width=1280, kp_lateral=0.0002, min_speed=0.015)
     assert c.phase1(seen(1200), 0)[0].linear.y == -0.07 and c.slide == -1.0
     cmd, _ = c.phase1(seen(100), 0)
     assert cmd.linear.y == pytest.approx(-0.02)
     held = [c.phase1(NONE, 0) for _ in range(8)]
-    assert all(t.linear.y == pytest.approx(-0.02) for t, _ in held[:7]) and held[-1][1]
+    assert all(t.linear.y == pytest.approx(-0.015) for t, _ in held[:7]) and held[-1][1]
 
 
 def test_p_lateral_does_not_move_before_the_first_detection():

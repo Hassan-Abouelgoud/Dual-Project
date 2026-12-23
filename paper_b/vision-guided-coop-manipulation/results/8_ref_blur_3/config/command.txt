@@ -1,0 +1,1 @@
+run_parallel --workers 2 --seeds 0 --poses D1 D2 D3 D7 --pipeline configs/pipelines/s8_ref.yaml --conditions blur_3 --out results/8_ref_blur_3

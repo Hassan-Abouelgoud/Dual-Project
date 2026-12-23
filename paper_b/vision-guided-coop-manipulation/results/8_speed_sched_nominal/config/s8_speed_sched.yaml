@@ -1,0 +1,26 @@
+# Stage 8: 8.1 speed scheduling: forward speed from the distance estimate, never above forward_speed.
+# Estimator: s7_ellipse, the Stage 7 winner (D69, D71). Controller values are untuned starting values (D58).
+name: s8_speed_sched
+pipeline:
+  class: coop_vision.s7_distance.EllipsePipeline
+  params:
+    blue: [[[90, 80, 80], [130, 255, 255]]]
+    red: [[[0, 80, 80], [10, 255, 255]], [[160, 80, 80], [179, 255, 255]]]
+    k_major: 19.3059
+    k: 16.3331
+    min_fill: 0.4
+    confirm: true
+controller:
+  class: coop_vision.s8_control.SpeedScheduledController
+  params:
+    image_centre: 640
+    lateral_speed: 0.07
+    absent_frames: 8
+    forward_speed: 0.05
+    kp: 0.003
+    search_yaw_rate: 0.5
+    stop: {distance: 0.1453}
+    speed_far: 0.05
+    speed_near: 0.02
+    d_far: 0.6
+    d_near: 0.25

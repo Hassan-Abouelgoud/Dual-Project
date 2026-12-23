@@ -1,0 +1,1 @@
+run_parallel --workers 2 --seeds 0 --pipeline configs/pipelines/s8_hyst_stop.yaml --conditions nominal --out results/8_hyst_stop_nominal

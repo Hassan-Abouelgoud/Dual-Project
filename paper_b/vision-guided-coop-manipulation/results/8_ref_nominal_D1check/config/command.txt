@@ -1,0 +1,1 @@
+run_parallel --workers 1 --seeds 0 --poses D1 --pipeline configs/pipelines/s8_ref.yaml --conditions nominal --out results/8_ref_nominal_D1check

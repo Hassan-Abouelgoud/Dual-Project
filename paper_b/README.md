@@ -4,7 +4,7 @@
 
 - **Paper:** [DOI 10.64589/juri/231576](https://doi.org/10.64589/juri/231576)
 - **Official code:** not listed in the paper
-- **Team:** Mohamed Ahmed, Nouran Wael, Mariem Farouk
+- **Team:** Mohamed Ahmed, Nouran Wael, Mariem Mohamed
 - **Our code:** [`vision-guided-coop-manipulation/`](vision-guided-coop-manipulation/), imported from [Mohamed-AhmedThe/vision-guided-coop-manipulation](https://github.com/Mohamed-AhmedThe/vision-guided-coop-manipulation) with its full history (see [Repository History](../README.md#repository-history); old and new commit hashes: [`import_commit_map.txt`](import_commit_map.txt))
 - **Proposal:** [proposal_paper_b.md](proposal_paper_b.md)
 

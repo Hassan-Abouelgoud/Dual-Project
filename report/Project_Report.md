@@ -14,7 +14,7 @@ Instructor: Dr. Ahmed Gomaa
 |---|---|
 | Hassan Abouelgoud (120230083) | Mohamed Ahmed (120230118) |
 | Ahmed Rashed (120230263) | Nouran Wael (120230140) |
-| Mairoun Meachel (120230136) | Mariem Farouk (120230034) |
+| Mairoun Meachel (120230136) | Mariem Mohamed (120230034) |
 
 Repository: https://github.com/Hassan-Abouelgoud/Dual-Project
 

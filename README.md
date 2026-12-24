@@ -37,7 +37,7 @@ This project covers two papers: **YOLOv10** (Paper A) and **Vision-Guided Cooper
 | Mairoun Meachel | 120230136 | [Link](reviews/Mairoun.md) |
 | Mohamed Ahmed | 120230118 | [Link](reviews/Mohamed.md) |
 | Nouran Wael | 120230140 | [Link](reviews/Nouran.md) |
-| Mariem Farouk | 120230034 | [Link](reviews/Mariem.md) |
+| Mariem Mohamed | 120230034 | [Link](reviews/Mariem.md) |
 
 Each member writes their paper review independently. Implementation and evaluation are shared.
 
@@ -119,7 +119,7 @@ Our model used about a quarter of the paper's training images and a fifth of its
 | **Paper link** | [DOI 10.64589/juri/231576](https://doi.org/10.64589/juri/231576) |
 | **Official code** | Not listed in the paper (the algorithms are in its Supplementary Information, S1–S3) |
 | **Code folder** | [`paper_b/vision-guided-coop-manipulation/`](paper_b/vision-guided-coop-manipulation/) (imported repository), [`paper_b/`](paper_b/) (proposal and notes) |
-| **Team** | Mohamed Ahmed, Nouran Wael, Mariem Farouk |
+| **Team** | Mohamed Ahmed, Nouran Wael, Mariem Mohamed |
 
 ### Problem
 **Goal:** Let two low-cost mobile manipulators grasp and carry a long cylindrical object together, using only their onboard RGB cameras.  
@@ -177,6 +177,8 @@ Our own data is recorded in the simulator: a ground-truth set of 570 sequences a
 
 Full report: [`docs/report.md`](paper_b/vision-guided-coop-manipulation/docs/report.md). Stage 11 numbers: [`stage11_results.md`](paper_b/vision-guided-coop-manipulation/docs/stage11_results.md). Tables and figures: [`results/12_report/`](paper_b/vision-guided-coop-manipulation/results/12_report/). Demo video: [`demo.mp4`](paper_b/vision-guided-coop-manipulation/results/12_demo/demo.mp4).
 
+- **Demo video:** the Gazebo demo of the task is [`demo.mp4`](paper_b/vision-guided-coop-manipulation/results/12_demo/demo.mp4). A new Paper B simulation video goes in [`paper_b/results/Video/`](paper_b/results/) (same pattern as Paper A's `paper_a/results/Video/`), linked here.
+
 ## Comparison
 
 A comparison between the two papers is in [`comparison/`](comparison/README.md).
@@ -233,7 +235,7 @@ Dual-Project/
 | Members | Responsibility | Files |
 |---------|----------------|-------|
 | Hassan Abouelgoud, Ahmed Rashed, Mairoun Meachel | Paper A (YOLOv10) | `paper_a/` |
-| Mohamed Ahmed, Nouran Wael, Mariem Farouk | Paper B | `paper_b/` (code in `paper_b/vision-guided-coop-manipulation/`) |
+| Mohamed Ahmed, Nouran Wael, Mariem Mohamed | Paper B | `paper_b/` (code in `paper_b/vision-guided-coop-manipulation/`) |
 | Everyone | Shared files | `common/`, `comparison/`, `docs/`, `assets/`, `data/`, `README.md`, `requirements.txt` |
 | Everyone | Individual review | `reviews/[Name].md`  |
 

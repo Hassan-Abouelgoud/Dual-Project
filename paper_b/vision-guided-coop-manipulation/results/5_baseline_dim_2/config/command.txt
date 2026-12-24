@@ -1,0 +1,1 @@
+run_parallel --pipeline configs/pipelines/baseline.yaml --conditions dim_2 --seeds 0 --out results/5_baseline_dim_2

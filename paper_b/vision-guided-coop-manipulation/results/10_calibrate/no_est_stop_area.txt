@@ -1,0 +1,1 @@
+CombinedArea: median area 12529 px^2 at 0.1453 m +- 0.003 m, 40 frames (quartiles 12239 to 12867)

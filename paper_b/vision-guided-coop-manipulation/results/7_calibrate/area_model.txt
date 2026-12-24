@@ -1,0 +1,7 @@
+AreaModelPipeline: k = 16.0315 from 2974 frames of dev_tune with true distance 0.1 to 0.6 m
+ from_m  to_m  frames  median_error_pct  p95_error_pct
+   0.10  0.15      89              2.21           2.83
+   0.15  0.20     333              1.81           2.42
+   0.20  0.30     672              1.33           2.19
+   0.30  0.50    1289              0.55           3.16
+   0.50  1.00     591              0.79           3.64

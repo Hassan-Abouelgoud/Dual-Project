@@ -1,0 +1,1 @@
+run_parallel --workers 2 --seeds 0 --pipeline configs/pipelines/s8_speed_sched.yaml --conditions nominal --out results/8_speed_sched_nominal

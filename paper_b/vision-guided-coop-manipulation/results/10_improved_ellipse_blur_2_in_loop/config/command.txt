@@ -1,0 +1,1 @@
+run_parallel --workers 2 --seeds 0 --pipeline configs/pipelines/improved.yaml --conditions blur_2 --out results/10_improved_blur_2_in_loop

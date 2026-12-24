@@ -1,0 +1,2 @@
+--final --pipeline configs/pipelines/baseline.yaml --split test --conditions all --workers 6 --out results/11_final/E1_baseline
+environment env-v1.1, vision 390830d

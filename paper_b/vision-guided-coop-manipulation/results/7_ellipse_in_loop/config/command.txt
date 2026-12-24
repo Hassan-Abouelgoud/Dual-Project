@@ -1,0 +1,1 @@
+run_parallel --workers 2 --seeds 0 --pipeline configs/pipelines/s7_ellipse.yaml --conditions dim_1 --out results/7_ellipse_in_loop

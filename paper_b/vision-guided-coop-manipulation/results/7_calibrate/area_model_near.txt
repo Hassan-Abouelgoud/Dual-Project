@@ -1,0 +1,7 @@
+AreaModelPipeline: k = 16.3331 from 422 frames of dev_tune with true distance 0.12 to 0.2 m
+ from_m  to_m  frames  median_error_pct  p95_error_pct
+   0.10  0.15      89              0.74           2.88
+   0.15  0.20     333              0.36           3.37
+wrote k to configs/pipelines/s7_area_model.yaml
+wrote k to configs/pipelines/s7_ellipse.yaml
+wrote k to configs/pipelines/s7_kalman_distance.yaml

@@ -1,0 +1,11 @@
+                frames  detection_rate  false_positive_rate  centroid_error_median  centroid_error_p95  iou_mean  distance_error_cm_median  ms_median   ms_p95
+condition                                                                                                                                                     
+nominal           4885           0.966                0.000                  0.315              11.895     0.883                       NaN      2.678    9.469
+nominal_detour    3663           0.967                0.114                  0.371               5.879     0.824                       NaN      2.678    9.469
+dim_1             4886           0.917                0.000                  3.355              16.107     0.631                       NaN      2.687    4.620
+dim_2             4885           0.000                0.000                    NaN                 NaN     0.000                       NaN      2.478    4.419
+noise_2           4885           0.963                0.758                  1.101              12.615     0.266                       NaN      7.306   15.827
+noise_3           4885           0.951                0.909                  2.580              13.605     0.039                       NaN     53.388  101.873
+blur_3            4885           0.681                0.000                  6.976              17.387     0.442                       NaN      3.191    4.960
+ALL              32974           0.771                0.266                  1.542              14.306     0.426                       NaN      3.456   65.145
+32974 frames in 392 s

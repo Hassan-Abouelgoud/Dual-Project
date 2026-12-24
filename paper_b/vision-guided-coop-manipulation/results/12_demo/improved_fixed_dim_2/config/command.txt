@@ -1,0 +1,1 @@
+--launch --bag --final --pipeline configs/pipelines/improved.yaml --poses fixed --conditions dim_2 --seeds 0 --out results/12_demo/improved_fixed_dim_2

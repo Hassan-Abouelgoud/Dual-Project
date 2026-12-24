@@ -1,0 +1,1 @@
+run_parallel --workers 2 --seeds 0 --poses D2 D3 D7 D8 --pipeline configs/pipelines/s8_gain_sched.yaml --conditions blur_2 --out results/8_gain_sched_blur_2

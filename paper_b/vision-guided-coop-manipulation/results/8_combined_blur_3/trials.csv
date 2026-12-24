@@ -1,0 +1,9 @@
+trial_id,pipeline,condition,pose_set,pose_id,seed,success,failure_reason,t_phase1_r1,t_phase1_r2,t_phase2_r1,t_phase2_r2,t_phase3A_r1,t_phase3A_r2,t_phase3B_r1,t_phase3B_r2,t_phase4_r1,t_phase4_r2,t_phase5A_r1,t_phase5A_r2,t_phase5B_r1,t_phase5B_r2,grip_latency,t_both_gripped,total_time,stop_distance_r1,stop_distance_r2,approach_r1,approach_r2,grip_overlap_r1,grip_overlap_r2,carried,safety_ok,frames_lost,env_version,vision_version
+s8_combined_blur_3_D1_s0,s8_combined,blur_3,dev,D1,0,0,r2:missed_grasp,10.134,9.0,7.7,5.767,,,,,,,,,,,,,,0.1455,0.1457,0.319,0.226,,0.0045,,1,0,env-v1.1,6c452c5
+s8_combined_blur_3_D2_s0,s8_combined,blur_3,dev,D2,0,1,,11.534,11.6,10.433,10.434,5.567,5.5,2.5,2.5,10.37,10.37,4.5,4.5,1.005,1.0,0.062,27.534,45.909,0.1462,0.1481,0.451,0.451,0.0156,0.0139,0.989,1,0,env-v1.1,6c452c5
+s8_combined_blur_3_D3_s0,s8_combined,blur_3,dev,D3,0,0,r1:phase2_timeout,19.334,17.667,,123.833,,,,,,,,,,,,,,,0.1416,,0.796,,0.0223,,1,0,env-v1.1,6c452c5
+s8_combined_blur_3_D4_s0,s8_combined,blur_3,dev,D4,0,0,r2:phase2_timeout,22.933,23.533,,,,,,,,,,,,,,,,,,,,,,,1,0,env-v1.1,6c452c5
+s8_combined_blur_3_D5_s0,s8_combined,blur_3,dev,D5,0,0,r2:phase2_timeout,29.866,28.266,,,,,,,,,,,,,,,,,,,,,,,1,0,env-v1.1,6c452c5
+s8_combined_blur_3_D6_s0,s8_combined,blur_3,dev,D6,0,0,r1:phase2_timeout,37.334,34.134,,,,,,,,,,,,,,,,,,,,,,,1,0,env-v1.1,6c452c5
+s8_combined_blur_3_D7_s0,s8_combined,blur_3,dev,D7,0,0,r1:missed_grasp,11.133,,9.167,,,,,,,,,,,,,,,0.1444,,0.39,,0.0069,,,1,0,env-v1.1,6c452c5
+s8_combined_blur_3_D8_s0,s8_combined,blur_3,dev,D8,0,0,r1:phase2_timeout,31.8,14.8,,43.966,,,,,,,,,,,,,,,0.1464,,0.697,,0.0171,,1,0,env-v1.1,6c452c5

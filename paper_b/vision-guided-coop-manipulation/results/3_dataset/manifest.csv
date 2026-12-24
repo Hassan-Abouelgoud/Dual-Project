@@ -1,0 +1,571 @@
+sequence_id,split,pose,seed,light,robot,detour,frames,env_version,conditions
+D1_s10_nominal_r1,dev_tune,D1,10,nominal,r1,1,389,env-v1.0,nominal
+D1_s10_nominal_r2,dev_tune,D1,10,nominal,r2,1,322,env-v1.0,nominal
+D1_s1_bright_1_r1,dev_tune,D1,1,bright_1,r1,0,274,env-v1.0,bright_1
+D1_s1_bright_1_r2,dev_tune,D1,1,bright_1,r2,0,209,env-v1.0,bright_1
+D1_s1_bright_2_r1,dev_tune,D1,1,bright_2,r1,0,274,env-v1.0,bright_2
+D1_s1_bright_2_r2,dev_tune,D1,1,bright_2,r2,0,209,env-v1.0,bright_2
+D1_s1_cool_r1,dev_tune,D1,1,cool,r1,0,274,env-v1.0,cool
+D1_s1_cool_r2,dev_tune,D1,1,cool,r2,0,209,env-v1.0,cool
+D1_s1_dim_1_r1,dev_tune,D1,1,dim_1,r1,0,274,env-v1.0,dim_1
+D1_s1_dim_1_r2,dev_tune,D1,1,dim_1,r2,0,209,env-v1.0,dim_1
+D1_s1_dim_2_r1,dev_tune,D1,1,dim_2,r1,0,274,env-v1.0,dim_2
+D1_s1_dim_2_r2,dev_tune,D1,1,dim_2,r2,0,209,env-v1.0,dim_2
+D1_s1_dim_3_r1,dev_tune,D1,1,dim_3,r1,0,274,env-v1.0,dim_3
+D1_s1_dim_3_r2,dev_tune,D1,1,dim_3,r2,0,209,env-v1.0,dim_3
+D1_s1_low_angle_r1,dev_tune,D1,1,low_angle,r1,0,274,env-v1.0,low_angle
+D1_s1_low_angle_r2,dev_tune,D1,1,low_angle,r2,0,209,env-v1.0,low_angle
+D1_s1_nominal_r1,dev_tune,D1,1,nominal,r1,0,274,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D1_s1_nominal_r2,dev_tune,D1,1,nominal,r2,0,209,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D1_s1_warm_r1,dev_tune,D1,1,warm,r1,0,274,env-v1.0,warm
+D1_s1_warm_r2,dev_tune,D1,1,warm,r2,0,209,env-v1.0,warm
+D2_s0_bright_1_r1,dev_tune,D2,0,bright_1,r1,0,322,env-v1.0,bright_1
+D2_s0_bright_1_r2,dev_tune,D2,0,bright_1,r2,0,323,env-v1.0,bright_1
+D2_s0_bright_2_r1,dev_tune,D2,0,bright_2,r1,0,322,env-v1.0,bright_2
+D2_s0_bright_2_r2,dev_tune,D2,0,bright_2,r2,0,323,env-v1.0,bright_2
+D2_s0_cool_r1,dev_tune,D2,0,cool,r1,0,322,env-v1.0,cool
+D2_s0_cool_r2,dev_tune,D2,0,cool,r2,0,324,env-v1.0,cool
+D2_s0_dim_1_r1,dev_tune,D2,0,dim_1,r1,0,322,env-v1.0,dim_1
+D2_s0_dim_1_r2,dev_tune,D2,0,dim_1,r2,0,323,env-v1.0,dim_1
+D2_s0_dim_2_r1,dev_tune,D2,0,dim_2,r1,0,322,env-v1.0,dim_2
+D2_s0_dim_2_r2,dev_tune,D2,0,dim_2,r2,0,323,env-v1.0,dim_2
+D2_s0_dim_3_r1,dev_tune,D2,0,dim_3,r1,0,322,env-v1.0,dim_3
+D2_s0_dim_3_r2,dev_tune,D2,0,dim_3,r2,0,323,env-v1.0,dim_3
+D2_s0_low_angle_r1,dev_tune,D2,0,low_angle,r1,0,322,env-v1.0,low_angle
+D2_s0_low_angle_r2,dev_tune,D2,0,low_angle,r2,0,323,env-v1.0,low_angle
+D2_s0_nominal_r1,dev_tune,D2,0,nominal,r1,0,322,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D2_s0_nominal_r2,dev_tune,D2,0,nominal,r2,0,323,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D2_s0_warm_r1,dev_tune,D2,0,warm,r1,0,322,env-v1.0,warm
+D2_s0_warm_r2,dev_tune,D2,0,warm,r2,0,323,env-v1.0,warm
+D2_s10_nominal_r1,dev_tune,D2,10,nominal,r1,1,411,env-v1.0,nominal
+D2_s10_nominal_r2,dev_tune,D2,10,nominal,r2,1,450,env-v1.0,nominal
+D3_s0_bright_1_r1,dev_tune,D3,0,bright_1,r1,0,573,env-v1.0,bright_1
+D3_s0_bright_1_r2,dev_tune,D3,0,bright_1,r2,0,520,env-v1.0,bright_1
+D3_s0_bright_2_r1,dev_tune,D3,0,bright_2,r1,0,573,env-v1.0,bright_2
+D3_s0_bright_2_r2,dev_tune,D3,0,bright_2,r2,0,520,env-v1.0,bright_2
+D3_s0_cool_r1,dev_tune,D3,0,cool,r1,0,573,env-v1.0,cool
+D3_s0_cool_r2,dev_tune,D3,0,cool,r2,0,520,env-v1.0,cool
+D3_s0_dim_1_r1,dev_tune,D3,0,dim_1,r1,0,573,env-v1.0,dim_1
+D3_s0_dim_1_r2,dev_tune,D3,0,dim_1,r2,0,520,env-v1.0,dim_1
+D3_s0_dim_2_r1,dev_tune,D3,0,dim_2,r1,0,573,env-v1.0,dim_2
+D3_s0_dim_2_r2,dev_tune,D3,0,dim_2,r2,0,520,env-v1.0,dim_2
+D3_s0_dim_3_r1,dev_tune,D3,0,dim_3,r1,0,573,env-v1.0,dim_3
+D3_s0_dim_3_r2,dev_tune,D3,0,dim_3,r2,0,520,env-v1.0,dim_3
+D3_s0_low_angle_r1,dev_tune,D3,0,low_angle,r1,0,573,env-v1.0,low_angle
+D3_s0_low_angle_r2,dev_tune,D3,0,low_angle,r2,0,520,env-v1.0,low_angle
+D3_s0_nominal_r1,dev_tune,D3,0,nominal,r1,0,573,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D3_s0_nominal_r2,dev_tune,D3,0,nominal,r2,0,520,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D3_s0_warm_r1,dev_tune,D3,0,warm,r1,0,573,env-v1.0,warm
+D3_s0_warm_r2,dev_tune,D3,0,warm,r2,0,520,env-v1.0,warm
+D3_s10_nominal_r1,dev_tune,D3,10,nominal,r1,1,648,env-v1.0,nominal
+D3_s10_nominal_r2,dev_tune,D3,10,nominal,r2,1,578,env-v1.0,nominal
+D4_s0_bright_1_r1,dev_tune,D4,0,bright_1,r1,0,698,env-v1.0,bright_1
+D4_s0_bright_1_r2,dev_tune,D4,0,bright_1,r2,0,737,env-v1.0,bright_1
+D4_s0_bright_2_r1,dev_tune,D4,0,bright_2,r1,0,698,env-v1.0,bright_2
+D4_s0_bright_2_r2,dev_tune,D4,0,bright_2,r2,0,737,env-v1.0,bright_2
+D4_s0_cool_r1,dev_tune,D4,0,cool,r1,0,698,env-v1.0,cool
+D4_s0_cool_r2,dev_tune,D4,0,cool,r2,0,737,env-v1.0,cool
+D4_s0_dim_1_r1,dev_tune,D4,0,dim_1,r1,0,698,env-v1.0,dim_1
+D4_s0_dim_1_r2,dev_tune,D4,0,dim_1,r2,0,737,env-v1.0,dim_1
+D4_s0_dim_2_r1,dev_tune,D4,0,dim_2,r1,0,698,env-v1.0,dim_2
+D4_s0_dim_2_r2,dev_tune,D4,0,dim_2,r2,0,737,env-v1.0,dim_2
+D4_s0_dim_3_r1,dev_tune,D4,0,dim_3,r1,0,698,env-v1.0,dim_3
+D4_s0_dim_3_r2,dev_tune,D4,0,dim_3,r2,0,737,env-v1.0,dim_3
+D4_s0_low_angle_r1,dev_tune,D4,0,low_angle,r1,0,698,env-v1.0,low_angle
+D4_s0_low_angle_r2,dev_tune,D4,0,low_angle,r2,0,737,env-v1.0,low_angle
+D4_s0_nominal_r1,dev_tune,D4,0,nominal,r1,0,698,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D4_s0_nominal_r2,dev_tune,D4,0,nominal,r2,0,737,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D4_s0_warm_r1,dev_tune,D4,0,warm,r1,0,698,env-v1.0,warm
+D4_s0_warm_r2,dev_tune,D4,0,warm,r2,0,737,env-v1.0,warm
+D4_s10_nominal_r1,dev_tune,D4,10,nominal,r1,1,697,env-v1.0,nominal
+D4_s10_nominal_r2,dev_tune,D4,10,nominal,r2,1,743,env-v1.0,nominal
+D5_s0_bright_1_r1,dev_tune,D5,0,bright_1,r1,0,968,env-v1.0,bright_1
+D5_s0_bright_1_r2,dev_tune,D5,0,bright_1,r2,0,924,env-v1.0,bright_1
+D5_s0_bright_2_r1,dev_tune,D5,0,bright_2,r1,0,968,env-v1.0,bright_2
+D5_s0_bright_2_r2,dev_tune,D5,0,bright_2,r2,0,924,env-v1.0,bright_2
+D5_s0_cool_r1,dev_tune,D5,0,cool,r1,0,968,env-v1.0,cool
+D5_s0_cool_r2,dev_tune,D5,0,cool,r2,0,924,env-v1.0,cool
+D5_s0_dim_1_r1,dev_tune,D5,0,dim_1,r1,0,968,env-v1.0,dim_1
+D5_s0_dim_1_r2,dev_tune,D5,0,dim_1,r2,0,924,env-v1.0,dim_1
+D5_s0_dim_2_r1,dev_tune,D5,0,dim_2,r1,0,968,env-v1.0,dim_2
+D5_s0_dim_2_r2,dev_tune,D5,0,dim_2,r2,0,924,env-v1.0,dim_2
+D5_s0_dim_3_r1,dev_tune,D5,0,dim_3,r1,0,968,env-v1.0,dim_3
+D5_s0_dim_3_r2,dev_tune,D5,0,dim_3,r2,0,924,env-v1.0,dim_3
+D5_s0_low_angle_r1,dev_tune,D5,0,low_angle,r1,0,968,env-v1.0,low_angle
+D5_s0_low_angle_r2,dev_tune,D5,0,low_angle,r2,0,924,env-v1.0,low_angle
+D5_s0_nominal_r1,dev_tune,D5,0,nominal,r1,0,968,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D5_s0_nominal_r2,dev_tune,D5,0,nominal,r2,0,924,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D5_s0_warm_r1,dev_tune,D5,0,warm,r1,0,968,env-v1.0,warm
+D5_s0_warm_r2,dev_tune,D5,0,warm,r2,0,924,env-v1.0,warm
+D5_s10_nominal_r1,dev_tune,D5,10,nominal,r1,1,964,env-v1.0,nominal
+D5_s10_nominal_r2,dev_tune,D5,10,nominal,r2,1,895,env-v1.0,nominal
+D5_s1_bright_1_r1,dev_tune,D5,1,bright_1,r1,0,973,env-v1.0,bright_1
+D5_s1_bright_1_r2,dev_tune,D5,1,bright_1,r2,0,902,env-v1.0,bright_1
+D5_s1_bright_2_r1,dev_tune,D5,1,bright_2,r1,0,973,env-v1.0,bright_2
+D5_s1_bright_2_r2,dev_tune,D5,1,bright_2,r2,0,902,env-v1.0,bright_2
+D5_s1_cool_r1,dev_tune,D5,1,cool,r1,0,973,env-v1.0,cool
+D5_s1_cool_r2,dev_tune,D5,1,cool,r2,0,902,env-v1.0,cool
+D5_s1_dim_1_r1,dev_tune,D5,1,dim_1,r1,0,973,env-v1.0,dim_1
+D5_s1_dim_1_r2,dev_tune,D5,1,dim_1,r2,0,900,env-v1.0,dim_1
+D5_s1_dim_2_r1,dev_tune,D5,1,dim_2,r1,0,973,env-v1.0,dim_2
+D5_s1_dim_2_r2,dev_tune,D5,1,dim_2,r2,0,902,env-v1.0,dim_2
+D5_s1_dim_3_r1,dev_tune,D5,1,dim_3,r1,0,973,env-v1.0,dim_3
+D5_s1_dim_3_r2,dev_tune,D5,1,dim_3,r2,0,900,env-v1.0,dim_3
+D5_s1_low_angle_r1,dev_tune,D5,1,low_angle,r1,0,973,env-v1.0,low_angle
+D5_s1_low_angle_r2,dev_tune,D5,1,low_angle,r2,0,900,env-v1.0,low_angle
+D5_s1_nominal_r1,dev_tune,D5,1,nominal,r1,0,973,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D5_s1_nominal_r2,dev_tune,D5,1,nominal,r2,0,902,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D5_s1_warm_r1,dev_tune,D5,1,warm,r1,0,973,env-v1.0,warm
+D5_s1_warm_r2,dev_tune,D5,1,warm,r2,0,900,env-v1.0,warm
+D6_s0_bright_1_r1,dev_tune,D6,0,bright_1,r1,0,1258,env-v1.0,bright_1
+D6_s0_bright_1_r2,dev_tune,D6,0,bright_1,r2,0,1137,env-v1.0,bright_1
+D6_s0_bright_2_r1,dev_tune,D6,0,bright_2,r1,0,1258,env-v1.0,bright_2
+D6_s0_bright_2_r2,dev_tune,D6,0,bright_2,r2,0,1137,env-v1.0,bright_2
+D6_s0_cool_r1,dev_tune,D6,0,cool,r1,0,1258,env-v1.0,cool
+D6_s0_cool_r2,dev_tune,D6,0,cool,r2,0,1137,env-v1.0,cool
+D6_s0_dim_1_r1,dev_tune,D6,0,dim_1,r1,0,1258,env-v1.0,dim_1
+D6_s0_dim_1_r2,dev_tune,D6,0,dim_1,r2,0,1137,env-v1.0,dim_1
+D6_s0_dim_2_r1,dev_tune,D6,0,dim_2,r1,0,1258,env-v1.0,dim_2
+D6_s0_dim_2_r2,dev_tune,D6,0,dim_2,r2,0,1137,env-v1.0,dim_2
+D6_s0_dim_3_r1,dev_tune,D6,0,dim_3,r1,0,1258,env-v1.0,dim_3
+D6_s0_dim_3_r2,dev_tune,D6,0,dim_3,r2,0,1137,env-v1.0,dim_3
+D6_s0_low_angle_r1,dev_tune,D6,0,low_angle,r1,0,1258,env-v1.0,low_angle
+D6_s0_low_angle_r2,dev_tune,D6,0,low_angle,r2,0,1137,env-v1.0,low_angle
+D6_s0_nominal_r1,dev_tune,D6,0,nominal,r1,0,1258,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D6_s0_nominal_r2,dev_tune,D6,0,nominal,r2,0,1137,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D6_s0_warm_r1,dev_tune,D6,0,warm,r1,0,1258,env-v1.0,warm
+D6_s0_warm_r2,dev_tune,D6,0,warm,r2,0,1137,env-v1.0,warm
+D6_s1_bright_1_r1,dev_tune,D6,1,bright_1,r1,0,1249,env-v1.0,bright_1
+D6_s1_bright_1_r2,dev_tune,D6,1,bright_1,r2,0,1130,env-v1.0,bright_1
+D6_s1_bright_2_r1,dev_tune,D6,1,bright_2,r1,0,1248,env-v1.0,bright_2
+D6_s1_bright_2_r2,dev_tune,D6,1,bright_2,r2,0,1130,env-v1.0,bright_2
+D6_s1_cool_r1,dev_tune,D6,1,cool,r1,0,1248,env-v1.0,cool
+D6_s1_cool_r2,dev_tune,D6,1,cool,r2,0,1130,env-v1.0,cool
+D6_s1_dim_1_r1,dev_tune,D6,1,dim_1,r1,0,1248,env-v1.0,dim_1
+D6_s1_dim_1_r2,dev_tune,D6,1,dim_1,r2,0,1130,env-v1.0,dim_1
+D6_s1_dim_2_r1,dev_tune,D6,1,dim_2,r1,0,1249,env-v1.0,dim_2
+D6_s1_dim_2_r2,dev_tune,D6,1,dim_2,r2,0,1130,env-v1.0,dim_2
+D6_s1_dim_3_r1,dev_tune,D6,1,dim_3,r1,0,1249,env-v1.0,dim_3
+D6_s1_dim_3_r2,dev_tune,D6,1,dim_3,r2,0,1130,env-v1.0,dim_3
+D6_s1_low_angle_r1,dev_tune,D6,1,low_angle,r1,0,1248,env-v1.0,low_angle
+D6_s1_low_angle_r2,dev_tune,D6,1,low_angle,r2,0,1130,env-v1.0,low_angle
+D6_s1_nominal_r1,dev_tune,D6,1,nominal,r1,0,1249,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D6_s1_nominal_r2,dev_tune,D6,1,nominal,r2,0,1130,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D6_s1_warm_r1,dev_tune,D6,1,warm,r1,0,1248,env-v1.0,warm
+D6_s1_warm_r2,dev_tune,D6,1,warm,r2,0,1130,env-v1.0,warm
+D7_s10_nominal_r1,dev_tune,D7,10,nominal,r1,1,398,env-v1.0,nominal
+D7_s10_nominal_r2,dev_tune,D7,10,nominal,r2,1,888,env-v1.0,nominal
+D7_s1_bright_1_r1,dev_tune,D7,1,bright_1,r1,0,286,env-v1.0,bright_1
+D7_s1_bright_1_r2,dev_tune,D7,1,bright_1,r2,0,946,env-v1.0,bright_1
+D7_s1_bright_2_r1,dev_tune,D7,1,bright_2,r1,0,286,env-v1.0,bright_2
+D7_s1_bright_2_r2,dev_tune,D7,1,bright_2,r2,0,946,env-v1.0,bright_2
+D7_s1_cool_r1,dev_tune,D7,1,cool,r1,0,286,env-v1.0,cool
+D7_s1_cool_r2,dev_tune,D7,1,cool,r2,0,946,env-v1.0,cool
+D7_s1_dim_1_r1,dev_tune,D7,1,dim_1,r1,0,286,env-v1.0,dim_1
+D7_s1_dim_1_r2,dev_tune,D7,1,dim_1,r2,0,946,env-v1.0,dim_1
+D7_s1_dim_2_r1,dev_tune,D7,1,dim_2,r1,0,286,env-v1.0,dim_2
+D7_s1_dim_2_r2,dev_tune,D7,1,dim_2,r2,0,946,env-v1.0,dim_2
+D7_s1_dim_3_r1,dev_tune,D7,1,dim_3,r1,0,286,env-v1.0,dim_3
+D7_s1_dim_3_r2,dev_tune,D7,1,dim_3,r2,0,946,env-v1.0,dim_3
+D7_s1_low_angle_r1,dev_tune,D7,1,low_angle,r1,0,286,env-v1.0,low_angle
+D7_s1_low_angle_r2,dev_tune,D7,1,low_angle,r2,0,946,env-v1.0,low_angle
+D7_s1_nominal_r1,dev_tune,D7,1,nominal,r1,0,286,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D7_s1_nominal_r2,dev_tune,D7,1,nominal,r2,0,946,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D7_s1_warm_r1,dev_tune,D7,1,warm,r1,0,286,env-v1.0,warm
+D7_s1_warm_r2,dev_tune,D7,1,warm,r2,0,946,env-v1.0,warm
+D8_s0_bright_1_r1,dev_tune,D8,0,bright_1,r1,0,1029,env-v1.0,bright_1
+D8_s0_bright_1_r2,dev_tune,D8,0,bright_1,r2,0,448,env-v1.0,bright_1
+D8_s0_bright_2_r1,dev_tune,D8,0,bright_2,r1,0,1029,env-v1.0,bright_2
+D8_s0_bright_2_r2,dev_tune,D8,0,bright_2,r2,0,448,env-v1.0,bright_2
+D8_s0_cool_r1,dev_tune,D8,0,cool,r1,0,1030,env-v1.0,cool
+D8_s0_cool_r2,dev_tune,D8,0,cool,r2,0,448,env-v1.0,cool
+D8_s0_dim_1_r1,dev_tune,D8,0,dim_1,r1,0,1029,env-v1.0,dim_1
+D8_s0_dim_1_r2,dev_tune,D8,0,dim_1,r2,0,448,env-v1.0,dim_1
+D8_s0_dim_2_r1,dev_tune,D8,0,dim_2,r1,0,1029,env-v1.0,dim_2
+D8_s0_dim_2_r2,dev_tune,D8,0,dim_2,r2,0,448,env-v1.0,dim_2
+D8_s0_dim_3_r1,dev_tune,D8,0,dim_3,r1,0,1030,env-v1.0,dim_3
+D8_s0_dim_3_r2,dev_tune,D8,0,dim_3,r2,0,448,env-v1.0,dim_3
+D8_s0_low_angle_r1,dev_tune,D8,0,low_angle,r1,0,1029,env-v1.0,low_angle
+D8_s0_low_angle_r2,dev_tune,D8,0,low_angle,r2,0,448,env-v1.0,low_angle
+D8_s0_nominal_r1,dev_tune,D8,0,nominal,r1,0,1029,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D8_s0_nominal_r2,dev_tune,D8,0,nominal,r2,0,448,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D8_s0_warm_r1,dev_tune,D8,0,warm,r1,0,1029,env-v1.0,warm
+D8_s0_warm_r2,dev_tune,D8,0,warm,r2,0,448,env-v1.0,warm
+D8_s1_bright_1_r1,dev_tune,D8,1,bright_1,r1,0,1011,env-v1.0,bright_1
+D8_s1_bright_1_r2,dev_tune,D8,1,bright_1,r2,0,452,env-v1.0,bright_1
+D8_s1_bright_2_r1,dev_tune,D8,1,bright_2,r1,0,1011,env-v1.0,bright_2
+D8_s1_bright_2_r2,dev_tune,D8,1,bright_2,r2,0,452,env-v1.0,bright_2
+D8_s1_cool_r1,dev_tune,D8,1,cool,r1,0,1012,env-v1.0,cool
+D8_s1_cool_r2,dev_tune,D8,1,cool,r2,0,452,env-v1.0,cool
+D8_s1_dim_1_r1,dev_tune,D8,1,dim_1,r1,0,1011,env-v1.0,dim_1
+D8_s1_dim_1_r2,dev_tune,D8,1,dim_1,r2,0,452,env-v1.0,dim_1
+D8_s1_dim_2_r1,dev_tune,D8,1,dim_2,r1,0,1012,env-v1.0,dim_2
+D8_s1_dim_2_r2,dev_tune,D8,1,dim_2,r2,0,452,env-v1.0,dim_2
+D8_s1_dim_3_r1,dev_tune,D8,1,dim_3,r1,0,1012,env-v1.0,dim_3
+D8_s1_dim_3_r2,dev_tune,D8,1,dim_3,r2,0,452,env-v1.0,dim_3
+D8_s1_low_angle_r1,dev_tune,D8,1,low_angle,r1,0,1011,env-v1.0,low_angle
+D8_s1_low_angle_r2,dev_tune,D8,1,low_angle,r2,0,452,env-v1.0,low_angle
+D8_s1_nominal_r1,dev_tune,D8,1,nominal,r1,0,1012,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D8_s1_nominal_r2,dev_tune,D8,1,nominal,r2,0,452,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D8_s1_warm_r1,dev_tune,D8,1,warm,r1,0,1012,env-v1.0,warm
+D8_s1_warm_r2,dev_tune,D8,1,warm,r2,0,452,env-v1.0,warm
+D1_s0_bright_1_r1,dev_val,D1,0,bright_1,r1,0,260,env-v1.0,bright_1
+D1_s0_bright_1_r2,dev_val,D1,0,bright_1,r2,0,215,env-v1.0,bright_1
+D1_s0_bright_2_r1,dev_val,D1,0,bright_2,r1,0,260,env-v1.0,bright_2
+D1_s0_bright_2_r2,dev_val,D1,0,bright_2,r2,0,214,env-v1.0,bright_2
+D1_s0_cool_r1,dev_val,D1,0,cool,r1,0,260,env-v1.0,cool
+D1_s0_cool_r2,dev_val,D1,0,cool,r2,0,214,env-v1.0,cool
+D1_s0_dim_1_r1,dev_val,D1,0,dim_1,r1,0,260,env-v1.0,dim_1
+D1_s0_dim_1_r2,dev_val,D1,0,dim_1,r2,0,214,env-v1.0,dim_1
+D1_s0_dim_2_r1,dev_val,D1,0,dim_2,r1,0,260,env-v1.0,dim_2
+D1_s0_dim_2_r2,dev_val,D1,0,dim_2,r2,0,214,env-v1.0,dim_2
+D1_s0_dim_3_r1,dev_val,D1,0,dim_3,r1,0,260,env-v1.0,dim_3
+D1_s0_dim_3_r2,dev_val,D1,0,dim_3,r2,0,214,env-v1.0,dim_3
+D1_s0_low_angle_r1,dev_val,D1,0,low_angle,r1,0,260,env-v1.0,low_angle
+D1_s0_low_angle_r2,dev_val,D1,0,low_angle,r2,0,214,env-v1.0,low_angle
+D1_s0_nominal_r1,dev_val,D1,0,nominal,r1,0,260,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D1_s0_nominal_r2,dev_val,D1,0,nominal,r2,0,214,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D1_s0_warm_r1,dev_val,D1,0,warm,r1,0,260,env-v1.0,warm
+D1_s0_warm_r2,dev_val,D1,0,warm,r2,0,214,env-v1.0,warm
+D2_s1_bright_1_r1,dev_val,D2,1,bright_1,r1,0,321,env-v1.0,bright_1
+D2_s1_bright_1_r2,dev_val,D2,1,bright_1,r2,0,317,env-v1.0,bright_1
+D2_s1_bright_2_r1,dev_val,D2,1,bright_2,r1,0,321,env-v1.0,bright_2
+D2_s1_bright_2_r2,dev_val,D2,1,bright_2,r2,0,317,env-v1.0,bright_2
+D2_s1_cool_r1,dev_val,D2,1,cool,r1,0,321,env-v1.0,cool
+D2_s1_cool_r2,dev_val,D2,1,cool,r2,0,317,env-v1.0,cool
+D2_s1_dim_1_r1,dev_val,D2,1,dim_1,r1,0,321,env-v1.0,dim_1
+D2_s1_dim_1_r2,dev_val,D2,1,dim_1,r2,0,317,env-v1.0,dim_1
+D2_s1_dim_2_r1,dev_val,D2,1,dim_2,r1,0,321,env-v1.0,dim_2
+D2_s1_dim_2_r2,dev_val,D2,1,dim_2,r2,0,317,env-v1.0,dim_2
+D2_s1_dim_3_r1,dev_val,D2,1,dim_3,r1,0,322,env-v1.0,dim_3
+D2_s1_dim_3_r2,dev_val,D2,1,dim_3,r2,0,317,env-v1.0,dim_3
+D2_s1_low_angle_r1,dev_val,D2,1,low_angle,r1,0,321,env-v1.0,low_angle
+D2_s1_low_angle_r2,dev_val,D2,1,low_angle,r2,0,317,env-v1.0,low_angle
+D2_s1_nominal_r1,dev_val,D2,1,nominal,r1,0,321,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D2_s1_nominal_r2,dev_val,D2,1,nominal,r2,0,317,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D2_s1_warm_r1,dev_val,D2,1,warm,r1,0,321,env-v1.0,warm
+D2_s1_warm_r2,dev_val,D2,1,warm,r2,0,317,env-v1.0,warm
+D3_s1_bright_1_r1,dev_val,D3,1,bright_1,r1,0,580,env-v1.0,bright_1
+D3_s1_bright_1_r2,dev_val,D3,1,bright_1,r2,0,489,env-v1.0,bright_1
+D3_s1_bright_2_r1,dev_val,D3,1,bright_2,r1,0,578,env-v1.0,bright_2
+D3_s1_bright_2_r2,dev_val,D3,1,bright_2,r2,0,489,env-v1.0,bright_2
+D3_s1_cool_r1,dev_val,D3,1,cool,r1,0,578,env-v1.0,cool
+D3_s1_cool_r2,dev_val,D3,1,cool,r2,0,489,env-v1.0,cool
+D3_s1_dim_1_r1,dev_val,D3,1,dim_1,r1,0,580,env-v1.0,dim_1
+D3_s1_dim_1_r2,dev_val,D3,1,dim_1,r2,0,489,env-v1.0,dim_1
+D3_s1_dim_2_r1,dev_val,D3,1,dim_2,r1,0,578,env-v1.0,dim_2
+D3_s1_dim_2_r2,dev_val,D3,1,dim_2,r2,0,489,env-v1.0,dim_2
+D3_s1_dim_3_r1,dev_val,D3,1,dim_3,r1,0,580,env-v1.0,dim_3
+D3_s1_dim_3_r2,dev_val,D3,1,dim_3,r2,0,489,env-v1.0,dim_3
+D3_s1_low_angle_r1,dev_val,D3,1,low_angle,r1,0,580,env-v1.0,low_angle
+D3_s1_low_angle_r2,dev_val,D3,1,low_angle,r2,0,489,env-v1.0,low_angle
+D3_s1_nominal_r1,dev_val,D3,1,nominal,r1,0,578,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D3_s1_nominal_r2,dev_val,D3,1,nominal,r2,0,489,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D3_s1_warm_r1,dev_val,D3,1,warm,r1,0,580,env-v1.0,warm
+D3_s1_warm_r2,dev_val,D3,1,warm,r2,0,489,env-v1.0,warm
+D4_s1_bright_1_r1,dev_val,D4,1,bright_1,r1,0,714,env-v1.0,bright_1
+D4_s1_bright_1_r2,dev_val,D4,1,bright_1,r2,0,731,env-v1.0,bright_1
+D4_s1_bright_2_r1,dev_val,D4,1,bright_2,r1,0,714,env-v1.0,bright_2
+D4_s1_bright_2_r2,dev_val,D4,1,bright_2,r2,0,731,env-v1.0,bright_2
+D4_s1_cool_r1,dev_val,D4,1,cool,r1,0,714,env-v1.0,cool
+D4_s1_cool_r2,dev_val,D4,1,cool,r2,0,732,env-v1.0,cool
+D4_s1_dim_1_r1,dev_val,D4,1,dim_1,r1,0,714,env-v1.0,dim_1
+D4_s1_dim_1_r2,dev_val,D4,1,dim_1,r2,0,731,env-v1.0,dim_1
+D4_s1_dim_2_r1,dev_val,D4,1,dim_2,r1,0,714,env-v1.0,dim_2
+D4_s1_dim_2_r2,dev_val,D4,1,dim_2,r2,0,732,env-v1.0,dim_2
+D4_s1_dim_3_r1,dev_val,D4,1,dim_3,r1,0,714,env-v1.0,dim_3
+D4_s1_dim_3_r2,dev_val,D4,1,dim_3,r2,0,732,env-v1.0,dim_3
+D4_s1_low_angle_r1,dev_val,D4,1,low_angle,r1,0,714,env-v1.0,low_angle
+D4_s1_low_angle_r2,dev_val,D4,1,low_angle,r2,0,732,env-v1.0,low_angle
+D4_s1_nominal_r1,dev_val,D4,1,nominal,r1,0,714,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D4_s1_nominal_r2,dev_val,D4,1,nominal,r2,0,732,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D4_s1_warm_r1,dev_val,D4,1,warm,r1,0,714,env-v1.0,warm
+D4_s1_warm_r2,dev_val,D4,1,warm,r2,0,731,env-v1.0,warm
+D6_s10_nominal_r1,dev_val,D6,10,nominal,r1,1,1134,env-v1.0,nominal
+D6_s10_nominal_r2,dev_val,D6,10,nominal,r2,1,1041,env-v1.0,nominal
+D7_s0_bright_1_r1,dev_val,D7,0,bright_1,r1,0,296,env-v1.0,bright_1
+D7_s0_bright_1_r2,dev_val,D7,0,bright_1,r2,0,964,env-v1.0,bright_1
+D7_s0_bright_2_r1,dev_val,D7,0,bright_2,r1,0,297,env-v1.0,bright_2
+D7_s0_bright_2_r2,dev_val,D7,0,bright_2,r2,0,964,env-v1.0,bright_2
+D7_s0_cool_r1,dev_val,D7,0,cool,r1,0,296,env-v1.0,cool
+D7_s0_cool_r2,dev_val,D7,0,cool,r2,0,964,env-v1.0,cool
+D7_s0_dim_1_r1,dev_val,D7,0,dim_1,r1,0,296,env-v1.0,dim_1
+D7_s0_dim_1_r2,dev_val,D7,0,dim_1,r2,0,964,env-v1.0,dim_1
+D7_s0_dim_2_r1,dev_val,D7,0,dim_2,r1,0,296,env-v1.0,dim_2
+D7_s0_dim_2_r2,dev_val,D7,0,dim_2,r2,0,964,env-v1.0,dim_2
+D7_s0_dim_3_r1,dev_val,D7,0,dim_3,r1,0,296,env-v1.0,dim_3
+D7_s0_dim_3_r2,dev_val,D7,0,dim_3,r2,0,964,env-v1.0,dim_3
+D7_s0_low_angle_r1,dev_val,D7,0,low_angle,r1,0,296,env-v1.0,low_angle
+D7_s0_low_angle_r2,dev_val,D7,0,low_angle,r2,0,964,env-v1.0,low_angle
+D7_s0_nominal_r1,dev_val,D7,0,nominal,r1,0,296,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D7_s0_nominal_r2,dev_val,D7,0,nominal,r2,0,964,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+D7_s0_warm_r1,dev_val,D7,0,warm,r1,0,296,env-v1.0,warm
+D7_s0_warm_r2,dev_val,D7,0,warm,r2,0,964,env-v1.0,warm
+D8_s10_nominal_r1,dev_val,D8,10,nominal,r1,1,993,env-v1.0,nominal
+D8_s10_nominal_r2,dev_val,D8,10,nominal,r2,1,495,env-v1.0,nominal
+T10_s0_bright_1_r1,test,T10,0,bright_1,r1,0,208,env-v1.0,bright_1
+T10_s0_bright_1_r2,test,T10,0,bright_1,r2,0,242,env-v1.0,bright_1
+T10_s0_bright_2_r1,test,T10,0,bright_2,r1,0,208,env-v1.0,bright_2
+T10_s0_bright_2_r2,test,T10,0,bright_2,r2,0,242,env-v1.0,bright_2
+T10_s0_cool_r1,test,T10,0,cool,r1,0,208,env-v1.0,cool
+T10_s0_cool_r2,test,T10,0,cool,r2,0,242,env-v1.0,cool
+T10_s0_dim_1_r1,test,T10,0,dim_1,r1,0,208,env-v1.0,dim_1
+T10_s0_dim_1_r2,test,T10,0,dim_1,r2,0,242,env-v1.0,dim_1
+T10_s0_dim_2_r1,test,T10,0,dim_2,r1,0,208,env-v1.0,dim_2
+T10_s0_dim_2_r2,test,T10,0,dim_2,r2,0,242,env-v1.0,dim_2
+T10_s0_dim_3_r1,test,T10,0,dim_3,r1,0,208,env-v1.0,dim_3
+T10_s0_dim_3_r2,test,T10,0,dim_3,r2,0,242,env-v1.0,dim_3
+T10_s0_low_angle_r1,test,T10,0,low_angle,r1,0,208,env-v1.0,low_angle
+T10_s0_low_angle_r2,test,T10,0,low_angle,r2,0,243,env-v1.0,low_angle
+T10_s0_nominal_r1,test,T10,0,nominal,r1,0,208,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+T10_s0_nominal_r2,test,T10,0,nominal,r2,0,242,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+T10_s0_warm_r1,test,T10,0,warm,r1,0,208,env-v1.0,warm
+T10_s0_warm_r2,test,T10,0,warm,r2,0,242,env-v1.0,warm
+T10_s10_nominal_r1,test,T10,10,nominal,r1,1,359,env-v1.0,nominal
+T10_s10_nominal_r2,test,T10,10,nominal,r2,1,321,env-v1.0,nominal
+T10_s1_bright_1_r1,test,T10,1,bright_1,r1,0,217,env-v1.0,bright_1
+T10_s1_bright_1_r2,test,T10,1,bright_1,r2,0,236,env-v1.0,bright_1
+T10_s1_bright_2_r1,test,T10,1,bright_2,r1,0,217,env-v1.0,bright_2
+T10_s1_bright_2_r2,test,T10,1,bright_2,r2,0,236,env-v1.0,bright_2
+T10_s1_cool_r1,test,T10,1,cool,r1,0,217,env-v1.0,cool
+T10_s1_cool_r2,test,T10,1,cool,r2,0,236,env-v1.0,cool
+T10_s1_dim_1_r1,test,T10,1,dim_1,r1,0,217,env-v1.0,dim_1
+T10_s1_dim_1_r2,test,T10,1,dim_1,r2,0,236,env-v1.0,dim_1
+T10_s1_dim_2_r1,test,T10,1,dim_2,r1,0,217,env-v1.0,dim_2
+T10_s1_dim_2_r2,test,T10,1,dim_2,r2,0,236,env-v1.0,dim_2
+T10_s1_dim_3_r1,test,T10,1,dim_3,r1,0,217,env-v1.0,dim_3
+T10_s1_dim_3_r2,test,T10,1,dim_3,r2,0,236,env-v1.0,dim_3
+T10_s1_low_angle_r1,test,T10,1,low_angle,r1,0,217,env-v1.0,low_angle
+T10_s1_low_angle_r2,test,T10,1,low_angle,r2,0,236,env-v1.0,low_angle
+T10_s1_nominal_r1,test,T10,1,nominal,r1,0,217,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+T10_s1_nominal_r2,test,T10,1,nominal,r2,0,236,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+T10_s1_warm_r1,test,T10,1,warm,r1,0,217,env-v1.0,warm
+T10_s1_warm_r2,test,T10,1,warm,r2,0,236,env-v1.0,warm
+T11_s0_bright_1_r1,test,T11,0,bright_1,r1,0,903,env-v1.0,bright_1
+T11_s0_bright_1_r2,test,T11,0,bright_1,r2,0,1234,env-v1.0,bright_1
+T11_s0_bright_2_r1,test,T11,0,bright_2,r1,0,903,env-v1.0,bright_2
+T11_s0_bright_2_r2,test,T11,0,bright_2,r2,0,1234,env-v1.0,bright_2
+T11_s0_cool_r1,test,T11,0,cool,r1,0,903,env-v1.0,cool
+T11_s0_cool_r2,test,T11,0,cool,r2,0,1234,env-v1.0,cool
+T11_s0_dim_1_r1,test,T11,0,dim_1,r1,0,903,env-v1.0,dim_1
+T11_s0_dim_1_r2,test,T11,0,dim_1,r2,0,1234,env-v1.0,dim_1
+T11_s0_dim_2_r1,test,T11,0,dim_2,r1,0,903,env-v1.0,dim_2
+T11_s0_dim_2_r2,test,T11,0,dim_2,r2,0,1234,env-v1.0,dim_2
+T11_s0_dim_3_r1,test,T11,0,dim_3,r1,0,903,env-v1.0,dim_3
+T11_s0_dim_3_r2,test,T11,0,dim_3,r2,0,1234,env-v1.0,dim_3
+T11_s0_low_angle_r1,test,T11,0,low_angle,r1,0,903,env-v1.0,low_angle
+T11_s0_low_angle_r2,test,T11,0,low_angle,r2,0,1234,env-v1.0,low_angle
+T11_s0_nominal_r1,test,T11,0,nominal,r1,0,903,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+T11_s0_nominal_r2,test,T11,0,nominal,r2,0,1234,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+T11_s0_warm_r1,test,T11,0,warm,r1,0,903,env-v1.0,warm
+T11_s0_warm_r2,test,T11,0,warm,r2,0,1234,env-v1.0,warm
+T11_s10_nominal_r1,test,T11,10,nominal,r1,1,839,env-v1.0,nominal
+T11_s10_nominal_r2,test,T11,10,nominal,r2,1,1059,env-v1.0,nominal
+T11_s1_bright_1_r1,test,T11,1,bright_1,r1,0,892,env-v1.0,bright_1
+T11_s1_bright_1_r2,test,T11,1,bright_1,r2,0,1214,env-v1.0,bright_1
+T11_s1_bright_2_r1,test,T11,1,bright_2,r1,0,893,env-v1.0,bright_2
+T11_s1_bright_2_r2,test,T11,1,bright_2,r2,0,1214,env-v1.0,bright_2
+T11_s1_cool_r1,test,T11,1,cool,r1,0,893,env-v1.0,cool
+T11_s1_cool_r2,test,T11,1,cool,r2,0,1214,env-v1.0,cool
+T11_s1_dim_1_r1,test,T11,1,dim_1,r1,0,893,env-v1.0,dim_1
+T11_s1_dim_1_r2,test,T11,1,dim_1,r2,0,1214,env-v1.0,dim_1
+T11_s1_dim_2_r1,test,T11,1,dim_2,r1,0,892,env-v1.0,dim_2
+T11_s1_dim_2_r2,test,T11,1,dim_2,r2,0,1214,env-v1.0,dim_2
+T11_s1_dim_3_r1,test,T11,1,dim_3,r1,0,893,env-v1.0,dim_3
+T11_s1_dim_3_r2,test,T11,1,dim_3,r2,0,1214,env-v1.0,dim_3
+T11_s1_low_angle_r1,test,T11,1,low_angle,r1,0,893,env-v1.0,low_angle
+T11_s1_low_angle_r2,test,T11,1,low_angle,r2,0,1214,env-v1.0,low_angle
+T11_s1_nominal_r1,test,T11,1,nominal,r1,0,892,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+T11_s1_nominal_r2,test,T11,1,nominal,r2,0,1214,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+T11_s1_warm_r1,test,T11,1,warm,r1,0,892,env-v1.0,warm
+T11_s1_warm_r2,test,T11,1,warm,r2,0,1214,env-v1.0,warm
+T6_s0_bright_1_r1,test,T6,0,bright_1,r1,0,1142,env-v1.0,bright_1
+T6_s0_bright_1_r2,test,T6,0,bright_1,r2,0,386,env-v1.0,bright_1
+T6_s0_bright_2_r1,test,T6,0,bright_2,r1,0,1142,env-v1.0,bright_2
+T6_s0_bright_2_r2,test,T6,0,bright_2,r2,0,386,env-v1.0,bright_2
+T6_s0_cool_r1,test,T6,0,cool,r1,0,1142,env-v1.0,cool
+T6_s0_cool_r2,test,T6,0,cool,r2,0,386,env-v1.0,cool
+T6_s0_dim_1_r1,test,T6,0,dim_1,r1,0,1142,env-v1.0,dim_1
+T6_s0_dim_1_r2,test,T6,0,dim_1,r2,0,386,env-v1.0,dim_1
+T6_s0_dim_2_r1,test,T6,0,dim_2,r1,0,1142,env-v1.0,dim_2
+T6_s0_dim_2_r2,test,T6,0,dim_2,r2,0,386,env-v1.0,dim_2
+T6_s0_dim_3_r1,test,T6,0,dim_3,r1,0,1142,env-v1.0,dim_3
+T6_s0_dim_3_r2,test,T6,0,dim_3,r2,0,386,env-v1.0,dim_3
+T6_s0_low_angle_r1,test,T6,0,low_angle,r1,0,1142,env-v1.0,low_angle
+T6_s0_low_angle_r2,test,T6,0,low_angle,r2,0,386,env-v1.0,low_angle
+T6_s0_nominal_r1,test,T6,0,nominal,r1,0,1142,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+T6_s0_nominal_r2,test,T6,0,nominal,r2,0,386,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+T6_s0_warm_r1,test,T6,0,warm,r1,0,1142,env-v1.0,warm
+T6_s0_warm_r2,test,T6,0,warm,r2,0,386,env-v1.0,warm
+T6_s10_nominal_r1,test,T6,10,nominal,r1,1,1025,env-v1.0,nominal
+T6_s10_nominal_r2,test,T6,10,nominal,r2,1,464,env-v1.0,nominal
+T6_s1_bright_1_r1,test,T6,1,bright_1,r1,0,1152,env-v1.0,bright_1
+T6_s1_bright_1_r2,test,T6,1,bright_1,r2,0,373,env-v1.0,bright_1
+T6_s1_bright_2_r1,test,T6,1,bright_2,r1,0,1152,env-v1.0,bright_2
+T6_s1_bright_2_r2,test,T6,1,bright_2,r2,0,373,env-v1.0,bright_2
+T6_s1_cool_r1,test,T6,1,cool,r1,0,1152,env-v1.0,cool
+T6_s1_cool_r2,test,T6,1,cool,r2,0,373,env-v1.0,cool
+T6_s1_dim_1_r1,test,T6,1,dim_1,r1,0,1152,env-v1.0,dim_1
+T6_s1_dim_1_r2,test,T6,1,dim_1,r2,0,374,env-v1.0,dim_1
+T6_s1_dim_2_r1,test,T6,1,dim_2,r1,0,1152,env-v1.0,dim_2
+T6_s1_dim_2_r2,test,T6,1,dim_2,r2,0,374,env-v1.0,dim_2
+T6_s1_dim_3_r1,test,T6,1,dim_3,r1,0,1152,env-v1.0,dim_3
+T6_s1_dim_3_r2,test,T6,1,dim_3,r2,0,373,env-v1.0,dim_3
+T6_s1_low_angle_r1,test,T6,1,low_angle,r1,0,1152,env-v1.0,low_angle
+T6_s1_low_angle_r2,test,T6,1,low_angle,r2,0,374,env-v1.0,low_angle
+T6_s1_nominal_r1,test,T6,1,nominal,r1,0,1152,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+T6_s1_nominal_r2,test,T6,1,nominal,r2,0,374,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+T6_s1_warm_r1,test,T6,1,warm,r1,0,1152,env-v1.0,warm
+T6_s1_warm_r2,test,T6,1,warm,r2,0,374,env-v1.0,warm
+T7_s0_bright_1_r1,test,T7,0,bright_1,r1,0,433,env-v1.0,bright_1
+T7_s0_bright_1_r2,test,T7,0,bright_1,r2,0,381,env-v1.0,bright_1
+T7_s0_bright_2_r1,test,T7,0,bright_2,r1,0,433,env-v1.0,bright_2
+T7_s0_bright_2_r2,test,T7,0,bright_2,r2,0,381,env-v1.0,bright_2
+T7_s0_cool_r1,test,T7,0,cool,r1,0,433,env-v1.0,cool
+T7_s0_cool_r2,test,T7,0,cool,r2,0,381,env-v1.0,cool
+T7_s0_dim_1_r1,test,T7,0,dim_1,r1,0,433,env-v1.0,dim_1
+T7_s0_dim_1_r2,test,T7,0,dim_1,r2,0,381,env-v1.0,dim_1
+T7_s0_dim_2_r1,test,T7,0,dim_2,r1,0,433,env-v1.0,dim_2
+T7_s0_dim_2_r2,test,T7,0,dim_2,r2,0,381,env-v1.0,dim_2
+T7_s0_dim_3_r1,test,T7,0,dim_3,r1,0,433,env-v1.0,dim_3
+T7_s0_dim_3_r2,test,T7,0,dim_3,r2,0,381,env-v1.0,dim_3
+T7_s0_low_angle_r1,test,T7,0,low_angle,r1,0,433,env-v1.0,low_angle
+T7_s0_low_angle_r2,test,T7,0,low_angle,r2,0,381,env-v1.0,low_angle
+T7_s0_nominal_r1,test,T7,0,nominal,r1,0,433,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+T7_s0_nominal_r2,test,T7,0,nominal,r2,0,381,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+T7_s0_warm_r1,test,T7,0,warm,r1,0,433,env-v1.0,warm
+T7_s0_warm_r2,test,T7,0,warm,r2,0,381,env-v1.0,warm
+T7_s10_nominal_r1,test,T7,10,nominal,r1,1,539,env-v1.0,nominal
+T7_s10_nominal_r2,test,T7,10,nominal,r2,1,475,env-v1.0,nominal
+T7_s1_bright_1_r1,test,T7,1,bright_1,r1,0,442,env-v1.0,bright_1
+T7_s1_bright_1_r2,test,T7,1,bright_1,r2,0,379,env-v1.0,bright_1
+T7_s1_bright_2_r1,test,T7,1,bright_2,r1,0,442,env-v1.0,bright_2
+T7_s1_bright_2_r2,test,T7,1,bright_2,r2,0,379,env-v1.0,bright_2
+T7_s1_cool_r1,test,T7,1,cool,r1,0,442,env-v1.0,cool
+T7_s1_cool_r2,test,T7,1,cool,r2,0,379,env-v1.0,cool
+T7_s1_dim_1_r1,test,T7,1,dim_1,r1,0,442,env-v1.0,dim_1
+T7_s1_dim_1_r2,test,T7,1,dim_1,r2,0,379,env-v1.0,dim_1
+T7_s1_dim_2_r1,test,T7,1,dim_2,r1,0,442,env-v1.0,dim_2
+T7_s1_dim_2_r2,test,T7,1,dim_2,r2,0,379,env-v1.0,dim_2
+T7_s1_dim_3_r1,test,T7,1,dim_3,r1,0,442,env-v1.0,dim_3
+T7_s1_dim_3_r2,test,T7,1,dim_3,r2,0,379,env-v1.0,dim_3
+T7_s1_low_angle_r1,test,T7,1,low_angle,r1,0,442,env-v1.0,low_angle
+T7_s1_low_angle_r2,test,T7,1,low_angle,r2,0,379,env-v1.0,low_angle
+T7_s1_nominal_r1,test,T7,1,nominal,r1,0,442,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+T7_s1_nominal_r2,test,T7,1,nominal,r2,0,379,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+T7_s1_warm_r1,test,T7,1,warm,r1,0,442,env-v1.0,warm
+T7_s1_warm_r2,test,T7,1,warm,r2,0,379,env-v1.0,warm
+T8_s0_bright_1_r1,test,T8,0,bright_1,r1,0,780,env-v1.0,bright_1
+T8_s0_bright_1_r2,test,T8,0,bright_1,r2,0,1023,env-v1.0,bright_1
+T8_s0_bright_2_r1,test,T8,0,bright_2,r1,0,780,env-v1.0,bright_2
+T8_s0_bright_2_r2,test,T8,0,bright_2,r2,0,1023,env-v1.0,bright_2
+T8_s0_cool_r1,test,T8,0,cool,r1,0,780,env-v1.0,cool
+T8_s0_cool_r2,test,T8,0,cool,r2,0,1023,env-v1.0,cool
+T8_s0_dim_1_r1,test,T8,0,dim_1,r1,0,780,env-v1.0,dim_1
+T8_s0_dim_1_r2,test,T8,0,dim_1,r2,0,1023,env-v1.0,dim_1
+T8_s0_dim_2_r1,test,T8,0,dim_2,r1,0,780,env-v1.0,dim_2
+T8_s0_dim_2_r2,test,T8,0,dim_2,r2,0,1023,env-v1.0,dim_2
+T8_s0_dim_3_r1,test,T8,0,dim_3,r1,0,780,env-v1.0,dim_3
+T8_s0_dim_3_r2,test,T8,0,dim_3,r2,0,1023,env-v1.0,dim_3
+T8_s0_low_angle_r1,test,T8,0,low_angle,r1,0,780,env-v1.0,low_angle
+T8_s0_low_angle_r2,test,T8,0,low_angle,r2,0,1023,env-v1.0,low_angle
+T8_s0_nominal_r1,test,T8,0,nominal,r1,0,780,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+T8_s0_nominal_r2,test,T8,0,nominal,r2,0,1023,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+T8_s0_warm_r1,test,T8,0,warm,r1,0,780,env-v1.0,warm
+T8_s0_warm_r2,test,T8,0,warm,r2,0,1023,env-v1.0,warm
+T8_s10_nominal_r1,test,T8,10,nominal,r1,1,820,env-v1.0,nominal
+T8_s10_nominal_r2,test,T8,10,nominal,r2,1,929,env-v1.0,nominal
+T8_s1_bright_1_r1,test,T8,1,bright_1,r1,0,793,env-v1.0,bright_1
+T8_s1_bright_1_r2,test,T8,1,bright_1,r2,0,1040,env-v1.0,bright_1
+T8_s1_bright_2_r1,test,T8,1,bright_2,r1,0,793,env-v1.0,bright_2
+T8_s1_bright_2_r2,test,T8,1,bright_2,r2,0,1040,env-v1.0,bright_2
+T8_s1_cool_r1,test,T8,1,cool,r1,0,793,env-v1.0,cool
+T8_s1_cool_r2,test,T8,1,cool,r2,0,1040,env-v1.0,cool
+T8_s1_dim_1_r1,test,T8,1,dim_1,r1,0,793,env-v1.0,dim_1
+T8_s1_dim_1_r2,test,T8,1,dim_1,r2,0,1040,env-v1.0,dim_1
+T8_s1_dim_2_r1,test,T8,1,dim_2,r1,0,793,env-v1.0,dim_2
+T8_s1_dim_2_r2,test,T8,1,dim_2,r2,0,1040,env-v1.0,dim_2
+T8_s1_dim_3_r1,test,T8,1,dim_3,r1,0,793,env-v1.0,dim_3
+T8_s1_dim_3_r2,test,T8,1,dim_3,r2,0,1040,env-v1.0,dim_3
+T8_s1_low_angle_r1,test,T8,1,low_angle,r1,0,793,env-v1.0,low_angle
+T8_s1_low_angle_r2,test,T8,1,low_angle,r2,0,1040,env-v1.0,low_angle
+T8_s1_nominal_r1,test,T8,1,nominal,r1,0,793,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+T8_s1_nominal_r2,test,T8,1,nominal,r2,0,1040,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+T8_s1_warm_r1,test,T8,1,warm,r1,0,793,env-v1.0,warm
+T8_s1_warm_r2,test,T8,1,warm,r2,0,1040,env-v1.0,warm
+T9_s0_bright_1_r1,test,T9,0,bright_1,r1,0,307,env-v1.0,bright_1
+T9_s0_bright_1_r2,test,T9,0,bright_1,r2,0,1065,env-v1.0,bright_1
+T9_s0_bright_2_r1,test,T9,0,bright_2,r1,0,307,env-v1.0,bright_2
+T9_s0_bright_2_r2,test,T9,0,bright_2,r2,0,1065,env-v1.0,bright_2
+T9_s0_cool_r1,test,T9,0,cool,r1,0,307,env-v1.0,cool
+T9_s0_cool_r2,test,T9,0,cool,r2,0,1065,env-v1.0,cool
+T9_s0_dim_1_r1,test,T9,0,dim_1,r1,0,307,env-v1.0,dim_1
+T9_s0_dim_1_r2,test,T9,0,dim_1,r2,0,1065,env-v1.0,dim_1
+T9_s0_dim_2_r1,test,T9,0,dim_2,r1,0,307,env-v1.0,dim_2
+T9_s0_dim_2_r2,test,T9,0,dim_2,r2,0,1065,env-v1.0,dim_2
+T9_s0_dim_3_r1,test,T9,0,dim_3,r1,0,307,env-v1.0,dim_3
+T9_s0_dim_3_r2,test,T9,0,dim_3,r2,0,1065,env-v1.0,dim_3
+T9_s0_low_angle_r1,test,T9,0,low_angle,r1,0,307,env-v1.0,low_angle
+T9_s0_low_angle_r2,test,T9,0,low_angle,r2,0,1065,env-v1.0,low_angle
+T9_s0_nominal_r1,test,T9,0,nominal,r1,0,307,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+T9_s0_nominal_r2,test,T9,0,nominal,r2,0,1065,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+T9_s0_warm_r1,test,T9,0,warm,r1,0,307,env-v1.0,warm
+T9_s0_warm_r2,test,T9,0,warm,r2,0,1065,env-v1.0,warm
+T9_s10_nominal_r1,test,T9,10,nominal,r1,1,392,env-v1.0,nominal
+T9_s10_nominal_r2,test,T9,10,nominal,r2,1,1029,env-v1.0,nominal
+T9_s1_bright_1_r1,test,T9,1,bright_1,r1,0,292,env-v1.0,bright_1
+T9_s1_bright_1_r2,test,T9,1,bright_1,r2,0,1040,env-v1.0,bright_1
+T9_s1_bright_2_r1,test,T9,1,bright_2,r1,0,292,env-v1.0,bright_2
+T9_s1_bright_2_r2,test,T9,1,bright_2,r2,0,1040,env-v1.0,bright_2
+T9_s1_cool_r1,test,T9,1,cool,r1,0,292,env-v1.0,cool
+T9_s1_cool_r2,test,T9,1,cool,r2,0,1040,env-v1.0,cool
+T9_s1_dim_1_r1,test,T9,1,dim_1,r1,0,292,env-v1.0,dim_1
+T9_s1_dim_1_r2,test,T9,1,dim_1,r2,0,1040,env-v1.0,dim_1
+T9_s1_dim_2_r1,test,T9,1,dim_2,r1,0,292,env-v1.0,dim_2
+T9_s1_dim_2_r2,test,T9,1,dim_2,r2,0,1040,env-v1.0,dim_2
+T9_s1_dim_3_r1,test,T9,1,dim_3,r1,0,292,env-v1.0,dim_3
+T9_s1_dim_3_r2,test,T9,1,dim_3,r2,0,1040,env-v1.0,dim_3
+T9_s1_low_angle_r1,test,T9,1,low_angle,r1,0,292,env-v1.0,low_angle
+T9_s1_low_angle_r2,test,T9,1,low_angle,r2,0,1040,env-v1.0,low_angle
+T9_s1_nominal_r1,test,T9,1,nominal,r1,0,292,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+T9_s1_nominal_r2,test,T9,1,nominal,r2,0,1040,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+T9_s1_warm_r1,test,T9,1,warm,r1,0,292,env-v1.0,warm
+T9_s1_warm_r2,test,T9,1,warm,r2,0,1040,env-v1.0,warm
+fixed_s0_bright_1_r1,test,fixed,0,bright_1,r1,0,418,env-v1.0,bright_1
+fixed_s0_bright_1_r2,test,fixed,0,bright_1,r2,0,402,env-v1.0,bright_1
+fixed_s0_bright_2_r1,test,fixed,0,bright_2,r1,0,418,env-v1.0,bright_2
+fixed_s0_bright_2_r2,test,fixed,0,bright_2,r2,0,402,env-v1.0,bright_2
+fixed_s0_cool_r1,test,fixed,0,cool,r1,0,418,env-v1.0,cool
+fixed_s0_cool_r2,test,fixed,0,cool,r2,0,402,env-v1.0,cool
+fixed_s0_dim_1_r1,test,fixed,0,dim_1,r1,0,418,env-v1.0,dim_1
+fixed_s0_dim_1_r2,test,fixed,0,dim_1,r2,0,402,env-v1.0,dim_1
+fixed_s0_dim_2_r1,test,fixed,0,dim_2,r1,0,418,env-v1.0,dim_2
+fixed_s0_dim_2_r2,test,fixed,0,dim_2,r2,0,402,env-v1.0,dim_2
+fixed_s0_dim_3_r1,test,fixed,0,dim_3,r1,0,418,env-v1.0,dim_3
+fixed_s0_dim_3_r2,test,fixed,0,dim_3,r2,0,402,env-v1.0,dim_3
+fixed_s0_low_angle_r1,test,fixed,0,low_angle,r1,0,418,env-v1.0,low_angle
+fixed_s0_low_angle_r2,test,fixed,0,low_angle,r2,0,402,env-v1.0,low_angle
+fixed_s0_nominal_r1,test,fixed,0,nominal,r1,0,418,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+fixed_s0_nominal_r2,test,fixed,0,nominal,r2,0,402,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+fixed_s0_warm_r1,test,fixed,0,warm,r1,0,418,env-v1.0,warm
+fixed_s0_warm_r2,test,fixed,0,warm,r2,0,402,env-v1.0,warm
+fixed_s10_nominal_r1,test,fixed,10,nominal,r1,1,543,env-v1.0,nominal
+fixed_s10_nominal_r2,test,fixed,10,nominal,r2,1,466,env-v1.0,nominal
+fixed_s1_bright_1_r1,test,fixed,1,bright_1,r1,0,395,env-v1.0,bright_1
+fixed_s1_bright_1_r2,test,fixed,1,bright_1,r2,0,389,env-v1.0,bright_1
+fixed_s1_bright_2_r1,test,fixed,1,bright_2,r1,0,395,env-v1.0,bright_2
+fixed_s1_bright_2_r2,test,fixed,1,bright_2,r2,0,389,env-v1.0,bright_2
+fixed_s1_cool_r1,test,fixed,1,cool,r1,0,395,env-v1.0,cool
+fixed_s1_cool_r2,test,fixed,1,cool,r2,0,389,env-v1.0,cool
+fixed_s1_dim_1_r1,test,fixed,1,dim_1,r1,0,396,env-v1.0,dim_1
+fixed_s1_dim_1_r2,test,fixed,1,dim_1,r2,0,389,env-v1.0,dim_1
+fixed_s1_dim_2_r1,test,fixed,1,dim_2,r1,0,396,env-v1.0,dim_2
+fixed_s1_dim_2_r2,test,fixed,1,dim_2,r2,0,389,env-v1.0,dim_2
+fixed_s1_dim_3_r1,test,fixed,1,dim_3,r1,0,396,env-v1.0,dim_3
+fixed_s1_dim_3_r2,test,fixed,1,dim_3,r2,0,389,env-v1.0,dim_3
+fixed_s1_low_angle_r1,test,fixed,1,low_angle,r1,0,395,env-v1.0,low_angle
+fixed_s1_low_angle_r2,test,fixed,1,low_angle,r2,0,389,env-v1.0,low_angle
+fixed_s1_nominal_r1,test,fixed,1,nominal,r1,0,395,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+fixed_s1_nominal_r2,test,fixed,1,nominal,r2,0,389,env-v1.0,nominal noise_1 noise_2 noise_3 blur_1 blur_2 blur_3 hue_+5 hue_+10 hue_-5 hue_-10 jpeg_30 jpeg_10
+fixed_s1_warm_r1,test,fixed,1,warm,r1,0,395,env-v1.0,warm
+fixed_s1_warm_r2,test,fixed,1,warm,r2,0,389,env-v1.0,warm

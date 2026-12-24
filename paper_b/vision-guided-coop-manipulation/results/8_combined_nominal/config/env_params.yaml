@@ -1,0 +1,87 @@
+world:
+  name: coop
+  step: 0.001
+  real_time_factor: 1.0
+  ambient: 0.35
+  sun:
+    diffuse: 0.8
+    direction:
+    - 0.0
+    - 0.35
+    - -0.9
+  fill:
+    diffuse: 0.45
+box:
+  size:
+  - 0.4
+  - 0.25
+  - 0.22
+cylinder:
+  length: 1.2
+  radius: 0.025
+  inner_radius: 0.019
+  mass: 0.4
+  band_length: 0.12
+  rim_length: 0.012
+  z: 0.245
+labels:
+  blue_left: 1
+  blue_right: 2
+  red_left: 3
+  red_right: 4
+  body: 5
+  box: 6
+camera:
+  width: 1280
+  height: 720
+  rate: 15
+  hfov: 2.0944
+  noise_std: 0.007
+  x: 0.16
+  z: 0.185
+  pitch: 0.0
+robot:
+  body:
+  - 0.32
+  - 0.24
+  - 0.14
+  mass: 3.0
+  shoulder:
+  - 0.04
+  - 0.22
+  upper: 0.15
+  fore: 0.15
+  finger:
+    length: 0.05
+    centre: 0.07
+  max_gap: 0.12
+  finger_force: 8.0
+arm_poses:
+  stow:
+  - 0.06
+  - 0.42
+  above:
+  - 0.235
+  - 0.345
+  grasp:
+  - 0.235
+  - 0.245
+  lift:
+  - 0.235
+  - 0.345
+  place:
+  - 0.235
+  - 0.045
+gripper_closed:
+  open: 0.0
+  grip: 0.6
+  release: 0.0
+start_pose:
+  r1:
+    x: -0.38
+    y: -0.55
+    yaw: 1.5707963
+  r2:
+    x: 0.38
+    y: -0.55
+    yaw: 1.5707963

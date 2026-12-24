@@ -1,0 +1,184 @@
+{
+  "topics": {
+    "pass": true,
+    "/r1/camera/image": {
+      "hz_sim": 15.0,
+      "rtf": 0.71
+    },
+    "/r1/seg/labels_map": {
+      "hz_sim": 15.0,
+      "rtf": 0.71
+    },
+    "/r1/camera/camera_info": {
+      "hz_sim": 15.0,
+      "rtf": 0.72
+    },
+    "/r2/camera/image": {
+      "hz_sim": 15.0,
+      "rtf": 0.72
+    },
+    "/r2/seg/labels_map": {
+      "hz_sim": 15.0,
+      "rtf": 0.71
+    },
+    "/r2/camera/camera_info": {
+      "hz_sim": 15.0,
+      "rtf": 0.72
+    }
+  },
+  "views": {
+    "pass": true,
+    "start_r1_blue": {
+      "px": 5753,
+      "cx": 491.6,
+      "cy": 302.4,
+      "hsv": [
+        106.0,
+        193.0,
+        120.0
+      ]
+    },
+    "start_r2_blue": {
+      "px": 5753,
+      "cx": 787.4,
+      "cy": 302.4,
+      "hsv": [
+        106.0,
+        192.0,
+        120.0
+      ]
+    },
+    "phase2_r1_red": {
+      "px": 2150,
+      "cx": 1226.7,
+      "cy": 302.4,
+      "hsv": [
+        0.0,
+        199.0,
+        162.0
+      ]
+    },
+    "phase2_r2_red": {
+      "px": 2150,
+      "cx": 52.3,
+      "cy": 302.4,
+      "hsv": [
+        0.0,
+        199.0,
+        162.0
+      ]
+    },
+    "turned_r1_red": {
+      "px": 412,
+      "cx": 641.9,
+      "cy": 326.2,
+      "hsv": [
+        0.0,
+        199.0,
+        162.0
+      ]
+    },
+    "turned_r2_red": {
+      "px": 412,
+      "cx": 637.1,
+      "cy": 326.2,
+      "hsv": [
+        0.0,
+        199.0,
+        162.0
+      ]
+    },
+    "noise_std": {
+      "measured": 1.8,
+      "expected": 1.79
+    }
+  },
+  "separate": {
+    "pass": true,
+    "r1": {
+      "sideways_m": 0.199,
+      "yaw_during_sideways": 0.0,
+      "turned_rad": 0.581,
+      "closed_gap_m": 0.048,
+      "other_robot_max_change": 0.0
+    },
+    "r2": {
+      "sideways_m": 0.199,
+      "yaw_during_sideways": 0.0,
+      "turned_rad": 0.579,
+      "closed_gap_m": 0.048,
+      "other_robot_max_change": 0.0
+    }
+  },
+  "drift": {
+    "pass": true,
+    "after_reset": [
+      0.0,
+      -0.0,
+      0.245,
+      0.0
+    ],
+    "moved_mm_in_20s": 0.0
+  },
+  "grasp": {
+    "pass": true,
+    "moved_by_arm_mm": 0.0,
+    "moved_by_closing_mm": 0.02,
+    "jump_at_attach_mm": 0.0,
+    "lift_mm": 100.0,
+    "hold_jitter_mm": 0.0,
+    "carry_z_range_mm": 0.0,
+    "max_pitch_deg": 0.0,
+    "carried_m": 0.997,
+    "yaw_change_deg": 0.0,
+    "z_after_release_m": 0.024
+  },
+  "grasp_oblique": {
+    "pass": true,
+    "30deg": {
+      "ok": true,
+      "moved_by_arm_mm": 0.0,
+      "moved_by_closing_mm": 11.56,
+      "jump_at_attach_mm": 0.0,
+      "lift_mm": 100.0,
+      "hold_jitter_mm": 0.0,
+      "carry_z_range_mm": 0.0,
+      "max_pitch_deg": 0.0,
+      "carried_m": 0.998,
+      "yaw_change_deg": 0.0,
+      "z_after_release_m": 0.024
+    },
+    "42deg": {
+      "ok": true,
+      "moved_by_arm_mm": 2.53,
+      "moved_by_closing_mm": 15.43,
+      "jump_at_attach_mm": 0.0,
+      "lift_mm": 100.0,
+      "hold_jitter_mm": 0.001,
+      "carry_z_range_mm": 0.0,
+      "max_pitch_deg": 0.0,
+      "carried_m": 0.995,
+      "yaw_change_deg": 0.0,
+      "z_after_release_m": 0.024
+    }
+  },
+  "reset": {
+    "pass": true,
+    "resets": 20,
+    "max_error_mm": {
+      "cylinder": 0.0,
+      "r1": 0.003,
+      "r2": 0.003
+    },
+    "spread_mm": {
+      "cylinder": 0.0,
+      "r1": 0.007,
+      "r2": 0.007
+    },
+    "max_yaw_error_deg": {
+      "cylinder": 0.0,
+      "r1": 0.001,
+      "r2": 0.001
+    }
+  }
+}

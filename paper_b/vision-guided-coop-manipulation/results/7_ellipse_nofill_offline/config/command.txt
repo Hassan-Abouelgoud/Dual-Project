@@ -1,0 +1,2 @@
+--pipeline configs/pipelines/s7_ellipse.yaml --split dev_val --conditions nominal dim_1 dim_2 noise_2 noise_3 blur_3 --workers 10 --out results/7_ellipse_offline
+environment env-v1.1, vision ab43fcc+modified

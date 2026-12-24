@@ -1,0 +1,1 @@
+run_parallel --workers 2 --seeds 0 --pipeline configs/pipelines/s6_hsv.yaml --conditions dim_1 dim_2 --out results/6_hsv_in_loop

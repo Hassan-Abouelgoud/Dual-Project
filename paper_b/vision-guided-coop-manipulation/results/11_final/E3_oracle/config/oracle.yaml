@@ -1,0 +1,15 @@
+# Perfect vision (upper bound): true masks and distances, with the baseline controller.
+name: oracle
+pipeline:
+  class: coop_vision.oracle.OraclePipeline
+  params: {min_pixels: 5}         # fewer pixels than this = not visible
+controller:
+  class: coop_vision.baseline_controller.BaselineController
+  params:
+    image_centre: 640
+    lateral_speed: 0.07           # m/s (paper)
+    absent_frames: 8              # paper
+    forward_speed: 0.05           # m/s (D20)
+    kp: 0.003                     # rad/(px s) (paper)
+    search_yaw_rate: 0.5          # rad/s (D21)
+    stop: {distance: 0.1453}      # m, the robot then stands at the target of 0.14 m (D42)

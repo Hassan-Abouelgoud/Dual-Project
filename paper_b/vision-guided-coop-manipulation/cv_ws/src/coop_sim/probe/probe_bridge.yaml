@@ -1,0 +1,89 @@
+# ros_gz_bridge config for the Stage 0 probe world.
+# Loaded by probe.launch.py through parameter_bridge's config_file parameter.
+
+- ros_topic_name: "/clock"
+  gz_topic_name: "/clock"
+  ros_type_name: "rosgraph_msgs/msg/Clock"
+  gz_type_name: "gz.msgs.Clock"
+  direction: GZ_TO_ROS
+
+# C4: true pose of each moving model (PosePublisher system), with sim-time stamps.
+# /world/probe/dynamic_pose/info is not used: the bridge drops its names and stamps.
+- ros_topic_name: "/model/pipe/pose"
+  gz_topic_name: "/model/pipe/pose"
+  ros_type_name: "tf2_msgs/msg/TFMessage"
+  gz_type_name: "gz.msgs.Pose_V"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/model/robot1/pose"
+  gz_topic_name: "/model/robot1/pose"
+  ros_type_name: "tf2_msgs/msg/TFMessage"
+  gz_type_name: "gz.msgs.Pose_V"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/model/robot2/pose"
+  gz_topic_name: "/model/robot2/pose"
+  ros_type_name: "tf2_msgs/msg/TFMessage"
+  gz_type_name: "gz.msgs.Pose_V"
+  direction: GZ_TO_ROS
+
+# ---- robot1: RGB, camera_info, segmentation, motion, attach/detach -------
+- ros_topic_name: "/robot1/camera/image"
+  gz_topic_name: "/robot1/camera/image"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+  lazy: false
+- ros_topic_name: "/robot1/camera/camera_info"
+  gz_topic_name: "/robot1/camera/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "gz.msgs.CameraInfo"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/robot1/seg/labels_map"
+  gz_topic_name: "/robot1/seg/labels_map"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+  lazy: false
+- ros_topic_name: "/robot1/seg/colored_map"
+  gz_topic_name: "/robot1/seg/colored_map"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/model/robot1/cmd_vel"
+  gz_topic_name: "/model/robot1/cmd_vel"
+  ros_type_name: "geometry_msgs/msg/Twist"
+  gz_type_name: "gz.msgs.Twist"
+  direction: ROS_TO_GZ
+- ros_topic_name: "/robot1/attach"
+  gz_topic_name: "/robot1/attach"
+  ros_type_name: "std_msgs/msg/Empty"
+  gz_type_name: "gz.msgs.Empty"
+  direction: ROS_TO_GZ
+- ros_topic_name: "/robot1/detach"
+  gz_topic_name: "/robot1/detach"
+  ros_type_name: "std_msgs/msg/Empty"
+  gz_type_name: "gz.msgs.Empty"
+  direction: ROS_TO_GZ
+
+# ---- robot2: RGB + segmentation (C3 load), motion (C9) --------------------
+- ros_topic_name: "/robot2/camera/image"
+  gz_topic_name: "/robot2/camera/image"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+  lazy: false
+- ros_topic_name: "/robot2/camera/camera_info"
+  gz_topic_name: "/robot2/camera/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "gz.msgs.CameraInfo"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/robot2/seg/labels_map"
+  gz_topic_name: "/robot2/seg/labels_map"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+  lazy: false
+- ros_topic_name: "/model/robot2/cmd_vel"
+  gz_topic_name: "/model/robot2/cmd_vel"
+  ros_type_name: "geometry_msgs/msg/Twist"
+  gz_type_name: "gz.msgs.Twist"
+  direction: ROS_TO_GZ

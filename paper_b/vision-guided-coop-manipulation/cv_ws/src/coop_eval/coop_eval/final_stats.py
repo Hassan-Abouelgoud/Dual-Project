@@ -100,11 +100,13 @@ def per_sequence(frames):
     f = frames
     rows = []
     for (sid, cond), g in f.groupby(["sequence_id", "condition"]):
-        vis, inv = g[g.visible == 1], g[g.visible == 0]
-        hit = vis[vis.detected == 1]
+        # the definitions of coop_eval.evaluate.summarise: a detection is a hit within 20 px, a false positive
+        # is a detection while the cue is truly absent (0 px); cues of 1 to 49 px count as neither
+        vis, absent = g[g.visible == 1], g[g.true_area == 0]
+        hit = vis[vis.hit == 1]
         rows.append({"sequence_id": sid, "condition": cond,
-                     "detection_rate": vis.detected.mean() if len(vis) else np.nan,
-                     "false_positive_rate": inv.detected.mean() if len(inv) else np.nan,
+                     "detection_rate": vis.hit.mean() if len(vis) else np.nan,
+                     "false_positive_rate": absent.detected.mean() if len(absent) else np.nan,
                      "centroid_error_median": hit.centroid_error.median() if len(hit) else np.nan,
                      "iou_mean": vis.iou.mean() if len(vis) else np.nan})
     return pd.DataFrame(rows)

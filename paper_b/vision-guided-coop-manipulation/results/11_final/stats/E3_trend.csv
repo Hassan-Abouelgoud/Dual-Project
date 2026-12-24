@@ -1,0 +1,4 @@
+pipeline,trials,slope_s_per_m,intercept_s,r,slope_ci_low,slope_ci_high
+baseline,6,35.3941,-0.2783,0.9997,33.4083,36.2499
+improved,6,35.7848,-0.382,0.9996,33.4076,36.8089
+oracle,6,35.4777,-0.2803,0.9998,33.7579,36.1728

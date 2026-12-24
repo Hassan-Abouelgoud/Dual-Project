@@ -1,0 +1,1 @@
+run_parallel --workers 2 --final --pipeline configs/pipelines/baseline.yaml --poses fixed --conditions dim_1 dim_2 noise_2 blur_2 blur_3 --seeds 0 --out results/11_final/E4_baseline

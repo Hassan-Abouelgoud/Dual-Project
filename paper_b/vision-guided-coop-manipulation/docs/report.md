@@ -50,7 +50,7 @@ dark (`dim_2`: 0 % detection), losing the far rim under blur, stopping too close
 | Preprocessing and segmentation (6) | 16: CLAHE, grey world, gamma, Gaussian, median, bilateral, downscale; HSV retune, Lab, YCrCb, Otsu, k-means, back-projection, morphology, contour filter, ROI | `s6_median` (5×5), `s6_hsv` (S ≥ 100, V ≥ 20) |
 | Feature estimation (7) | 11: subpixel, weighted centroid, exponential smoothing, Kalman, hysteresis, confidence, minimum area; area model, ellipse, known size, Kalman distance | `s7_ellipse`, later removed in Stage 10 |
 | Vision-based control (8) | 5: P-control in Phase 1, gain and speed scheduling, hysteresis stop, combined yaw and approach | none (the baseline controller is already at the speed caps) |
-| Learned detector (9) | skipped by the team, pending the TA (T3, D84) | — |
+| Learned detector (9) | skipped by the team (D84, D90) | — |
 
 Each technique was tuned on `dev_tune`, scored offline on `dev_val` and, if it won, run in the loop on the eight
 development poses (short protocol, D62).
@@ -126,6 +126,6 @@ the area stop was already right, so the estimator was removed (D85, D86).
   fails on half the poses for both pipelines (the far robot loses the rim). A blur-aware filter or a learned detector
   (Stage 9) is the next step.
 - **Few trials.** The short protocols (D62, D88) give one seed per pose and condition (five at the fixed position), so only
-  large differences can be significant. The TA's trial count (T6) is still open; the same commands with more seeds extend
+  large differences can be significant. The same commands with more seeds extend
   every batch.
 - Cost measured on one laptop only; the demo video and an independent reproduction were not done (D89).

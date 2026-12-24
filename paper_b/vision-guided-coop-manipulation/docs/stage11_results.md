@@ -1,6 +1,6 @@
 # Stage 11 results: final evaluation on the test set
 
-Branch `stage-11-final-eval`, 2026-12-24, Member 1's laptop. Short protocol (D88, placeholder for T6).
+Branch `stage-11-final-eval`, 2026-12-24, Member 1's laptop. Short protocol (D88, D90).
 Every trial row carries `env-v1.1` and vision `390830d` = the `vision-final` commit. Nothing was changed after these runs.
 Logs: `results/11_final/`. Statistics: `results/11_final/stats/` (`coop_eval/final_stats.py`).
 Tables and figures: `results/12_report/` (`python3 -m coop_eval.report.make_all`).

@@ -5,7 +5,7 @@
 > Instructor: Dr. Ahmed Gomaa  
 > Teaching assistants: Eng. Rowida Elsayed, Eng. Menna Abdelawi, Eng. Sara Basheer
 
-**Status:** 🟢 Both papers are implemented and evaluated. Paper A (YOLOv10-N) is trained, tested and running in ROS 2. Paper B (cooperative manipulation) is complete through its final test-set evaluation, report and demo video, and was merged into this repository on 2026-12-24 with its full history. Still open: the PDF project report, slides, poster, video and individual reviews (see [Deliverables](#deliverables)).
+**Status:** 🟢 Both papers are implemented and evaluated. Paper A (YOLOv10-N) is trained, tested on four datasets and running in ROS 2. Paper B (cooperative manipulation) is complete through its final test-set evaluation, report and demo video, and was merged into this repository on 2026-12-24 with its full history. Still open: the PDF project report, slides, poster, video and individual reviews (see [Deliverables](#deliverables)).
 
 ---
 
@@ -86,7 +86,7 @@ YOLO detectors predict many overlapping boxes per object, and NMS removes the du
 
 ### Dataset
 - **Training and testing:** 30,000 images from COCO 2017, split into 27,000 for training, 1,500 for validation and 1,500 for testing.
-- **Extra tests, without further training:** TiROD (small mobile robot) and UA-DETRAC (traffic cameras).
+- **Extra tests, without further training:** TiROD (small mobile robot), UA-DETRAC (traffic cameras) and ISR RGB-D (2,500 indoor robot-camera images, evaluated on 6 classes shared with COCO: person, chair, toilet, tv, laptop, sink). The ISR split and its overlap with COCO were not verified.
 
 ### Experiments and Results
 
@@ -96,7 +96,10 @@ YOLO detectors predict many overlapping boxes per object, and NMS removes the du
 | Ours, YOLOv10-N on our COCO test split | 36.7% | 24.7% | 10.1 ms end to end (T4, PyTorch) |
 | Ours, TiROD quick test (100 images) | 26.6% | 18.2% | 11.0 ms (T4, ONNX Runtime) |
 | Ours, UA-DETRAC quick test (100 images) | 77.7% | 60.1% | 17.1 ms (T4, ONNX Runtime) |
+| Ours, ISR RGB-D clean (2,500 images, 6 classes) | 71.1% | 45.6% | 12.5 ms (2× T4, ONNX Runtime FP16) |
 | Ours, ROS 2 node with Gazebo running | – | – | about 4 FPS (laptop CPU) |
+
+**Robustness on ISR RGB-D (mAP@50, same 2,500 images degraded five ways):** clean 71.1%, low light 62.5%, motion blur 43.3%, Gaussian noise 20.2%, JPEG compression 43.7%, Gaussian blur 66.0%. Noise removes about 72% of the accuracy and motion blur about 39%; Gaussian blur costs only 7%. Peak memory in this test was 197 MB of GPU memory and about 2.3 GB of RAM, inside a 3 GB budget. Details and data: [`paper_a/model/testing-2/`](paper_a/model/testing-2/).
 
 Our model used about a quarter of the paper's training images and a fifth of its epochs, and was tested on different images, so the comparison with the paper is not exact. The quick tests are not final results.
 
@@ -215,6 +218,9 @@ Dual-Project/
 │   └── evaluate.py
 ├── comparison/
 │   └── README.md
+├── report/
+│   ├── Project_Report.pdf   # Project report, both papers
+│   └── Project_Report.md    # Its source
 ├── reviews/
 │   └── [Name].md
 └── docs/
@@ -278,12 +284,12 @@ Completed:
 - [x] Paper A ROS 2 demo, with videos
 - [x] Paper B code, simulation, baseline and improved vision pipeline
 - [x] Paper B final test-set evaluation, [report](paper_b/vision-guided-coop-manipulation/docs/report.md) and [demo video](paper_b/vision-guided-coop-manipulation/results/12_demo/demo.mp4)
-- [x] Paper review: [Hassan](reviews/Hassan.md)
+- [x] PDF project report covering both papers: [`report/Project_Report.pdf`](report/Project_Report.pdf) (source: [`Project_Report.md`](report/Project_Report.md))
+- [x] Paper reviews written so far: [Hassan](reviews/Hassan.md), [Mairoun](reviews/Mairoun.md)
 
 Remaining (not in the repository yet):
 
-- PDF project report (Paper B's report is Markdown; Paper A's test report is a PDF)
-- Individual paper reviews: five of the six files in [`reviews/`](reviews/) are still empty templates. Each member writes their own.
+- Individual paper reviews: four of the six files in [`reviews/`](reviews/) (Ahmed Rashed, Mohamed, Nouran, Mariem) are still empty templates. Each member writes their own.
 - Poster and presentation slides (40%)
 - 2-minute summary video
 - Live demo (encouraged)
@@ -305,7 +311,7 @@ git log import-paper-b/stage-10-combined                  # one original branch
 git show paper-b-vision-final                             # the frozen vision pipeline
 ```
 
-Paper A's history and the branches `paper-a`, `paper-b` and `ahmed-mohamed` were not changed. `main` received one merge commit and the four documentation files described above. In this repository the tag `paper-b-vision-final` replaces `vision-final` in the Paper B instructions.
+The branches `paper-a`, `paper-b` and `ahmed-mohamed` were not changed. Their work (including Mairoun's ISR evaluation and review, and Ahmed's training results) is now also merged into `main`, together with Paper B and the documentation described above. In this repository the tag `paper-b-vision-final` replaces `vision-final` in the Paper B instructions.
 
 ## References
 

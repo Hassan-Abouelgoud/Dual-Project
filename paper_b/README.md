@@ -16,7 +16,7 @@ Our work rebuilds this in ROS 2 Jazzy and Gazebo Harmonic, keeps the paper's vis
 
 ## Status
 
-Complete through the final evaluation: stages 1 to 8, 10, 11 and 12 are done on one team member's laptop (Stage 9, a learned detector, was skipped by the team). The vision pipeline is frozen as `vision-final`, it was run once on the held-out test set, and a [report](vision-guided-coop-manipulation/docs/report.md) and a [demo video](vision-guided-coop-manipulation/results/12_demo/demo.mp4) exist. Still open in the imported project's own notes: the Stage 0 sign-off (team GO/NO-GO and the TA answers). Main results are in the [root README](../README.md#experiments-and-results-1) and in [`docs/stage11_results.md`](vision-guided-coop-manipulation/docs/stage11_results.md).
+Complete through the final evaluation: stages 1 to 8, 10, 11 and 12 are done on one team member's laptop (Stage 9, a learned detector, was skipped by the team). The vision pipeline is frozen as `vision-final`, it was run once on the held-out test set, and a [report](vision-guided-coop-manipulation/docs/report.md) and a [demo video](vision-guided-coop-manipulation/results/12_demo/demo.mp4) exist. Still open in the imported project's own notes: the Stage 0 sign-off (team GO/NO-GO and the TA answers), a reproduction by another team member, and the vision cost measured on other laptops. Main results are in the [root README](../README.md#experiments-and-results-1) and in [`docs/stage11_results.md`](vision-guided-coop-manipulation/docs/stage11_results.md).
 
 ## How to Run
 

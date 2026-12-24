@@ -51,7 +51,7 @@ combined pipeline is 12,529 px² at 0.1453 m (baseline 12,536 with the same tool
 ## Also in this stage
 
 - D82: `EllipsePipeline` ignores degenerate ellipse fits (the 0.0 m distance of D76).
-- D84: Stage 9 skipped by the team, pending T3.
+- D84, D90: Stage 9 skipped by the team.
 - New code: `coop_vision/s10.py` (`Combined`, `CombinedArea`), `coop_vision/s10_tools.py` (ablation table), tests.
 
 ## Limits

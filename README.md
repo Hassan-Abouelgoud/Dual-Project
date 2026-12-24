@@ -5,6 +5,8 @@
 > Instructor: Dr. Ahmed Gomaa  
 > Teaching assistants: Eng. Rowida Elsayed, Eng. Menna Abdelawi, Eng. Sara Basheer
 
+> **For the teaching assistants:** [`TA_GUIDE.md`](TA_GUIDE.md) lists everything the course asks for and where to find it.
+
 **Status:** 🟢 Both papers are implemented and evaluated. Paper A (YOLOv10-N) is trained, tested on four datasets and running in ROS 2. Paper B (cooperative manipulation) is complete through its final test-set evaluation, report and demo video, and was merged into this repository on 2026-12-24 with its full history. Still open: the PDF project report, slides, poster, video and individual reviews (see [Deliverables](#deliverables)).
 
 ---
@@ -225,9 +227,11 @@ Dual-Project/
 │   └── Project_Report.md    # Its source
 ├── reviews/
 │   └── [Name].md
-└── docs/
-    ├── README.md
-    └── proposal.md
+├── docs/
+│   ├── README.md
+│   ├── Poster_A3.png    # Poster (also as a PDF)
+│   └── proposal.md
+└── TA_GUIDE.md          # Where to find everything the course asks for
 ```
 
 ### File Distribution
@@ -287,18 +291,20 @@ Completed:
 - [x] Paper B code, simulation, baseline and improved vision pipeline
 - [x] Paper B final test-set evaluation, [report](paper_b/vision-guided-coop-manipulation/docs/report.md) and [demo video](paper_b/vision-guided-coop-manipulation/results/12_demo/demo.mp4)
 - [x] PDF project report covering both papers: [`report/Project_Report.pdf`](report/Project_Report.pdf) (source: [`Project_Report.md`](report/Project_Report.md))
+- [x] Poster: [`docs/Poster_A3.png`](docs/Poster_A3.png) and [`docs/Poster_A3.pdf`](docs/Poster_A3.pdf) (A3, portrait)
+- [x] Presentation slides: [`Dual-Project presentetion.pptx`](Dual-Project%20presentetion.pptx) (repository root)
+- [x] Guide for the teaching assistants: [`TA_GUIDE.md`](TA_GUIDE.md)
 - [x] Paper reviews written so far: [Hassan](reviews/Hassan.md), [Mairoun](reviews/Mairoun.md)
 
 Remaining (not in the repository yet):
 
 - Individual paper reviews: four of the six files in [`reviews/`](reviews/) (Ahmed Rashed, Mohamed, Nouran, Mariem) are still empty templates. Each member writes their own.
-- Poster and presentation slides (40%)
 - 2-minute summary video
 - Live demo (encouraged)
 
 ## Repository History
 
-Paper B was developed in its own repository, [Mohamed-AhmedThe/vision-guided-coop-manipulation](https://github.com/Mohamed-AhmedThe/vision-guided-coop-manipulation), and was moved into this repository on 2026-12-24 **with all of its commits**: 76 commits, 17 branches and 4 tags, by Mohamed-AhmedThe, Nouran Wael and Mariam Farouk. Authors, dates and messages are unchanged. Only the file paths changed: everything now lives under `paper_b/vision-guided-coop-manipulation/`.
+Paper B was developed in its own repository, [Mohamed-AhmedThe/vision-guided-coop-manipulation](https://github.com/Mohamed-AhmedThe/vision-guided-coop-manipulation), and was moved into this repository on 2026-12-24 **with all of its commits**: 76 commits, 17 branches and 4 tags, by Mohamed-AhmedThe, Nouran Wael and Mariem Mohamed (her commits are under the names `mariamfarouk17` and `mariam farouk`). Authors, dates and messages are unchanged. Only the file paths changed: everything now lives under `paper_b/vision-guided-coop-manipulation/`.
 
 | Original | In this repository |
 |----------|--------------------|

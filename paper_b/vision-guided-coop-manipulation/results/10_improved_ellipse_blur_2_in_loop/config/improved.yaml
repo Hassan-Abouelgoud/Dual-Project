@@ -1,0 +1,23 @@
+# Stage 10: the adopted techniques in one pipeline (D85). Each part is removed in one s10_no_*.yaml (ablation, 10.3).
+# Preprocessing s6_median (D64) -> segmentation s6_hsv (D64) -> estimation s7_ellipse (D69) -> control s8_ref (D78, D83).
+name: improved
+pipeline:
+  class: coop_vision.s10.Combined
+  params:
+    pre: {method: median, ksize: 5}                                       # s6_median
+    blue: [[[90, 100, 20], [130, 255, 255]]]                              # s6_hsv: S >= 100, V >= 20
+    red: [[[0, 100, 20], [10, 255, 255]], [[160, 100, 20], [179, 255, 255]]]
+    k_major: 19.3059                                                      # s7_ellipse (D66)
+    k: 16.3331
+    min_fill: 0.4
+    confirm: true
+controller:
+  class: coop_vision.baseline_controller.BaselineController             # = s8_ref, the Stage 8 choice (D78, D83)
+  params:
+    image_centre: 640
+    lateral_speed: 0.07
+    absent_frames: 8
+    forward_speed: 0.05
+    kp: 0.003
+    search_yaw_rate: 0.5
+    stop: {distance: 0.1453}

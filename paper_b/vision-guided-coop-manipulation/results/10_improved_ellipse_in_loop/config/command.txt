@@ -1,0 +1,1 @@
+run_parallel --workers 2 --seeds 0 --pipeline configs/pipelines/improved.yaml --conditions nominal dim_1 dim_2 noise_2 --out results/10_improved_in_loop

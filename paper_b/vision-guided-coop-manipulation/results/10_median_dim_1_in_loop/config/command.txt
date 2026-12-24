@@ -1,0 +1,1 @@
+run_parallel --workers 2 --seeds 0 --pipeline configs/pipelines/s6_median.yaml --conditions dim_1 --out results/10_median_dim_1_in_loop

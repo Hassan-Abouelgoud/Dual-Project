@@ -1,0 +1,19 @@
+# Stage 10: the improved pipeline (D86). s6_median (D64) -> s6_hsv (D64) -> baseline centroid and area -> s8_ref rules (D78, D83)
+# with the area stop. s7_ellipse was removed after the ablation (D85, D86): with the cleaner s6 masks it stopped too far out in the loop.
+name: improved
+pipeline:
+  class: coop_vision.s10.CombinedArea
+  params:
+    pre: {method: median, ksize: 5}                                       # s6_median
+    blue: [[[90, 100, 20], [130, 255, 255]]]                              # s6_hsv: S >= 100, V >= 20
+    red: [[[0, 100, 20], [10, 255, 255]], [[160, 100, 20], [179, 255, 255]]]
+controller:
+  class: coop_vision.baseline_controller.BaselineController
+  params:
+    image_centre: 640
+    lateral_speed: 0.07
+    absent_frames: 8
+    forward_speed: 0.05
+    kp: 0.003
+    search_yaw_rate: 0.5
+    stop: {area: 12700}           # px^2 (D43, D63); 12529 px^2 at 0.1453 m for this pipeline on dev_tune (results/10_calibrate)

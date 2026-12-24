@@ -1,0 +1,1 @@
+run_parallel --pipeline configs/pipelines/baseline.yaml --conditions noise_2 dim_1 blur_2 blur_3 warm --seeds 0-2 --out results/5_baseline_degraded

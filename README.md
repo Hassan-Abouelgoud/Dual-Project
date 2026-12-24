@@ -5,7 +5,7 @@
 > Instructor: Dr. Ahmed Gomaa  
 > Teaching assistants: Eng. Rowida Elsayed, Eng. Menna Abdelawi, Eng. Sara Basheer
 
-**Status:** 🟡 In progress. Paper A is trained, tested and running in ROS 2. Paper B is in progress.
+**Status:** 🟢 Both papers are implemented and evaluated. Paper A (YOLOv10-N) is trained, tested on four datasets and running in ROS 2. Paper B (cooperative manipulation) is complete through its final test-set evaluation, report and demo video, and was merged into this repository on 2026-12-24 with its full history. Still open: the PDF project report, slides, poster, video and individual reviews (see [Deliverables](#deliverables)).
 
 ---
 
@@ -19,6 +19,7 @@
 - [Getting Started](#getting-started)
 - [Conclusion and Future Work](#conclusion-and-future-work)
 - [Deliverables](#deliverables)
+- [Repository History](#repository-history)
 - [References](#references)
 
 ---
@@ -85,7 +86,7 @@ YOLO detectors predict many overlapping boxes per object, and NMS removes the du
 
 ### Dataset
 - **Training and testing:** 30,000 images from COCO 2017, split into 27,000 for training, 1,500 for validation and 1,500 for testing.
-- **Extra tests, without further training:** TiROD (small mobile robot) and UA-DETRAC (traffic cameras).
+- **Extra tests, without further training:** TiROD (small mobile robot), UA-DETRAC (traffic cameras) and ISR RGB-D (2,500 indoor robot-camera images, evaluated on 6 classes shared with COCO: person, chair, toilet, tv, laptop, sink). The ISR split and its overlap with COCO were not verified.
 
 ### Experiments and Results
 
@@ -95,7 +96,10 @@ YOLO detectors predict many overlapping boxes per object, and NMS removes the du
 | Ours, YOLOv10-N on our COCO test split | 36.7% | 24.7% | 10.1 ms end to end (T4, PyTorch) |
 | Ours, TiROD quick test (100 images) | 26.6% | 18.2% | 11.0 ms (T4, ONNX Runtime) |
 | Ours, UA-DETRAC quick test (100 images) | 77.7% | 60.1% | 17.1 ms (T4, ONNX Runtime) |
+| Ours, ISR RGB-D clean (2,500 images, 6 classes) | 71.1% | 45.6% | 12.5 ms (2× T4, ONNX Runtime FP16) |
 | Ours, ROS 2 node with Gazebo running | – | – | about 4 FPS (laptop CPU) |
+
+**Robustness on ISR RGB-D (mAP@50, same 2,500 images degraded five ways):** clean 71.1%, low light 62.5%, motion blur 43.3%, Gaussian noise 20.2%, JPEG compression 43.7%, Gaussian blur 66.0%. Noise removes about 72% of the accuracy and motion blur about 39%; Gaussian blur costs only 7%. Peak memory in this test was 197 MB of GPU memory and about 2.3 GB of RAM, inside a 3 GB budget. Details and data: [`paper_a/model/testing-2/`](paper_a/model/testing-2/).
 
 Our model used about a quarter of the paper's training images and a fifth of its epochs, and was tested on different images, so the comparison with the paper is not exact. The quick tests are not final results.
 
@@ -114,7 +118,7 @@ Our model used about a quarter of the paper's training images and a fifth of its
 | **Venue / Year** | Journal of Undergraduate Research International (JURI), vol. 2(3B), pp. 74–81, 2026 |
 | **Paper link** | [DOI 10.64589/juri/231576](https://doi.org/10.64589/juri/231576) |
 | **Official code** | Not listed in the paper (the algorithms are in its Supplementary Information, S1–S3) |
-| **Code folder** | [`paper_b/`](paper_b/) |
+| **Code folder** | [`paper_b/vision-guided-coop-manipulation/`](paper_b/vision-guided-coop-manipulation/) (imported repository), [`paper_b/`](paper_b/) (proposal and notes) |
 | **Team** | Mohamed Ahmed, Nouran Wael, Mariem Farouk |
 
 ### Problem
@@ -139,24 +143,39 @@ Existing cooperative-transport systems often depend on external tracking, depth 
 The authors list these limitations: dependence on tuned HSV thresholds, fixed transport conditions and a single-host coordination architecture.
 
 ### Implementation
-- **Existing code used:** _To be confirmed_
-- **Planned:** reproduce the pipeline (HSV detection, proportional control and event-based synchronization) in a simulation, if the physical robots are not available.
-- **Implemented by us:** _To be completed_
-- **Challenges and solutions:** _To be completed_
+- **Implemented by us:** the paper's task rebuilt in simulation with ROS 2 Jazzy and Gazebo Harmonic (two robots, event-driven barriers, trial runner and logging), the paper's HSV pipeline as the **baseline**, an **oracle** (true poses from the simulator) as the upper bound, and an improved vision module. Only the vision module changes between baseline and improved, under fairness rules R1 to R8.
+- **Improved pipeline (frozen as `vision-final`):** a 5×5 median filter, adjusted HSV ranges (S ≥ 100, V ≥ 20), then the baseline's largest contour, centroid and area, with the baseline controller and an area stop at 12,700 px². The ellipse distance estimator tried in Stage 7 is not in the final pipeline.
+- **Existing libraries used:** ROS 2 Jazzy, Gazebo Harmonic (`ros-jazzy-ros-gz`), OpenCV, `cv_bridge`, NumPy, pandas, Matplotlib.
+- **Challenges and solutions:** the grasp works only if the robot stops 0.135 to 0.145 m from the rim, so stop distance is measured against that window. Some conditions cannot be run by the baseline (for example strong noise). Every decision is logged in [`decisions.md`](paper_b/vision-guided-coop-manipulation/docs/decisions.md).
+- **Final evaluation:** the frozen pipeline (`vision-final`) was run once on the held-out test set (fixed position, configurations T6 to T11, six degraded conditions), together with offline perception tests on 28 test sequences per condition. A written report and a side-by-side demo video are included.
+- **Plan, stage files and status:** [plan](paper_b/vision-guided-coop-manipulation/docs/plan/README.md), [results per stage](paper_b/vision-guided-coop-manipulation/docs).
 
 ### Dataset
-The paper does not use a dataset. It evaluates the system through physical trials: 5 repeatability trials and 6 initial-position configurations on a flat floor under fluorescent lighting. Our own test setup: _to be completed_.
+The paper does not use a dataset. It evaluates the system through physical trials: 5 repeatability trials and 6 initial-position configurations on a flat floor under fluorescent lighting.
+
+Our own data is recorded in the simulator: a ground-truth set of 570 sequences and 371,612 stored frames (8.4 GB) under several lightings and image conditions (noise, blur, JPEG, dimming). It is **not in Git** and is kept on one team member's laptop. See [`dataset.md`](paper_b/vision-guided-coop-manipulation/docs/dataset.md).
 
 ### Experiments and Results
-**Success criteria:** _To be completed_
+**Success criteria:** see the plan, section 4 (metrics), in [`docs/plan/README.md`](paper_b/vision-guided-coop-manipulation/docs/plan/README.md). The baseline is the paper's method and the oracle uses the simulator's true poses.
 
-| Experiment | Metric | Result |
-|------------|--------|--------|
-| Repeatability | Success rate, task time | – |
-| Initial-position generalization | Success rate, grip synchronization latency | – |
-| Our implementation | Success rate, task time | – |
+**Test set (frozen pipeline, one run, short protocol: one seed per pose, five at the fixed position):**
 
-_Sample outputs will be added here._
+| Experiment | Baseline | Improved | Oracle |
+|------------|----------|----------|--------|
+| Repeatability, fixed position, 5 seeds | 5/5, 51.2 ± 0.6 s | 5/5, 51.2 ± 0.6 s | 5/5, 51.2 ± 0.6 s |
+| Robustness, six degraded conditions | 3/5 (missed grasp in `dim_1`, timeout in `dim_2`; `noise_3` not runnable) | 6/6 | |
+
+**Perception on 28 test sequences per condition (detection rate, baseline → improved):** `dim_2` 0.00 → 0.98, `dim_3` 0.00 → 0.96, `dim_1` 0.90 → 0.98. False positives in `noise_2` 0.44 → 0 and in `noise_3` 1.00 → 0. Strong blur gets slightly worse (`blur_3` 0.73 → 0.69).
+
+**Reading the results:**
+- Generalization (poses T6 to T11): all 18 trials succeeded (6 poses × 3 pipelines). Grip latency grows with how asymmetric the start is, as in the paper, with the same slope for all three pipelines, so it is set by geometry, not by vision.
+- In nominal light the improved pipeline equals both the baseline and the oracle. Nothing can be gained there, because the baseline already works.
+- In dark light and noise, the improved pipeline succeeds where the baseline fails.
+- The improved pipeline costs about 7.3 ms per frame (median, one laptop), well inside the 66 ms budget.
+- **Blur is the weakness left:** the median filter removes part of a strongly blurred thin rim, and `blur_3` takes 25 s longer.
+- Differences in success counts are not statistically significant (McNemar p = 0.5 over 16 pairs). With one seed per pose, only large effects can be significant. The simulator's images are cleaner than a real camera's.
+
+Full report: [`docs/report.md`](paper_b/vision-guided-coop-manipulation/docs/report.md). Stage 11 numbers: [`stage11_results.md`](paper_b/vision-guided-coop-manipulation/docs/stage11_results.md). Tables and figures: [`results/12_report/`](paper_b/vision-guided-coop-manipulation/results/12_report/). Demo video: [`demo.mp4`](paper_b/vision-guided-coop-manipulation/results/12_demo/demo.mp4).
 
 ## Comparison
 
@@ -164,7 +183,7 @@ A comparison between the two papers is in [`comparison/`](comparison/README.md).
 
 ## Getting Started
 
-> Paper A runs as described in its [README](paper_a/README.md#how-to-run). The Paper B and shared evaluation commands below are planned and not implemented yet.
+> Paper A runs as described in its [README](paper_a/README.md#how-to-run). Paper B runs in WSL2 (Ubuntu 24.04), as described in [`paper_b/README.md`](paper_b/README.md#how-to-run). The files in `common/` are empty placeholders from the project template. The real evaluation code is in `paper_a/model/` (notebooks) and `paper_b/vision-guided-coop-manipulation/cv_ws/src/coop_eval/`.
 
 ### Repository Structure
 
@@ -184,14 +203,24 @@ Dual-Project/
 │   └── ros2/             # ONNX model, ROS 2 nodes, simulation files
 ├── paper_b/
 │   ├── README.md
-│   ├── model.py
-│   ├── train.py
-│   └── results/
+│   ├── proposal_paper_b.md
+│   ├── model.py          # Template placeholder, not used by the simulation code
+│   ├── train.py          # Template placeholder, not used by the simulation code
+│   ├── results/
+│   └── vision-guided-coop-manipulation/   # Imported Paper B repository, full history
+│       ├── cv_ws/        # ROS 2 packages: coop_sim, coop_task, coop_vision, coop_eval
+│       ├── configs/
+│       ├── docs/         # Plan, paper, decisions, stage results
+│       ├── results/      # Logs and figures per experiment
+│       └── setup/        # WSL2 installers
 ├── common/
 │   ├── dataset.py
 │   └── evaluate.py
 ├── comparison/
 │   └── README.md
+├── report/
+│   ├── Project_Report.pdf   # Project report, both papers
+│   └── Project_Report.md    # Its source
 ├── reviews/
 │   └── [Name].md
 └── docs/
@@ -204,7 +233,7 @@ Dual-Project/
 | Members | Responsibility | Files |
 |---------|----------------|-------|
 | Hassan Abouelgoud, Ahmed Rashed, Mairoun Meachel | Paper A (YOLOv10) | `paper_a/` |
-| Mohamed Ahmed, Nouran Wael, Mariem Farouk | Paper B | `paper_b/` |
+| Mohamed Ahmed, Nouran Wael, Mariem Farouk | Paper B | `paper_b/` (code in `paper_b/vision-guided-coop-manipulation/`) |
 | Everyone | Shared files | `common/`, `comparison/`, `docs/`, `assets/`, `data/`, `README.md`, `requirements.txt` |
 | Everyone | Individual review | `reviews/[Name].md`  |
 
@@ -224,14 +253,26 @@ pip install -r requirements.txt
 # Paper A: run the detector in ROS 2 (setup steps are in paper_a/README.md)
 python paper_a/ros2/yolov10n_onnx/yolov10_ros2_node.py --ros-args -p publish_image:=true -p use_sim_time:=true
 
-# Paper B (planned)
-python paper_b/train.py --data data/
-python common/evaluate.py --method b --weights path/to/weights
+# Paper B: build the ROS 2 workspace (inside WSL2, see paper_b/README.md for the full setup)
+cd paper_b/vision-guided-coop-manipulation/cv_ws
+colcon build --symlink-install && source install/setup.bash
+ros2 run coop_eval preflight      # before every long batch of trials
+
+# Paper B: one trial in the simulator, then the evaluation commands (full list in paper_b/README.md)
+ros2 run coop_task run_experiment --launch --pipeline configs/pipelines/improved.yaml --poses D1 --conditions nominal --seeds 0 --out results/try
 ```
 
 ## Conclusion and Future Work
 
-_To be completed after the experiments._
+**Paper A (YOLOv10).** We trained YOLOv10-N from scratch on a 30,000-image COCO subset and ran it in ROS 2 on a simulated robot. It reached 36.7% mAP50 and 24.7% mAP50-95 on our test split, against the paper's 38.5% AP at full scale (we used about a quarter of the images and a fifth of the epochs, so the comparison is not exact). The NMS-free design works in a real-time robot pipeline. Quick tests on robot-camera and traffic data showed that image quality is the limit: motion blur cut accuracy on the robot dataset (TiROD) from 26.6% to 4.8% mAP50, and noise cut the traffic dataset (UA-DETRAC) from 77.7% to 52.1%. The model file is 9.3 MB and used about 2.4 GB in our test, so it fits a 4 GB Jetson Nano, but its speed there was not measured.
+
+**Paper B (cooperative manipulation).** Changing only the vision module (a 5×5 median filter and adjusted HSV limits) matched the paper's baseline and the oracle in nominal light, and succeeded in dark light and noise where the baseline failed (detection in `dim_2` from 0.00 to 0.98). Strong blur is still a weakness.
+
+**Together.** A learned detector and a classical color pipeline fail in the same place: degraded images, above all blur. Both are cheap enough for a small robot, so robustness to image quality, not raw speed, is the main open problem.
+
+**Limitations.** Several tests are short (100 images per dataset for Paper A's robustness tests; one seed per pose for Paper B), so only large differences are reliable. Paper A was trained on less data and for fewer epochs than the paper, and we have no real Jetson speed measurement. Paper B ran only in simulation, whose images are cleaner than a real camera's.
+
+**Future work.** Paper A: train longer and on more data, add blur, noise and brightness augmentation, and measure speed on a real Jetson. Paper B: a blur-aware filter or a learned detector, more seeds, and tuning on real camera images.
 
 ## Deliverables
 
@@ -241,15 +282,36 @@ Completed:
 - [x] Paper A code, trained model and documentation
 - [x] Paper A results and test report
 - [x] Paper A ROS 2 demo, with videos
+- [x] Paper B code, simulation, baseline and improved vision pipeline
+- [x] Paper B final test-set evaluation, [report](paper_b/vision-guided-coop-manipulation/docs/report.md) and [demo video](paper_b/vision-guided-coop-manipulation/results/12_demo/demo.mp4)
+- [x] PDF project report covering both papers: [`report/Project_Report.pdf`](report/Project_Report.pdf) (source: [`Project_Report.md`](report/Project_Report.md))
+- [x] Paper reviews written so far: [Hassan](reviews/Hassan.md), [Mairoun](reviews/Mairoun.md)
 
-Remaining:
+Remaining (not in the repository yet):
 
-- Paper B code, results and documentation
-- PDF project report in the repository
-- Individual paper reviews
+- Individual paper reviews: four of the six files in [`reviews/`](reviews/) (Ahmed Rashed, Mohamed, Nouran, Mariem) are still empty templates. Each member writes their own.
 - Poster and presentation slides (40%)
 - 2-minute summary video
 - Live demo (encouraged)
+
+## Repository History
+
+Paper B was developed in its own repository, [Mohamed-AhmedThe/vision-guided-coop-manipulation](https://github.com/Mohamed-AhmedThe/vision-guided-coop-manipulation), and was moved into this repository on 2026-12-24 **with all of its commits**: 76 commits, 17 branches and 4 tags, by Mohamed-AhmedThe, Nouran Wael and Mariam Farouk. Authors, dates and messages are unchanged. Only the file paths changed: everything now lives under `paper_b/vision-guided-coop-manipulation/`.
+
+| Original | In this repository |
+|----------|--------------------|
+| branch `stage-12-report` (the final state) | merged into this repository's `main` with its full history, including its own `main` |
+| all 17 branches, e.g. `stage-10-combined` | `import-paper-b/<original name>`, e.g. `import-paper-b/stage-10-combined` |
+| tags `env-v1.0`, `env-v1.1`, `baseline-v1.0`, `vision-final` | `paper-b-env-v1.0`, `paper-b-env-v1.1`, `paper-b-baseline-v1.0`, `paper-b-vision-final` |
+| commit hashes | rewritten, because the paths moved. The old and new hash of every commit is in [`paper_b/import_commit_map.txt`](paper_b/import_commit_map.txt). (`docs/commit_ids.md` inside the Paper B folder is a different, earlier mapping from 2026-12-21.) |
+
+```bash
+git log paper_b/vision-guided-coop-manipulation          # Paper B history
+git log import-paper-b/stage-10-combined                  # one original branch
+git show paper-b-vision-final                             # the frozen vision pipeline
+```
+
+The branches `paper-a`, `paper-b` and `ahmed-mohamed` were not changed. Their work (including Mairoun's ISR evaluation and review, and Ahmed's training results) is now also merged into `main`, together with Paper B and the documentation described above. In this repository the tag `paper-b-vision-final` replaces `vision-final` in the Paper B instructions.
 
 ## References
 
@@ -257,3 +319,4 @@ Remaining:
 2. M. H. Aljohani, M. Abdel-Nasser, M. F. Mysorewala. "Vision-Guided Cooperative Manipulation Framework for Synchronized Grasping and Transport of Cylindrical Objects Using Dual Mobile Manipulators." Journal of Undergraduate Research International 2(3B), 74–81 (2026). https://doi.org/10.64589/juri/231576
 3. T.-Y. Lin et al. "Microsoft COCO: Common Objects in Context." ECCV 2014 (dataset used by YOLOv10).
 4. YOLOv10 official code: https://github.com/THU-MIG/yolov10
+5. Paper B implementation (source repository, history kept): https://github.com/Mohamed-AhmedThe/vision-guided-coop-manipulation

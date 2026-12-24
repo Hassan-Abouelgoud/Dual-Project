@@ -1,0 +1,21 @@
+# Stage 7.2: distance = f * D / major axis, nothing fitted. f from env_params.yaml (hfov 2.0944, 1280 px).
+# Baseline with exactly one change (R1). Initial parameter values: tune on dev_tune only (R2).
+# Controller: the baseline's, except the stop rule (distance instead of area), as Stage 7 allows.
+name: s7_known_size
+pipeline:
+  class: coop_vision.s7_distance.KnownSizePipeline
+  params:
+    blue: [[[90, 80, 80], [130, 255, 255]]]
+    red: [[[0, 80, 80], [10, 255, 255]], [[160, 80, 80], [179, 255, 255]]]
+    focal_px: 369.5
+    diameter_m: 0.05
+controller:
+  class: coop_vision.baseline_controller.BaselineController
+  params:
+    image_centre: 640
+    lateral_speed: 0.07
+    absent_frames: 8
+    forward_speed: 0.05
+    kp: 0.003
+    search_yaw_rate: 0.5
+    stop: {distance: 0.1453}

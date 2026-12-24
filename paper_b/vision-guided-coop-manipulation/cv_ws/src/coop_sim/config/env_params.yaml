@@ -1,0 +1,50 @@
+# Single source for the simulation environment's numbers (Stage 1).
+# Used by scripts/make_models.py (world, cylinder), urdf/robot.urdf.xacro and coop_task.
+# After changing anything here: python3 scripts/make_models.py, then rebuild.
+# Frozen at env-v1.0 (rule R8). Reasons: docs/decisions.md, D9 onwards.
+# World frame: cylinder axis along x, robots start at -y facing +y. Metres, kg, radians.
+world:
+  name: coop
+  step: 0.001
+  real_time_factor: 1.0        # upper limit only: trials run in lockstep, so it cannot change results (D27)
+  ambient: 0.35
+  sun:  {diffuse: 0.8, direction: [0.0, 0.35, -0.9]}
+  fill: {diffuse: 0.45}         # one light facing each rim, no shadows
+box: {size: [0.40, 0.25, 0.22]} # x, y, z
+cylinder:
+  length: 1.2
+  radius: 0.025
+  inner_radius: 0.019
+  mass: 0.4
+  band_length: 0.12            # blue band, starts behind the red rim
+  rim_length: 0.012            # red ring at the very end
+  z: 0.245                     # axis height when resting on the box
+labels: {blue_left: 1, blue_right: 2, red_left: 3, red_right: 4, body: 5, box: 6}
+camera:
+  width: 1280
+  height: 720
+  rate: 15
+  hfov: 2.0944                 # 120 deg
+  noise_std: 0.007
+  x: 0.16                      # in the robot frame (origin on the floor, body centre)
+  z: 0.185
+  pitch: 0.0
+robot:
+  body: [0.32, 0.24, 0.14]
+  mass: 3.0
+  shoulder: [0.04, 0.22]       # x, z
+  upper: 0.15
+  fore: 0.15
+  finger: {length: 0.05, centre: 0.07}   # short, so a pipe 45 deg off the gripper's axis still fits
+  max_gap: 0.12                # fully open distance between the fingers
+  finger_force: 8.0
+arm_poses:                     # wrist (x, z) in the robot frame
+  stow:  [0.06, 0.42]          # gripper above the camera's view
+  above: [0.235, 0.345]
+  grasp: [0.235, 0.245]
+  lift:  [0.235, 0.345]
+  place: [0.235, 0.045]        # pipe 2 cm above the floor (D23)
+gripper_closed: {open: 0.0, grip: 0.60, release: 0.0}    # fraction of travel closed (D13)
+start_pose:                    # nominal start, matches the paper's Figure 4(a)
+  r1: {x: -0.38, y: -0.55, yaw: 1.5707963}
+  r2: {x: 0.38, y: -0.55, yaw: 1.5707963}

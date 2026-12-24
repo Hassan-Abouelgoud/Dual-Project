@@ -1,0 +1,1 @@
+run_parallel --pipeline configs/pipelines/baseline.yaml --conditions nominal --seeds 0-4 --out results/5_baseline_nominal

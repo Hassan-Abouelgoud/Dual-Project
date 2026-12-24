@@ -1,0 +1,1 @@
+run_parallel --pipeline configs/pipelines/oracle.yaml --conditions nominal --seeds 0-4 --out results/5_oracle_nominal

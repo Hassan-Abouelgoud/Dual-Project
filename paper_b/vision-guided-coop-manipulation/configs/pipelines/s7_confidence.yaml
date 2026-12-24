@@ -1,0 +1,23 @@
+# Stage 7.3: score from size, shape and colour, thresholded.
+# Baseline with exactly one change (R1). Initial parameter values: tune on dev_tune only (R2).
+name: s7_confidence
+pipeline:
+  class: coop_vision.s7_decision.ConfidencePipeline
+  params:
+    blue: [[[90, 80, 80], [130, 255, 255]]]
+    red: [[[0, 80, 80], [10, 255, 255]], [[160, 80, 80], [179, 255, 255]]]
+    ref_area: {blue: 500, red: 200}
+    weights: [1, 1, 1]
+    colour: {blue: {hue: 110, half: 20}, red: {hue: 0, half: 20}}
+    min_weight: 0.1
+    threshold: 0.5
+controller:
+  class: coop_vision.baseline_controller.BaselineController
+  params:
+    image_centre: 640
+    lateral_speed: 0.07
+    absent_frames: 8
+    forward_speed: 0.05
+    kp: 0.003
+    search_yaw_rate: 0.5
+    stop: {area: 12700}

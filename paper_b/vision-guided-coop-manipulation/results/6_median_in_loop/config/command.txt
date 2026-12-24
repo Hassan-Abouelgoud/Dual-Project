@@ -1,0 +1,1 @@
+run_parallel --workers 2 --seeds 0 --pipeline configs/pipelines/s6_median.yaml --conditions noise_2 noise_3 --out results/6_median_in_loop

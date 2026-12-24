@@ -10,3 +10,12 @@ numpy
 # - The evaluation notebook in paper_a/model/testing-1 runs on Kaggle and installs its own
 #   libraries (onnxruntime-gpu, onnxconverter-common, pycocotools, reportlab).
 # - paper_a/ros2/paper_a_detector needs ultralytics. Its README has the install steps.
+
+# Paper B: ROS 2 Jazzy + Gazebo Harmonic simulation (paper_b/vision-guided-coop-manipulation)
+# Installed by paper_b/vision-guided-coop-manipulation/setup/setup_wsl.sh (apt, not pip):
+#   ros-jazzy-desktop, ros-jazzy-ros-gz, ros-jazzy-cv-bridge, python3-opencv, python3-numpy,
+#   python3-scipy, python3-pandas, python3-matplotlib, python3-yaml, python3-pytest.
+# Do not install opencv-python with pip here either: it conflicts with cv_bridge.
+# Paper A and Paper B target different ROS 2 releases (see paper_a/README.md for Paper A), so use
+# separate machines or environments for the two.
+

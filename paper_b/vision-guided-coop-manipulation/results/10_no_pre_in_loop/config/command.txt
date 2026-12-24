@@ -1,0 +1,1 @@
+run_parallel --workers 2 --seeds 0 --pipeline configs/pipelines/s10_no_pre.yaml --conditions noise_2 --out results/10_no_pre_in_loop

@@ -1,0 +1,206 @@
+<?xml version="1.0"?>
+<!-- Simplified RoboMaster EP: holonomic base, two-joint arm, gripper, RGB + segmentation camera.
+     The wrist joint only keeps the gripper level, like the real arm's parallel linkage. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="$(arg ns)">
+  <xacro:arg name="ns" default="r1"/>
+  <xacro:arg name="attach" default="false"/>
+  <xacro:arg name="params" default=""/>
+  <xacro:property name="ns" value="$(arg ns)"/>
+  <xacro:property name="P" value="${xacro.load_yaml(xacro.arg('params'))}"/>
+  <xacro:property name="cam" value="${P['camera']}"/>
+  <xacro:property name="rob" value="${P['robot']}"/>
+  <xacro:property name="body" value="${rob['body']}"/>
+  <xacro:property name="half" value="${rob['max_gap'] / 2}"/>
+
+  <material name="dark"><color rgba="0.12 0.12 0.12 1"/></material>
+  <material name="grey"><color rgba="0.35 0.35 0.35 1"/></material>
+
+  <xacro:macro name="inertial" params="m x y z xyz">
+    <inertial>
+      <origin xyz="${xyz}"/>
+      <mass value="${m}"/>
+      <inertia ixx="${m*(y*y+z*z)/12}" iyy="${m*(x*x+z*z)/12}" izz="${m*(x*x+y*y)/12}" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- base: origin on the floor under the body centre -->
+  <link name="${ns}_base_link">
+    <xacro:inertial m="${rob['mass']}" x="${body[0]}" y="${body[1]}" z="${body[2]}" xyz="0 0 ${body[2]/2}"/>
+    <collision>
+      <origin xyz="0 0 ${body[2]/2}"/>
+      <geometry><box size="${body[0]} ${body[1]} ${body[2]}"/></geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 ${body[2]/2 + 0.015}"/>
+      <geometry><box size="${body[0]} ${body[1] - 0.08} ${body[2] - 0.03}"/></geometry>
+      <material name="dark"/>
+    </visual>
+    <xacro:macro name="wheel" params="x y">
+      <visual>
+        <origin xyz="${x} ${y} 0.05" rpy="${pi/2} 0 0"/>
+        <geometry><cylinder radius="0.05" length="0.035"/></geometry>
+        <material name="grey"/>
+      </visual>
+    </xacro:macro>
+    <xacro:wheel x="0.1" y="0.1"/> <xacro:wheel x="0.1" y="-0.1"/>
+    <xacro:wheel x="-0.1" y="0.1"/> <xacro:wheel x="-0.1" y="-0.1"/>
+    <visual>  <!-- shoulder post -->
+      <origin xyz="${rob['shoulder'][0]} 0 ${(rob['shoulder'][1] + body[2])/2}"/>
+      <geometry><box size="0.05 0.06 ${rob['shoulder'][1] - body[2]}"/></geometry>
+      <material name="dark"/>
+    </visual>
+    <visual>  <!-- camera housing, behind the lens -->
+      <origin xyz="${cam['x'] - 0.02} 0 ${cam['z'] - 0.01}"/>
+      <geometry><box size="0.03 0.05 0.05"/></geometry>
+      <material name="grey"/>
+    </visual>
+  </link>
+  <gazebo reference="${ns}_base_link">
+    <mu1>0.05</mu1><mu2>0.05</mu2>
+    <xacro:macro name="cam_common">
+      <always_on>true</always_on>
+      <update_rate>${cam['rate']}</update_rate>
+      <visualize>false</visualize>
+      <pose>${cam['x']} 0 ${cam['z']} 0 ${cam['pitch']} 0</pose>
+      <gz_frame_id>${ns}_camera_optical_frame</gz_frame_id>
+    </xacro:macro>
+    <sensor name="rgb" type="camera">
+      <xacro:cam_common/>
+      <topic>/${ns}/camera/image_raw</topic>
+      <camera>
+        <camera_info_topic>/${ns}/camera/camera_info</camera_info_topic>
+        <optical_frame_id>${ns}_camera_optical_frame</optical_frame_id>
+        <horizontal_fov>${cam['hfov']}</horizontal_fov>
+        <image><width>${cam['width']}</width><height>${cam['height']}</height><format>R8G8B8</format></image>
+        <clip><near>0.03</near><far>20</far></clip>
+        <!-- no <noise> here: coop_task/image_degrader adds it, seeded (D11) -->
+      </camera>
+    </sensor>
+    <sensor name="seg" type="segmentation">
+      <xacro:cam_common/>
+      <topic>/${ns}/seg</topic>
+      <camera>
+        <segmentation_type>semantic</segmentation_type>
+        <horizontal_fov>${cam['hfov']}</horizontal_fov>
+        <image><width>${cam['width']}</width><height>${cam['height']}</height></image>
+        <clip><near>0.03</near><far>20</far></clip>
+      </camera>
+    </sensor>
+  </gazebo>
+
+  <link name="${ns}_camera_optical_frame"/>
+  <joint name="${ns}_camera_optical_joint" type="fixed">
+    <parent link="${ns}_base_link"/><child link="${ns}_camera_optical_frame"/>
+    <origin xyz="${cam['x']} 0 ${cam['z']}" rpy="${-pi/2 - cam['pitch']} 0 ${-pi/2}"/>
+  </joint>
+
+  <!-- arm: links along +x at joint angle 0, positive angle = down -->
+  <xacro:macro name="arm_link" params="name parent length px pz">
+    <link name="${ns}_${name}">
+      <xacro:inertial m="0.2" x="${length}" y="0.04" z="0.04" xyz="${length/2} 0 0"/>
+      <visual>
+        <origin xyz="${length/2} 0 0"/>
+        <geometry><box size="${length} 0.03 0.025"/></geometry>
+        <material name="dark"/>
+      </visual>
+    </link>
+    <joint name="${ns}_${name}_joint" type="revolute">
+      <parent link="${ns}_${parent}"/><child link="${ns}_${name}"/>
+      <origin xyz="${px} 0 ${pz}"/>
+      <axis xyz="0 1 0"/>
+      <limit lower="-3.1" upper="3.1" effort="60" velocity="5"/>
+    </joint>
+  </xacro:macro>
+  <xacro:arm_link name="shoulder" parent="base_link" length="${rob['upper']}" px="${rob['shoulder'][0]}" pz="${rob['shoulder'][1]}"/>
+  <xacro:arm_link name="elbow" parent="shoulder" length="${rob['fore']}" px="${rob['upper']}" pz="0"/>
+
+  <link name="${ns}_gripper">
+    <xacro:inertial m="0.2" x="0.05" y="0.1" z="0.05" xyz="0.02 0 0"/>
+    <visual>
+      <origin xyz="0.02 0 0"/>
+      <geometry><box size="0.05 0.10 0.04"/></geometry>
+      <material name="dark"/>
+    </visual>
+    <collision>
+      <origin xyz="0.02 0 0"/>
+      <geometry><box size="0.05 0.10 0.04"/></geometry>
+    </collision>
+  </link>
+  <joint name="${ns}_wrist_joint" type="revolute">
+    <parent link="${ns}_elbow"/><child link="${ns}_gripper"/>
+    <origin xyz="${rob['fore']} 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.1" upper="3.1" effort="60" velocity="5"/>
+  </joint>
+
+  <!-- fingers: joint position = distance of the finger's inner face from the centre line -->
+  <xacro:macro name="finger" params="side s">
+    <link name="${ns}_finger_${side}">
+      <xacro:inertial m="0.08" x="${rob['finger']['length']}" y="0.03" z="0.04" xyz="${rob['finger']['centre']} ${s*0.005} 0"/>
+      <visual>
+        <origin xyz="${rob['finger']['centre']} ${s*0.005} 0"/>
+        <geometry><box size="${rob['finger']['length']} 0.01 0.03"/></geometry>
+        <material name="grey"/>
+      </visual>
+      <collision>
+        <origin xyz="${rob['finger']['centre']} ${s*0.005} 0"/>
+        <geometry><box size="${rob['finger']['length']} 0.01 0.03"/></geometry>
+      </collision>
+    </link>
+    <joint name="${ns}_finger_${side}_joint" type="prismatic">
+      <parent link="${ns}_gripper"/><child link="${ns}_finger_${side}"/>
+      <axis xyz="0 ${s} 0"/>
+      <limit lower="0" upper="${half}" effort="${rob['finger_force']}" velocity="0.2"/>
+    </joint>
+    <gazebo reference="${ns}_finger_${side}"><mu1>1.2</mu1><mu2>1.2</mu2></gazebo>
+  </xacro:macro>
+  <xacro:finger side="left" s="1"/>
+  <xacro:finger side="right" s="-1"/>
+
+  <gazebo>
+    <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+      <topic>/${ns}/cmd_vel</topic>
+    </plugin>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>${ns}_odom</odom_frame>
+      <robot_base_frame>${ns}_base_link</robot_base_frame>
+      <odom_topic>/${ns}/odom</odom_topic>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <dimensions>2</dimensions>
+    </plugin>
+    <plugin filename="gz-sim-pose-publisher-system" name="gz::sim::systems::PosePublisher">
+      <publish_model_pose>true</publish_model_pose>
+      <publish_link_pose>false</publish_link_pose>
+      <use_pose_vector_msg>true</use_pose_vector_msg>
+      <update_frequency>50</update_frequency>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/${ns}/joint_states</topic>
+      <update_rate>100</update_rate>  <!-- every step (1000 Hz) overloads the Python nodes -->
+    </plugin>
+    <xacro:macro name="position_controller" params="joint topic speed">
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>${ns}_${joint}_joint</joint_name>
+        <topic>/${ns}/${topic}</topic>
+        <use_velocity_commands>true</use_velocity_commands>
+        <cmd_max>${speed}</cmd_max>
+      </plugin>
+    </xacro:macro>
+    <xacro:position_controller joint="shoulder" topic="arm/shoulder/cmd" speed="1.5"/>
+    <xacro:position_controller joint="elbow" topic="arm/elbow/cmd" speed="1.5"/>
+    <xacro:position_controller joint="wrist" topic="arm/wrist/cmd" speed="1.5"/>
+    <xacro:position_controller joint="finger_left" topic="gripper/left/cmd" speed="0.04"/>
+    <xacro:position_controller joint="finger_right" topic="gripper/right/cmd" speed="0.04"/>
+    <xacro:if value="$(arg attach)">
+      <!-- starts attached: reset_trial() detaches it -->
+      <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+        <parent_link>${ns}_gripper</parent_link>
+        <child_model>cylinder</child_model>
+        <child_link>link</child_link>
+        <attach_topic>/${ns}/attach</attach_topic>
+        <detach_topic>/${ns}/detach</detach_topic>
+        <output_topic>/${ns}/attach_state</output_topic>
+      </plugin>
+    </xacro:if>
+  </gazebo>
+</robot>

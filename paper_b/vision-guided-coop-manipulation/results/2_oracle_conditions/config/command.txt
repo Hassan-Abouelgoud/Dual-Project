@@ -1,0 +1,1 @@
+--launch --pipeline configs/pipelines/oracle.yaml --poses D1 --conditions all --seeds 0 --out results/2_oracle_conditions

@@ -1,0 +1,1 @@
+--launch --resume --seeds 0 --pipeline configs/pipelines/s8_p_lateral.yaml --conditions blur_3 --poses D1 D4 D5 D8 --out results/8_p_lateral_blur_3/worker0

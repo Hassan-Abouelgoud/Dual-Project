@@ -1,0 +1,19 @@
+# Stage 7.3: detections below a minimum area are ignored.
+# Baseline with exactly one change (R1). Initial parameter values: tune on dev_tune only (R2).
+name: s7_min_area
+pipeline:
+  class: coop_vision.s7_decision.MinAreaPipeline
+  params:
+    blue: [[[90, 80, 80], [130, 255, 255]]]
+    red: [[[0, 80, 80], [10, 255, 255]], [[160, 80, 80], [179, 255, 255]]]
+    min_area: {blue: 50, red: 50}
+controller:
+  class: coop_vision.baseline_controller.BaselineController
+  params:
+    image_centre: 640
+    lateral_speed: 0.07
+    absent_frames: 8
+    forward_speed: 0.05
+    kp: 0.003
+    search_yaw_rate: 0.5
+    stop: {area: 12700}

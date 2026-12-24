@@ -1,0 +1,18 @@
+# Stage 6: the baseline with one change: thresholds in YCrCb instead of HSV. Controller exactly as baseline.yaml.
+name: s6_ycrcb
+pipeline:
+  class: coop_vision.s6.ColourSpace
+  params:
+    space: ycrcb
+    blue: [[[0, 0, 133], [255, 130, 255]]]     # tuned (D63)
+    red: [[[0, 138, 0], [255, 255, 130]]]
+controller:
+  class: coop_vision.baseline_controller.BaselineController
+  params:
+    image_centre: 640
+    lateral_speed: 0.07           # m/s (paper)
+    absent_frames: 8              # paper
+    forward_speed: 0.05           # m/s (D20)
+    kp: 0.003                     # rad/(px s) (paper)
+    search_yaw_rate: 0.5          # rad/s (D21)
+    stop: {area: 12700}           # px^2, for stopping at 0.14 m (D43; the paper: 13000)

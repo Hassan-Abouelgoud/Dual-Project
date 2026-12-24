@@ -1,0 +1,5 @@
+condition,detection_rate,false_positive_rate,centroid_error_median,centroid_error_p95,lag_frames,error_at_lag0_px,jitter_px,distance_error_cm_median,distance_error_cm_p95,drives,stop_in_window,stop_early,stop_late,stop_error_mm_median,stop_error_mm_max_abs,ms_median,setting
+nominal_detour,0.9933,0.0,0.2345,7.1505,0.0,1.3702,0.9384,1.5358,7.3874,,,,,,,4.8516,{}
+nominal,0.9951,0.0,0.2855,8.8918,0.0,3.4481,0.8502,2.3743,11.7363,11.0,0.3636,0.6364,0.0,5.33,10.45,4.9461,{}
+dim_1,0.9841,0.0,2.3408,13.3267,0.0,3.9702,0.7831,2.5,15.7073,11.0,0.3636,0.6364,0.0,5.2,10.28,4.3234,{}
+ALL,0.9902,0.0,0.4596,10.2251,,,,1.9991,13.2806,,,,,,,,{}

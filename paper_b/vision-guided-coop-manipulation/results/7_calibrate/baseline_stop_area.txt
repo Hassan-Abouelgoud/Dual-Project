@@ -1,0 +1,1 @@
+BaselinePipeline: median area 12536 px^2 at 0.1453 m +- 0.003 m, 40 frames (quartiles 12247 to 12873)

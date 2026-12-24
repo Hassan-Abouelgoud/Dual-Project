@@ -1,0 +1,2 @@
+trial_id,pipeline,condition,pose_set,pose_id,seed,success,failure_reason,t_phase1_r1,t_phase1_r2,t_phase2_r1,t_phase2_r2,t_phase3A_r1,t_phase3A_r2,t_phase3B_r1,t_phase3B_r2,t_phase4_r1,t_phase4_r2,t_phase5A_r1,t_phase5A_r2,t_phase5B_r1,t_phase5B_r2,grip_latency,t_both_gripped,total_time,stop_distance_r1,stop_distance_r2,approach_r1,approach_r2,grip_overlap_r1,grip_overlap_r2,carried,safety_ok,frames_lost,env_version,vision_version
+baseline_dim_2_fixed_s0,baseline,dim_2,test,fixed,0,0,r1:phase1_timeout,,,,,,,,,,,,,,,,,,,,,,,,,1,0,env-v1.1,5e4b5b6

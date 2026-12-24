@@ -1,0 +1,6 @@
+trial_id,pipeline,condition,pose_set,pose_id,seed,success,failure_reason,t_phase1_r1,t_phase1_r2,t_phase2_r1,t_phase2_r2,t_phase3A_r1,t_phase3A_r2,t_phase3B_r1,t_phase3B_r2,t_phase4_r1,t_phase4_r2,t_phase5A_r1,t_phase5A_r2,t_phase5B_r1,t_phase5B_r2,grip_latency,t_both_gripped,total_time,stop_distance_r1,stop_distance_r2,approach_r1,approach_r2,grip_overlap_r1,grip_overlap_r2,carried,safety_ok,frames_lost,env_version,vision_version
+baseline_blur_2_fixed_s0,baseline,blur_2,test,fixed,0,1,,14.267,13.6,13.633,13.234,5.505,6.571,2.5,2.5,10.36,10.36,4.5,4.5,1.005,1.0,1.071,33.405,51.77,0.1346,0.1332,0.644,0.625,0.0289,0.029,0.989,1,0,env-v1.1,390830d
+baseline_blur_3_fixed_s0,baseline,blur_3,test,fixed,0,1,,14.267,13.6,15.033,13.567,5.505,7.638,2.5,2.5,10.37,10.37,4.5,4.5,1.005,1.0,2.138,34.805,53.18,0.1342,0.1334,0.644,0.625,0.0295,0.0289,0.99,1,0,env-v1.1,390830d
+baseline_dim_1_fixed_s0,baseline,dim_1,test,fixed,0,0,r2:missed_grasp,14.333,13.666,13.833,13.434,,,,,,,,,,,,,,0.1285,0.1271,0.654,0.635,,0.0,,1,0,env-v1.1,390830d
+baseline_dim_2_fixed_s0,baseline,dim_2,test,fixed,0,0,r2:phase1_timeout,,,,,,,,,,,,,,,,,,,,,,,,,1,0,env-v1.1,390830d
+baseline_noise_2_fixed_s0,baseline,noise_2,test,fixed,0,1,,17.6,14.733,17.833,14.567,5.505,11.638,2.5,2.5,10.36,10.36,4.5,4.5,1.005,1.0,6.138,40.938,59.303,0.1382,0.1349,0.841,0.687,0.027,0.0249,0.979,1,0,env-v1.1,390830d

@@ -1,0 +1,1 @@
+run_parallel --workers 2 --final --pipeline configs/pipelines/oracle.yaml --poses T6 T7 T8 T9 T10 T11 --conditions nominal --seeds 0 --out results/11_final/E3_oracle

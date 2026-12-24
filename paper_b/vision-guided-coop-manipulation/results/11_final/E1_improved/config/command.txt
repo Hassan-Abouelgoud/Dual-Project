@@ -1,0 +1,2 @@
+--final --pipeline configs/pipelines/improved.yaml --split test --conditions all --workers 6 --out results/11_final/E1_improved
+environment env-v1.1, vision 390830d

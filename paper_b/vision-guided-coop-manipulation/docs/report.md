@@ -128,4 +128,7 @@ the area stop was already right, so the estimator was removed (D85, D86).
 - **Few trials.** The short protocols (D62, D88) give one seed per pose and condition (five at the fixed position), so only
   large differences can be significant. The same commands with more seeds extend
   every batch.
-- Cost measured on one laptop only; the demo video and an independent reproduction were not done (D89).
+- Cost measured on one laptop only; an independent reproduction was not done (D89).
+
+**Demo video:** `results/12_demo/demo.mp4` (D91): baseline and improved side by side from the same start and seed, at T6
+in clean images (both succeed in 100.7 s) and at the fixed position in `dim_2` (baseline blind, improved succeeds in 51.8 s).

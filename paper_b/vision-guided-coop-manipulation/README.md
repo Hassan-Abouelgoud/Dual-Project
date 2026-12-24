@@ -35,7 +35,7 @@ Before a long batch of trials: `ros2 run coop_eval preflight` (about 6 minutes).
 
 ## Result
 
-The final vision is `configs/pipelines/improved.yaml` (tag `vision-final`): median filter 5×5, HSV thresholds S ≥ 100 and V ≥ 20, the paper's centroid, area and controller. It equals the paper's baseline and perfect vision in nominal light and succeeds in dark light and noise where the baseline fails. Report: [`docs/report.md`](docs/report.md); stage summaries: `docs/stage6_results.md`, `stage7_results.md`, `stage10_results.md`, `stage11_results.md`.
+The final vision is `configs/pipelines/improved.yaml` (tag `vision-final`): median filter 5×5, HSV thresholds S ≥ 100 and V ≥ 20, the paper's centroid, area and controller. It equals the paper's baseline and perfect vision in nominal light and succeeds in dark light and noise where the baseline fails. Report: [`docs/report.md`](docs/report.md); demo video: [`results/12_demo/demo.mp4`](results/12_demo/demo.mp4); stage summaries: `docs/stage6_results.md`, `stage7_results.md`, `stage10_results.md`, `stage11_results.md`.
 
 Pinned versions: environment **`env-v1.1`** (replaced `env-v1.0`, D48), vision **`vision-final`**.
 
@@ -56,6 +56,8 @@ ros2 run coop_eval evaluate --final --pipeline configs/pipelines/improved.yaml -
 # statistics and every report figure and table (results/12_report/)
 python3 -m coop_eval.final_stats trials --runs results/11_final/E2_baseline results/11_final/E2_improved --a baseline --b improved --out results/11_final/stats/e2.csv
 python3 -m coop_eval.report.make_all
+# demo video (needs the 4 trials of results/12_demo recorded with --bag; see coop_eval/report/demo.py)
+python3 -m coop_eval.report.demo
 ```
 
 Replace `improved` by `baseline` or `oracle` for the other pipelines. The exact command of every result folder is in its `config/command.txt`. Offline scoring (`evaluate`) and figures F2 and F4 need the recorded dataset `data/gt/` (8.4 GB, not in git; on Member 1's laptop).

@@ -1,0 +1,1 @@
+--launch --bag --final --pipeline configs/pipelines/improved.yaml --poses T6 --conditions nominal --seeds 0 --out results/12_demo/improved_T6_nominal

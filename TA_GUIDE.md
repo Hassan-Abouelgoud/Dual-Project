@@ -26,7 +26,7 @@ This page lists everything the course asks for and where to find it in this repo
 | Presentation slides | [`Dual-Project presentetion.pptx`](Dual-Project%20presentetion.pptx) (repository root) | Done |
 | Demo videos | Paper A: [ROS 2 test](paper_a/results/Video/yolov10n_ros2_turtlebot3_test.mp4), [robot driving](paper_a/results/Video/yolov10n_ros2_turtlebot3_driving_boxes.mp4). Paper B: [demo.mp4](paper_b/vision-guided-coop-manipulation/results/12_demo/demo.mp4) | Done |
 | Individual paper reviews | [`reviews/`](reviews/): written for Hassan and Mairoun. Ahmed Rashed, Mohamed, Nouran and Mariem are still to be written by their authors | **Partly done** |
-| 2-minute summary video | Not in the repository yet | **Not done** |
+| Summary video | [`docs/Summary_Video.mp4`](docs/Summary_Video.mp4) (2:50, 1080p, narrated over the poster) | Done |
 | Live demo | Presented by the team. Quick steps are in section 3 below | At the presentation |
 
 ## 2. The results in one minute
@@ -38,7 +38,7 @@ Details and the honest limits are in the [README conclusion](README.md#conclusio
 
 ## 3. How to check it yourself
 
-**Quick look (no installation).** Open the [poster](docs/Poster_A3.png), the [report PDF](report/Project_Report.pdf) and the videos linked above.
+**Quick look (no installation).** Watch the [summary video](docs/Summary_Video.mp4), then open the [poster](docs/Poster_A3.png), the [report PDF](report/Project_Report.pdf) and the demo videos linked above.
 
 **Paper A, run the detector in ROS 2.** Follow [`paper_a/README.md`, section "How to Run"](paper_a/README.md#how-to-run): create the Python environment, launch the TurtleBot3 Gazebo world, start `paper_a/ros2/yolov10n_onnx/yolov10_ros2_node.py`, and view the image topic. The model file is [`paper_a/ros2/yolov10n_onnx/yolov10n.onnx`](paper_a/ros2/yolov10n_onnx/yolov10n.onnx) (8.9 MB, no GPU needed).
 

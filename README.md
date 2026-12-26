@@ -230,6 +230,7 @@ Dual-Project/
 ├── docs/
 │   ├── README.md
 │   ├── Poster_A3.png    # Poster (also as a PDF)
+│   ├── Summary_Video.mp4  # Project summary video
 │   └── proposal.md
 └── TA_GUIDE.md          # Where to find everything the course asks for
 ```
@@ -293,13 +294,13 @@ Completed:
 - [x] PDF project report covering both papers: [`report/Project_Report.pdf`](report/Project_Report.pdf) (source: [`Project_Report.md`](report/Project_Report.md))
 - [x] Poster: [`docs/Poster_A3.png`](docs/Poster_A3.png) and [`docs/Poster_A3.pdf`](docs/Poster_A3.pdf) (A3, portrait)
 - [x] Presentation slides: [`Dual-Project presentetion.pptx`](Dual-Project%20presentetion.pptx) (repository root)
+- [x] Summary video (2:50, 1080p): [`docs/Summary_Video.mp4`](docs/Summary_Video.mp4)
 - [x] Guide for the teaching assistants: [`TA_GUIDE.md`](TA_GUIDE.md)
 - [x] Paper reviews written so far: [Hassan](reviews/Hassan.md), [Mairoun](reviews/Mairoun.md)
 
 Remaining (not in the repository yet):
 
 - Individual paper reviews: four of the six files in [`reviews/`](reviews/) (Ahmed Rashed, Mohamed, Nouran, Mariem) are still empty templates. Each member writes their own.
-- 2-minute summary video
 - Live demo (encouraged)
 
 ## Repository History

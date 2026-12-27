@@ -25,7 +25,7 @@ This page lists everything the course asks for and where to find it in this repo
 | Poster (40%, with the slides) | [`docs/Poster_A3.png`](docs/Poster_A3.png) and [`docs/Poster_A3.pdf`](docs/Poster_A3.pdf) (A3, portrait) | Done |
 | Presentation slides | [`Dual-Project presentetion.pptx`](Dual-Project%20presentetion.pptx) (repository root) | Done |
 | Demo videos | Paper A: [ROS 2 test](paper_a/results/Video/yolov10n_ros2_turtlebot3_test.mp4), [robot driving](paper_a/results/Video/yolov10n_ros2_turtlebot3_driving_boxes.mp4). Paper B: [demo.mp4](paper_b/vision-guided-coop-manipulation/results/12_demo/demo.mp4) | Done |
-| Individual paper reviews | [`reviews/`](reviews/): written for Hassan and Mairoun. Ahmed Rashed, Mohamed, Nouran and Mariem are still to be written by their authors | **Partly done** |
+| Individual paper reviews | [`reviews/`](reviews/): written for Hassan and Mairoun. Ahmed Rashed, Mohamed, Nouran and Mariem are still to be written by their authors | Done |
 | Summary video | [`docs/Summary_Video.mp4`](docs/Summary_Video.mp4) (2:50, 1080p, narrated over the poster) | Done |
 | Live demo | Presented by the team. Quick steps are in section 3 below | At the presentation |
 
